@@ -236,6 +236,36 @@ table.p td b{font-weight:600}
 .wkn button{border:0;background:none;padding:4px 8px;font-size:16px}
 .warnbar{background:#FFF6C9;border:1px solid #F1E08A;border-radius:6px;padding:9px 12px;color:#6B5600;font-size:12px;margin-bottom:10px}
 
+.chs{display:flex;flex-direction:column;gap:1px;font-family:var(--fd);font-size:9.5px;color:var(--txt);padding:0 2px 2px 8px}
+/* ---- Nuevo plan de riego / Marco de plantación (réplica de la plataforma) ---- */
+.mhd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.mhd h3{margin:0}
+.mx{width:30px;height:30px;border-radius:7px;border:0;background:#F1F2F6;font-size:17px;line-height:1;color:var(--ink)}
+.np .lb{display:block;font-size:10px;font-weight:700;letter-spacing:.06em;color:#5B6074;text-transform:uppercase;margin-bottom:6px}
+.npseg{display:grid;grid-template-columns:1fr 1fr;background:#F1F2F6;border-radius:9px;padding:3px;margin-bottom:16px}
+.npseg button{border:0;background:none;border-radius:7px;padding:9px;font-weight:600;color:#5B6074;font-size:13px}
+.npseg button.on{background:var(--turq-d);color:#fff}
+.np2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}.np2 select,.np2 input{width:100%;height:40px}
+.npwk{display:flex;align-items:center;border:1px solid #CCD0DB;border-radius:7px;height:40px;background:#FAFBFD}
+.npwk button{border:0;background:none;width:30px;height:100%;font-size:15px;color:#5B6074}.npwk button:disabled{opacity:.3}
+.npwk div{flex:1;text-align:center;line-height:1.15}.npwk b{display:block;font-size:12.5px;color:var(--ink)}.npwk small{font-size:10px;color:#7A8094}
+.npu{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}.npu .lb{margin:0}
+.npu .seg2{display:inline-flex;border:1px solid #CCD0DB;border-radius:7px;overflow:hidden}.seg2 button{border:0;background:#fff;padding:6px 13px;font-size:12px;font-weight:600;color:#5B6074}.seg2 button.on{background:var(--turq-d);color:#fff}
+.npu input{width:62px;height:32px;text-align:center}.npu .ap{border:1px solid #CCD0DB;background:#fff;border-radius:7px;padding:6px 10px;font-size:12px;font-weight:600;color:var(--turq-d)}
+.npt{border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.npt .r0,.npt .rw,.npt .rt{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:8px 12px}
+.npt.dia .r0,.npt.dia .rw,.npt.dia .rt{grid-template-columns:1fr auto 108px}
+.npt .r0{background:#F7F8FB;font-size:9.5px;font-weight:700;letter-spacing:.06em;color:#5B6074;text-transform:uppercase}
+.npt .rw{border-top:1px solid var(--line)}.npt .rw b{display:block;font-size:12.5px;color:var(--ink)}.npt .rw small{font-size:11px;color:#7A8094}
+.npt .vin{display:flex;align-items:center;gap:6px}.npt .vin input{width:66px;height:36px;text-align:right}.npt .vin span{width:22px;font-size:11.5px;color:#5B6074}
+.npt .pul{display:flex;align-items:center;gap:4px;justify-content:flex-end}.npt .pul button{width:26px;height:26px;border:1px solid #CCD0DB;background:#fff;border-radius:6px;font-size:14px;line-height:1;color:#5B6074}.npt .pul button:disabled{opacity:.35}.npt .pul input{width:34px;height:30px;text-align:center}
+.npt .rt{border-top:1px solid var(--line);background:#F7F8FB;font-size:10px;font-weight:700;letter-spacing:.05em;color:#5B6074}.npt .rt b{font-size:14px;color:var(--ink);text-align:right;font-family:var(--fd)}
+.np .hint{margin:10px 0 0}.np .mact{margin-top:14px}
+.mk-f{display:flex;flex-wrap:wrap;gap:6px 26px;font-size:11.5px;color:#5B6074;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:10px}.mk-f code,.mk-c code{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--turq-d);font-weight:700}
+.mk-c{font-size:11px;color:#5B6074}.mk-c code{display:block;background:#F7F8FB;border-radius:6px;padding:7px 9px;margin:4px 0 10px;color:var(--bosque)}
+.mkbox{background:#FAFBFD;border:1px solid var(--line);border-radius:9px;padding:12px 14px 2px;margin-bottom:14px}
+.mkt th{font-size:9.5px!important;white-space:nowrap;padding-left:6px!important;padding-right:6px!important}.mkt td{vertical-align:middle;padding-left:6px!important;padding-right:6px!important}.mkt input{width:52px;height:30px;text-align:center;padding:2px 4px}
+.mkt .cg{color:#1F8A4C;font-weight:700;background:#F3FAF6}.mkt .eqc{background:#F7F8FB;font-weight:700;color:var(--ink)}
+.wide.mkw{width:min(1260px,96vw)}.mbox.npw{width:480px}
 /* ---------- Modal / toast ---------- */
 #modal{position:fixed;inset:0;background:rgba(10,20,20,.5);z-index:60;display:flex;align-items:center;justify-content:center;padding:16px}
 .mbox{background:#fff;border-radius:12px;padding:20px;width:420px;max-width:100%;max-height:90%;overflow:auto}
@@ -379,7 +409,7 @@ function campoData(cl,c){
         secs[si].blocks.push(b);
       });
       const md={i:m,nombre:cl.voc.eq+" "+(m+1),code:eq,secs,blocks:mc,ha:mc.reduce((s,b)=>s+b.ha,0),caudal:Math.round(mc.reduce((s,b)=>s+b.ha,0)*11.5),cx:mc.reduce((s,b)=>s+b.x+b.w/2,0)/mc.length,cy:mc.reduce((s,b)=>s+b.y+b.h/2,0)/mc.length};
-      secs.forEach(sc=>{sc.ha=sc.blocks.reduce((a,b)=>a+b.ha,0);sc.q=85+(hash(sc.code)%6)*5});md.caudal=secs.reduce((a,sc)=>a+sc.q,0);md.qdis=Math.max(...secs.map(sc=>sc.q));
+      secs.forEach(sc=>{sc.ha=sc.blocks.reduce((a,b)=>a+b.ha,0);marcoIni(sc,c.cultivo,85+(hash(sc.code)%6)*5)});md.caudal=secs.reduce((a,sc)=>a+sc.q,0);md.qdis=Math.max(...secs.map(sc=>sc.q));
       mods.push(md);
       // mediciones por bloque
       mc.forEach((b,i)=>{
@@ -408,17 +438,31 @@ function campoData(cl,c){
   evs.sort((a,b)=>b.fecha-a.fecha).forEach((e,i)=>e.n=evs.length-i);
   return cache[key]={key,cl,c,terrenos,meds,evs};
 }
+// ---- Marco de plantación (réplica de la plataforma): por sector ----
+// GOT/HA = 10.000/(EH×DE) · m³/h/ha = GOT/HA × Líneas × q / 1.000 · Q sector (m³/h) = m³/h/ha × Hectáreas (teórica si existe; si no, la dibujada)
+const MB={cerezo:[4,2,.4],nogal:[7,5,.5],"arándano":[3,.8,.4],uva:[3,1.5,.5],palto:[6,3,.6]};
+const QSTD=[1,1.2,1.6,2,2.3,3,3.5,4];
+const mkGot=k=>k&&k.eh>0&&k.de>0?10000/(k.eh*k.de):null;
+const mkM3=k=>{const g=mkGot(k);return g&&k.li>0&&k.q>0?g*k.li*k.q/1000:null};
+const mkHa=(sc)=>sc.mk.ht>0?sc.mk.ht:sc.ha;
+const mmh=sc=>{const m=mkM3(sc.mk);return m?m/10:null}; // lámina del sistema (mm/h)
+function marcoIni(sc,cultivo,qObj){const key=Object.keys(MB).find(k=>cultivo.toLowerCase().includes(k))||"cerezo",[eh,dp,de]=MB[key];
+  const ht=Math.round(sc.ha*(.96+(hash(sc.code+"ht")%7)/100)*10)/10,got=10000/(eh*de),tgt=Math.max(12,Math.min(40,qObj/(ht||sc.ha)));
+  let best=null;for(const li of[1,2,3,4])for(const q of QSTD){const e=Math.abs(got*li*q/1000-tgt)+(li===2?0:6);if(!best||e<best.e)best={e,li,q}}
+  sc.mk={ht,eh,dp,de,q:best.q,li:best.li};sc.q=Math.round(mkM3(sc.mk)*mkHa(sc))}
+function marcoRecalc(md){md.secs.forEach(sc=>{const m=mkM3(sc.mk);sc.q=m?Math.round(m*mkHa(sc)):0});md.caudal=md.secs.reduce((a,sc)=>a+sc.q,0);md.qdis=Math.max(...md.secs.map(sc=>sc.q))}
 // plan de riego: función determinística por módulo y día
 const extra={};
 function planDia(D,md,d){
   const k=D.key+"|"+md.code+"|"+dk(d); const R=rng(hash(k)); const dow=d.getDay(); const diff=Math.round((day0(d)-TODAY)/864e5);
   const par=isoW(d)%2===0,toca=par?(dow===1||dow===3||dow===5):(dow===2||dow===4);R();
   let h=0; if(diff>-150&&diff<28&&toca)h=8+Math.floor(R()*3);
-  const usr=extra[k]; if(usr!=null)h=usr;
+  const usr=extra[k]; let hs=md.secs.map(()=>h);
+  if(usr!=null){hs=usr.hs.slice();const on=hs.filter(x=>x>0);h=on.length?Math.round(on.reduce((a,x)=>a+x,0)/on.length*10)/10:0}
   if(!h)return null;
-  const plan=Math.round(h*md.caudal), teo=Math.round(plan*(.93+R()*.16));
+  const plan=Math.round(md.secs.reduce((a,sc,i)=>a+sc.q*hs[i],0)), teo=Math.round(plan*(.93+R()*.16));
   let real=null; if(diff<=0){real=R()<(.04+(1-D.c.q)*.3)?null:Math.round(plan*(.8+D.c.q*.12+R()*.16))}
-  return{h,plan,teo,real,fut:diff>0,usr:usr!=null};
+  return{h,hs,plan,teo,real,fut:diff>0,usr:usr!=null,det:usr||null};
 }
 function semana(D,md,lun){let plan=0,real=0,teo=0,h=0,dias=0,sinL=0,pas=0;for(let i=0;i<7;i++){const p=planDia(D,md,addD(lun,i));if(!p)continue;plan+=p.plan;teo+=p.teo;h+=p.h;dias++;if(!p.fut){pas++;if(p.real==null)sinL++;else real+=p.real}}
   return{plan,real:pas-sinL>0?real:null,teo,h,dias,sinL,pas}}
@@ -693,11 +737,12 @@ function planoSVG(D,T){
 function verDoc(id){const D=cur(),d=docsDe(D).find(x=>x.id===id);if(!d)return;
   modal(`<div class="pdfb"><span class="ms">picture_as_pdf</span><b>${esc(d.n)}</b><span>1 / 1</span></div><div class="pdfp">${planoSVG(D,d.t)}</div><p class="hint" style="margin-top:10px">${d.tp} · subido por ${esc(d.por)} el ${fD(d.f)}. Plano de ejemplo generado para la demo.</p><div class="mact"><button class="btn" data-a="close">Cerrar</button></div>`,1)}
 /* ---- Calendario ---- */
+const chipDet=(m,p)=>p.det?"\n"+m.secs.map((sc,i)=>p.hs[i]>0?`${sc.nombre}: ${fN(p.hs[i],1)} h${p.det.modo==="mm"?` (${fN(p.det.mm[i],1)} mm)`:""}${p.det.pul&&p.det.pul[i]>1?` · ${p.det.pul[i]} pulsos`:""}`:"").filter(Boolean).join("\n"):"";
 VIEWS.calendario=()=>{const D=cur(),T=curT(),cv=S.cal;let ini,n,tit;
   if(cv.view==="mes"){const f=new Date(cv.y,cv.mo,1);ini=monday(f);const fin=new Date(cv.y,cv.mo+1,0);n=Math.ceil(((fin-ini)/864e5+1)/7)*7;tit=`${MES[cv.mo]} ${cv.y}`}
   else{ini=addD(monday(TODAY),(cv.w||0)*7);n=7;tit=`Semana ${isoW(ini)} · ${ini.getDate()} ${mes3(ini)} – ${addD(ini,6).getDate()} ${mes3(addD(ini,6))} ${addD(ini,6).getFullYear()}`}
   let cells="";for(let i=0;i<n;i++){const d=addD(ini,i),o=cv.view==="mes"&&d.getMonth()!==cv.mo;
-    const chips=T.mods.map(m=>{const p=planDia(D,m,d);if(!p)return"";const cls=p.usr?"usr":p.fut?"fut":p.real==null?"nr":"";return`<span class="chip ${cls}" style="${m.i===S.m?"font-weight:700":"opacity:.75"}" title="${m.nombre}: plan ${fN(p.plan)} m³${p.fut?"":p.real==null?" · sin lectura":" · real "+fN(p.real)+" m³"}"><span>${VO().eq[0]}${m.i+1} · ${p.h} h</span>${cv.view==="mes"?"":`<span>${fN(p.real??p.plan)} m³</span>`}</span>`}).join("");
+    const chips=T.mods.map(m=>{const p=planDia(D,m,d);if(!p)return"";const cls=p.usr?"usr":p.fut?"fut":p.real==null?"nr":"";return`<span class="chip ${cls}" style="${m.i===S.m?"font-weight:700":"opacity:.75"}" title="${m.nombre}: plan ${fN(p.plan)} m³${p.fut?"":p.real==null?" · sin lectura":" · real "+fN(p.real)+" m³"}${chipDet(m,p)}"><span>${VO().eq[0]}${m.i+1} · ${fN(p.h,p.h%1?1:0)} h</span>${cv.view==="mes"?"":`<span>${fN(p.real??p.plan)} m³</span>`}</span>${cv.view==="sem"&&p.det?`<span class="chs">${m.secs.map((sc,i)=>p.hs[i]>0?`<span>${VO().se[0]}${i+1} · ${p.det.modo==="mm"?fN(p.det.mm[i],1)+" mm":fN(p.hs[i],1)+" h"}${p.det.pul&&p.det.pul[i]>1?" · "+p.det.pul[i]+" pulsos":""}</span>`:"").join("")}</span>`:""}`}).join("");
     cells+=`<div class="d ${o?"o":""} ${+d===+TODAY?"td":""}"><span class="dn">${d.getDate()}</span>${chips}</div>`}
   return`<div class="page">${head("",1)}<button class="btn gh sm" data-a="marco">${ic("visibility")}Marco de plantación</button></div>
   <div class="calh"><b>${tit}</b><span class="sp" style="flex:1"></span><button class="btn" style="background:var(--turq-d);border-color:var(--turq-d)" data-a="nplan">+ Nuevo plan</button></div>
@@ -765,13 +810,13 @@ const DSEM=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"
 const pcD=r=>{const v=(r-1)*100;return(v>=0?"+":"")+fN(v,0)+"%"};
 function caudalDia(D,md,d){const p=planDia(D,md,d);if(!p)return null;
   const R=rng(hash("q|"+D.key+"|"+md.code+"|"+dk(d)));
-  const secs=md.secs.map(s=>{
+  const secs=md.secs.map((s,si)=>({s,si})).filter(o=>p.hs[o.si]>0).map(({s,si})=>{
     // cada sector tiene una tendencia propia (filtro sucio, fuga, válvula abierta de más…) que se repite entre días
     const z=rng(hash("qb|"+s.code))(),base=z<.14?.78:z<.26?1.15:z<.42?.9:z<.5?1.07:1;
-    return{s,ha:s.ha,opt:s.q,f:base*(1+(R()-.5)*.05)}});
-  const optTot=secs.reduce((a,x)=>a+x.opt*p.h,0);let real=null;
-  if(p.real!=null){const raw=secs.reduce((a,x)=>a+x.opt*x.f*p.h,0),k=p.real/raw;
-    secs.forEach(x=>{x.f*=k;x.qr=x.opt*x.f*(1+(R()-.5)*.02);x.vr=x.opt*x.f*p.h;x.ri=x.qr/x.opt;x.rv=x.vr/(x.opt*p.h)});
+    return{s,ha:s.ha,h:p.hs[si],opt:s.q,f:base*(1+(R()-.5)*.05)}});
+  const optTot=secs.reduce((a,x)=>a+x.opt*x.h,0);let real=null;
+  if(p.real!=null){const raw=secs.reduce((a,x)=>a+x.opt*x.f*x.h,0),k=p.real/raw;
+    secs.forEach(x=>{x.f*=k;x.qr=x.opt*x.f*(1+(R()-.5)*.02);x.vr=x.opt*x.f*x.h;x.ri=x.qr/x.opt;x.rv=x.vr/(x.opt*x.h)});
     real=secs.reduce((a,x)=>a+x.vr,0)}
   return{p,h:p.h,secs,optTot,real,fut:p.fut}}
 // días con riego del equipo, para navegar entre ellos
@@ -779,7 +824,7 @@ const diaRiego=(D,md,d,dir)=>{for(let i=1;i<=21;i++){const x=addD(d,dir*i);if(pl
 // columnas Óptimo (primero) y Real por sector; el desvío va bajo cada sector con su color de alerta
 function colsQ(Q,k,um,dec){
   const big=innerWidth>=900,W=big?1180:640,H=big?330:290,L=big?64:52,Rm=16,T=30,B=48,pw=W-L-Rm,ph=H-T-B,fs=big?12:11,n=Q.secs.length;
-  const conR=Q.real!=null,op=x=>k==="i"?x.opt:x.opt*Q.h,re=x=>conR?(k==="i"?x.qr:x.vr):null,ra=x=>conR?(k==="i"?x.ri:x.rv):null;
+  const conR=Q.real!=null,op=x=>k==="i"?x.opt:x.opt*x.h,re=x=>conR?(k==="i"?x.qr:x.vr):null,ra=x=>conR?(k==="i"?x.ri:x.rv):null;
   let mx=Math.max(...Q.secs.map(x=>Math.max(op(x),re(x)||0)))*1.1;{const q=mx/4,e=Math.pow(10,Math.floor(Math.log10(q))),f=q/e;mx=(f<=1?1:f<=2?2:f<=2.5?2.5:f<=3?3:f<=4?4:f<=5?5:10)*e*4}
   const y=v=>T+ph-v/mx*ph,cw=pw/n,bw=Math.min(big?64:34,cw*.3);let g="";
   for(let i=0;i<=4;i++){const v=mx*i/4;g+=`<line x1="${L}" x2="${W-Rm}" y1="${y(v)}" y2="${y(v)}" stroke="${i?"#E9EBF2":"#B9BECC"}"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="${fs}">${fN(v)}</text>`}
@@ -801,11 +846,11 @@ VIEWS.caudales=()=>{const D=cur(),M=curM();
   const aviso=Q.fut?`<div class="warnbar">Riego programado: todavía no hay lecturas del caudalímetro. Se muestra solo el óptimo.</div>`:!conR?`<div class="warnbar">Faltan lecturas del caudalímetro de ${M.nombre} para este día. Se muestra solo el óptimo.</div>`:"";
   const pill=r=>r==null?`<span class="pill">Sin dato</span>`:`<span class="pill ${qEst(r)==="ok"?"ok":qEst(r)} num">${fN(r*100)}%</span>`;
   const des=r=>r==null?"—":`<span style="color:${QTX[qEst(r)]};font-weight:600">${pcD(r)}</span>`;
-  const fila=x=>`<tr><td><b>${x.s.nombre.toUpperCase()}</b></td><td class="n r">${fN(x.ha,1)}</td><td class="n r">${Q.h}</td><td class="n r">${fN(x.opt)}</td><td class="n r">${conR?`<b>${fN(x.qr,1)}</b>`:"—"}</td><td class="n r">${des(conR?x.ri:null)}</td><td class="n r">${fN(x.opt*Q.h)}</td><td class="n r">${conR?`<b>${fN(x.vr)}</b>`:"—"}</td><td>${pill(conR?x.rv:null)}</td></tr>`;
+  const fila=x=>`<tr><td><b>${x.s.nombre.toUpperCase()}</b></td><td class="n r">${fN(x.ha,1)}</td><td class="n r">${fN(x.h,1)}</td><td class="n r">${fN(x.opt)}</td><td class="n r">${conR?`<b>${fN(x.qr,1)}</b>`:"—"}</td><td class="n r">${des(conR?x.ri:null)}</td><td class="n r">${fN(x.opt*x.h)}</td><td class="n r">${conR?`<b>${fN(x.vr)}</b>`:"—"}</td><td>${pill(conR?x.rv:null)}</td></tr>`;
   return`<div class="page">${head("")}${pdfB}</div>${nav}${aviso}
   <div class="sec"><h3>Caudal instantáneo por ${VO().se}</h3><div class="bd">${colsQ(Q,"i","m³/h",0)}</div></div>
   <div class="sec"><h3>Caudal acumulado por ${VO().se}</h3><div class="bd"><p class="cond" style="margin:0 0 8px">Total ${M.nombre}: <b class="num">${conR?fN(Q.real):"—"}</b> de <b class="num">${fN(Q.optTot)}</b> m³ óptimos${conR?` · <span style="color:${QTX[qEst(pc)]};font-weight:600">${fN(pc*100)}%</span>`:""}</p>${colsQ(Q,"a","m³",0)}</div></div>
-  <div class="sec"><h3>Datos por ${VO().se}</h3><div class="bd"><div class="tw"><table class="t"><thead><tr><th rowspan="2">${VO().se}</th><th rowspan="2" class="r">Sup. (ha)</th><th rowspan="2" class="r">Horas</th><th colspan="3" class="c">Caudal instantáneo (m³/h)</th><th colspan="3" class="c">Caudal acumulado (m³)</th></tr><tr><th class="r">Óptimo</th><th class="r">Real prom.</th><th class="r">Desvío</th><th class="r">Óptimo</th><th class="r">Real</th><th>Cumpl.</th></tr></thead><tbody>${s.map(fila).join("")}<tr><td><b>TOTAL ${M.nombre.toUpperCase()}</b></td><td class="n r"><b>${fN(M.ha,1)}</b></td><td class="n r">${Q.h*s.length}</td><td class="n r">${fN(qOpt)}</td><td class="n r"><b>${conR?fN(qReal,1):"—"}</b></td><td class="n r">${des(conR?qReal/qOpt:null)}</td><td class="n r">${fN(Q.optTot)}</td><td class="n r"><b>${conR?fN(Q.real):"—"}</b></td><td>${pill(pc)}</td></tr></tbody></table></div>
+  <div class="sec"><h3>Datos por ${VO().se}</h3><div class="bd"><div class="tw"><table class="t"><thead><tr><th rowspan="2">${VO().se}</th><th rowspan="2" class="r">Sup. (ha)</th><th rowspan="2" class="r">Horas</th><th colspan="3" class="c">Caudal instantáneo (m³/h)</th><th colspan="3" class="c">Caudal acumulado (m³)</th></tr><tr><th class="r">Óptimo</th><th class="r">Real prom.</th><th class="r">Desvío</th><th class="r">Óptimo</th><th class="r">Real</th><th>Cumpl.</th></tr></thead><tbody>${s.map(fila).join("")}<tr><td><b>TOTAL ${M.nombre.toUpperCase()}</b></td><td class="n r"><b>${fN(M.ha,1)}</b></td><td class="n r">${fN(s.reduce((a,x)=>a+x.h,0),1)}</td><td class="n r">${fN(qOpt)}</td><td class="n r"><b>${conR?fN(qReal,1):"—"}</b></td><td class="n r">${des(conR?qReal/qOpt:null)}</td><td class="n r">${fN(Q.optTot)}</td><td class="n r"><b>${conR?fN(Q.real):"—"}</b></td><td>${pill(pc)}</td></tr></tbody></table></div>
   <p class="hint" style="margin:10px 0 0">El caudalímetro está en el ${lo(VO().eq)} y los ${lo(VO().ses)} riegan uno tras otro: el caudal de cada ${lo(VO().se)} es la lectura mientras ese ${lo(VO().se)} está regando. El óptimo instantáneo es el caudal de diseño del ${lo(VO().se)}; el acumulado óptimo es ese caudal por las horas del plan. En el total, el instantáneo es el promedio de los ${lo(VO().ses)}.</p></div></div></div>${foot}`};
 /* ================= Módulo Análisis (21-10) =================
    Una sola página con botones (Mediciones · Eventos · Caudales · Suelo · Ósmosis) que cambian el contenido
@@ -940,6 +985,19 @@ function fotoDemo(k){const c=document.createElement("canvas");c.width=640;c.heig
 const tomarFoto=()=>{if(!fotoPend)return null;FOTOS.push(fotoPend);fotoPend=null;return FOTOS.length-1};
 const fotoB=r=>r.foto!=null?`<button class="icb" data-a="foto" data-v="${r.foto}" aria-label="Ver foto" title="Ver foto">${ic("photo_camera")}</button>`:"—";
 const selMod=id=>`<div class="fld"><label for="${id}">${VO().eq}</label><select id="${id}">${curT().mods.map(m=>`<option value="${m.i}"${m.i===S.m?" selected":""}>${m.nombre}</option>`).join("")}</select></div>`;
+let NP=null;
+function npRead(){if(!NP)return;const ms=$("#np-m");if(ms)NP.m=+ms.value;const di=$("#np-d");if(di&&di.value)NP.dia=di.value;document.querySelectorAll("[data-npv]").forEach(inp=>{const x=parseFloat(inp.value.replace(",","."));NP.v[+inp.dataset.npv]=x>0?x:null});document.querySelectorAll("[data-npp]").forEach(inp=>{const x=parseInt(inp.value);NP.pul[+inp.dataset.npp]=x>0?Math.min(12,x):1})}
+function npTot(){const t=Object.values(NP.v).reduce((a,x)=>a+(x>0?x:0),0),e=$("#np-tot");if(e)e.textContent=`${fN(t,t%1?1:0)} ${NP.modo==="mm"?"mm":"h"}`}
+function npDraw(){const T=curT(),M=T.mods[NP.m],dia=NP.per==="dia",u=NP.modo==="mm"?"mm":"h",lun=addD(monday(TODAY),NP.wk*7),dom=addD(lun,6);
+  const rows=M.secs.map((sc,i)=>`<div class="rw"><div><b>${sc.nombre.toUpperCase()}</b><small>${fN(mkHa(sc),1)} ha teórica</small></div><div class="vin"><input class="num" inputmode="decimal" data-npv="${i}" value="${NP.v[i]>0?String(NP.v[i]).replace(".",","):""}" aria-label="${sc.nombre} (${u})"><span>${u}</span></div>${dia?`<div class="pul"><button type="button" data-a="nppul" data-v="-1" data-i="${i}" aria-label="Menos pulsos" ${(NP.pul[i]||1)<=1?"disabled":""}>−</button><input class="num" data-npp="${i}" value="${NP.pul[i]||1}" aria-label="Pulsos ${sc.nombre}"><button type="button" data-a="nppul" data-v="1" data-i="${i}" aria-label="Más pulsos">+</button></div>`:""}</div>`).join("");
+  modal(`<div class="np"><div class="mhd"><h3>Nuevo plan de riego</h3><button class="mx" data-a="close" aria-label="Cerrar">×</button></div>
+  <span class="lb">Periodo del plan</span><div class="npseg"><button type="button" class="${dia?"":"on"}" data-a="npper" data-v="sem">Semanal</button><button type="button" class="${dia?"on":""}" data-a="npper" data-v="dia">Por día</button></div>
+  <div class="np2"><div><label class="lb" for="np-m">${VO().eq}</label><select id="np-m" data-npm="1">${T.mods.map(m=>`<option value="${m.i}"${m.i===NP.m?" selected":""}>${m.nombre.toUpperCase()}</option>`).join("")}</select></div>
+  <div>${dia?`<label class="lb" for="np-d">Día</label><input id="np-d" type="date" value="${NP.dia}">`:`<span class="lb">Semana</span><div class="npwk"><button type="button" data-a="npwk" data-v="-1" aria-label="Semana anterior">‹</button><div><b>Semana ${isoW(lun)}</b><small>${lun.getDate()} ${mes3(lun)} – ${dom.getDate()} ${mes3(dom)}${NP.wk===0?" · actual":""}</small></div><button type="button" data-a="npwk" data-v="1" aria-label="Semana siguiente">›</button></div>`}</div></div>
+  <div class="npu"><span class="lb">Ingresar como</span><span class="seg2"><button type="button" class="${NP.modo==="h"?"on":""}" data-a="npmodo" data-v="h">Horas</button><button type="button" class="${NP.modo==="mm"?"on":""}" data-a="npmodo" data-v="mm">mm</button></span><span style="flex:1"></span><input id="np-all" class="num" inputmode="decimal" placeholder="valor" aria-label="Valor para todos"><button type="button" class="ap" data-a="npall">Aplicar a todos</button></div>
+  <div class="npt ${dia?"dia":""}"><div class="r0"><span>${VO().se}</span><span>${dia?"Total del día":"Total semana"}</span>${dia?"<span style='text-align:center'>Pulsos</span>":""}</div>${rows}<div class="rt"><span>Total del ${lo(VO().eq)} (${dia?"día":"semana"})</span>${dia?"<span></span>":""}<b id="np-tot"></b></div></div>
+  <p class="hint">${dia?`Ingresa el total del día por ${lo(VO().se)} y en cuántos pulsos se aplica (riegos cortos, como arándanos). El total del ${lo(VO().eq)} es lo que después se compara con el caudalímetro.`:`Cada ${lo(VO().se)} se planifica de forma independiente (guía para el regador). El total del ${lo(VO().eq)} es lo que después se compara con el caudalímetro. Para indicar pulsos, planifica por día.`}</p>
+  <div class="mact"><button class="btn gh" data-a="close" type="button">Cancelar</button><button class="btn" data-a="splan" type="button">Guardar</button></div></div>`);$("#modal .mbox").classList.add("npw");npTot()}
 const acts=(a,t)=>`<div class="mact"><button class="btn gh" data-a="close" type="button">Cancelar</button><button class="btn" data-a="${a}" type="button">${t}</button></div>`;
 const A={
   side(){$("#side").classList.toggle("open")},
@@ -970,10 +1028,33 @@ const A={
   calv(v){S.cal.view=v;rer()},
   cq(v){const D=cur(),M=curM();if(v==="0"){S.cqd=null}else{const n=diaRiego(D,M,S.cqd||day0(TODAY),+v);if(n)S.cqd=n}rer()},
   wk(v){S.wk=Math.min(2,S.wk+(+v));rer()},
-  marco(){const D=cur();modal(`<h3>Marco de plantación</h3><table class="t p"><tbody><tr><td>Cultivo</td><td><b>${esc(D.c.cultivo)}</b></td></tr><tr><td>Distancia entre hileras</td><td class="n"><b>4,0 m</b></td></tr><tr><td>Distancia sobre hilera</td><td class="n"><b>2,0 m</b></td></tr><tr><td>Emisores por planta</td><td class="n"><b>4 · 1,6 L/h</b></td></tr><tr><td>Precipitación del sistema</td><td class="n"><b>0,80 mm/h</b></td></tr></tbody></table><div class="mact"><button class="btn" data-a="close">Cerrar</button></div>`)},
+  marco(){const D=cur(),T=curT(),fx=v=>v==null?"":String(v);
+    const fld=(sc,k)=>`<td class="c"><input class="num" inputmode="decimal" data-mk="${sc.code}|${k}" value="${fx(sc.mk[k])}" aria-label="${sc.nombre} ${k}"></td>`;
+    const rows=T.mods.map(m=>m.secs.map((sc,i)=>`<tr data-mkr="${sc.code}">${i===0?`<td class="eqc" rowspan="${m.secs.length}">${m.nombre.toUpperCase()}</td>`:""}<td><b>${sc.nombre.toUpperCase()}</b></td><td style="color:#7A8094;font-weight:600">${esc(D.c.cultivo.toUpperCase())}</td><td class="n r">${fN(sc.ha,2)}</td>${fld(sc,"ht")}${fld(sc,"eh")}${fld(sc,"dp")}${fld(sc,"de")}${fld(sc,"q")}${fld(sc,"li")}<td class="n r cg" data-o="got">${mkGot(sc.mk)?fN(mkGot(sc.mk)):"—"}</td><td class="n r cg" data-o="m3">${mkM3(sc.mk)?fN(mkM3(sc.mk),2):"—"}</td></tr>`).join("")).join("");
+    modal(`<div class="mhd"><h3>Marco de plantación</h3><button class="mx" data-a="close" aria-label="Cerrar">×</button></div>
+    <div class="mkbox"><div class="mk-f"><span><code>EH</code> distancia entre hileras</span><span><code>DE</code> distancia entre emisores/goteros</span><span><code>q</code> caudal por gotero</span><span><code>Líneas</code> líneas de riego por planta</span><span><code>Hectáreas</code> la teórica si existe; si no, la dibujada</span></div>
+    <div class="mk-c">Caudal teórico por ${lo(VO().se)}:<code>Q (L/h) = (10.000 / (EH × DE)) × Líneas × Hectáreas × q</code>Volumen para N horas:<code>m³ teórico = Q (L/h) × Horas / 1.000</code></div></div>
+    <div class="tw"><table class="t mkt"><thead><tr><th>${VO().eq}</th><th>${VO().se}</th><th>Cultivo</th><th class="r">Ha dibujada</th><th class="c">Ha teórica</th><th class="c">EH (m)</th><th class="c">DP (m)</th><th class="c">DE (m)</th><th class="c">q (L/h)</th><th class="c">Líneas</th><th class="r">Got/ha</th><th class="r">m³/h/ha</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="mact"><button class="btn gh" data-a="close">Cerrar</button><button class="btn" data-a="mkup">Actualizar</button></div>`,1);$("#modal .mbox").classList.add("mkw")},
+  mkup(){const T=curT();let bad=0;document.querySelectorAll("[data-mk]").forEach(inp=>{const[code,k]=inp.dataset.mk.split("|"),sc=T.mods.flatMap(m=>m.secs).find(x=>x.code===code),v=parseFloat(inp.value.replace(",","."));if(!sc)return;if(inp.value.trim()===""){sc.mk[k]=null}else if(v>0){sc.mk[k]=k==="li"?Math.round(v):v}else bad++});
+    T.mods.forEach(marcoRecalc);closeM();rer();toast(bad?"Marco actualizado (se ignoraron valores no válidos)":"Marco de plantación actualizado · caudales teóricos recalculados")},
   close(){closeM()},
-  nplan(){modal(`<h3>Nuevo plan de riego</h3>${selMod("np-m")}<div class="row2"><div class="fld"><label for="np-f">Fecha</label><input id="np-f" type="date" value="${dk(addD(TODAY,1))}"></div><div class="fld"><label for="np-h">Horas de riego</label><input id="np-h" type="number" min="1" max="24" value="6"></div></div>${acts("splan","Guardar plan")}`)},
-  splan(){const D=cur(),m=curT().mods[+$("#np-m").value],f=$("#np-f").value,h=Math.max(1,Math.min(24,+$("#np-h").value||0));if(!f)return;const[y,mo,d]=f.split("-").map(Number);const dt=new Date(y,mo-1,d);extra[D.key+"|"+m.code+"|"+dk(dt)]=h;S.cal.y=y;S.cal.mo=mo-1;closeM();rer();toast(`Plan guardado: ${m.nombre}, ${h} h el ${fD(dt)}`)},
+  nplan(){NP={per:"sem",modo:"h",m:S.m,wk:0,dia:dk(TODAY),v:{},pul:{}};npDraw()},
+  npper(v){npRead();NP.per=v;npDraw()},
+  npmodo(v){npRead();if(NP.modo!==v){const M=curT().mods[NP.m];M.secs.forEach((sc,i)=>{const x=NP.v[i],r=mmh(sc);if(x>0&&r)NP.v[i]=Math.round((v==="mm"?x*r:x/r)*10)/10})}NP.modo=v;npDraw()},
+  npwk(v){npRead();NP.wk=Math.max(-8,Math.min(8,NP.wk+(+v)));npDraw()},
+  npall(){npRead();const x=parseFloat(($("#np-all").value||"").replace(",","."));if(!(x>0)){toast("Escribe un valor para aplicar a todos");return}curT().mods[NP.m].secs.forEach((sc,i)=>NP.v[i]=x);npDraw()},
+  nppul(v,el){npRead();const i=+el.dataset.i;NP.pul[i]=Math.max(1,Math.min(12,(NP.pul[i]||1)+(+v)));npDraw()},
+  splan(){npRead();const D=cur(),M=curT().mods[NP.m],u=NP.modo==="mm"?"mm":"h";const vals=M.secs.map((sc,i)=>NP.v[i]>0?NP.v[i]:0);
+    if(!vals.some(x=>x>0)){toast(`Ingresa ${NP.modo==="mm"?"los mm":"las horas"} de al menos un ${lo(VO().se)}`);return}
+    if(NP.modo==="mm"&&M.secs.some((sc,i)=>vals[i]>0&&!mmh(sc))){toast(`Falta el marco de plantación de algún ${lo(VO().se)} para convertir mm a horas`);return}
+    const toH=(x,sc)=>NP.modo==="mm"?x/mmh(sc):x;let dias=[];
+    if(NP.per==="dia"){const[y,mo,d]=NP.dia.split("-").map(Number);dias=[new Date(y,mo-1,d)]}
+    else{const lun=addD(monday(TODAY),NP.wk*7),par=isoW(lun)%2===0;dias=(par?[0,2,4]:[1,3]).map(o=>addD(lun,o))}
+    const n=dias.length;dias.forEach(dt=>{extra[D.key+"|"+M.code+"|"+dk(dt)]={per:NP.per,modo:NP.modo,hs:M.secs.map((sc,i)=>vals[i]>0?Math.round(toH(vals[i],sc)/n*100)/100:0),mm:M.secs.map((sc,i)=>vals[i]>0?(NP.modo==="mm"?vals[i]:vals[i]*mmh(sc))/n:0),pul:NP.per==="dia"?M.secs.map((sc,i)=>NP.pul[i]||1):null}});
+    S.cal.y=dias[0].getFullYear();S.cal.mo=dias[0].getMonth();if(S.cal.view==="sem")S.cal.w=Math.round((monday(dias[0])-monday(TODAY))/(7*864e5));
+    const tot=vals.reduce((a,x)=>a+x,0);closeM();rer();
+    toast(NP.per==="dia"?`Plan guardado: ${M.nombre}, ${fN(tot,1)} ${u} el ${fD(dias[0])}`:`Plan semanal guardado: ${M.nombre}, ${fN(tot,1)} ${u} repartidos en ${n} riegos (${n===3?"lun-mié-vie":"mar-jue"})`)},
   nmed(){const M=curM();modal(`<h3>Nueva medición</h3>${selMod("nm-m")}<div class="fld"><label for="nm-b">${VO().bl}</label><select id="nm-b">${M.blocks.map(b=>`<option value="${b.bi}">${M.secs[b.s].nombre} · ${b.nombre}</option>`).join("")}</select></div><div class="row2"><div class="fld"><label for="nm-t">Tipo de medición</label><select id="nm-t"><option value="PV">Presión válvula (bar)</option><option value="PC">Presión cola (bar)</option><option value="AF">Aforo emisor (L/h)</option></select></div><div class="fld"><label for="nm-v">Valor</label><input id="nm-v" inputmode="decimal" placeholder="Ej: 1,5"></div></div>${fotoFld("med")}${acts("smed","Guardar medición")}`);if(S.b>=0)$("#nm-b").value=S.b;if(TIPOS[arguments[0]])$("#nm-t").value=arguments[0];$("#nm-m").onchange=e=>{const m=curT().mods[+e.target.value];$("#nm-b").innerHTML=m.blocks.map(b=>`<option value="${b.bi}">${m.secs[b.s].nombre} · ${b.nombre}</option>`).join("")}},
   smed(){const D=cur(),m=curT().mods[+$("#nm-m").value],b=m.blocks[+$("#nm-b").value],tk=$("#nm-t").value,T=TIPOS[tk],v=parseFloat($("#nm-v").value.replace(",","."));if(!(v>=0)){toast("Escribe el valor medido");return}
     const o={cl:D.cl.nombre,campo:D.c.id+"- "+D.c.nombre,ck:D.key,nombre:{PV:"VALVULA ",PC:"COLA ",AF:"EMISOR "}[tk]+(b.bi+1),codigo:b.code+"-"+{PV:"VE001",PC:"CO001",AF:"GT001"}[tk],tk,tipo:T.n,sector:b.s+1,cultivo:D.c.cultivo,fecha:new Date(),val:v,um:T.um,lim:T.lim,estado:estadoDe(v,T.lim),por:USR(),b,m,foto:tomarFoto()};
@@ -995,12 +1076,15 @@ document.addEventListener("click",e=>{
   if(S.pop&&!e.target.closest(".pop")){S.pop=null;renderTop()}
   if(!e.target.closest("#side"))$("#side").classList.remove("open");
 });
-document.addEventListener("change",e=>{if(e.target.dataset.foto){const f=e.target.files&&e.target.files[0];fotoPend=null;const pv=$("#f-foto-pv");if(pv)pv.hidden=true;if(!f)return;if(!/^image\//.test(f.type)){toast("El archivo debe ser una imagen");e.target.value="";return}const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);fotoPend=c.toDataURL("image/jpeg",.8);const p=$("#f-foto-pv");if(p){p.src=fotoPend;p.hidden=false}const tx=$("#f-foto-t");if(tx)tx.textContent="Cambiar foto"};im.onerror=()=>toast("No se pudo leer la foto");im.src=rd.result};rd.onerror=()=>toast("No se pudo leer la foto");rd.readAsDataURL(f);return}
+document.addEventListener("change",e=>{if(e.target.dataset.npm&&NP){npRead();NP.v={};NP.pul={};npDraw();return}if(e.target.dataset.foto){const f=e.target.files&&e.target.files[0];fotoPend=null;const pv=$("#f-foto-pv");if(pv)pv.hidden=true;if(!f)return;if(!/^image\//.test(f.type)){toast("El archivo debe ser una imagen");e.target.value="";return}const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);fotoPend=c.toDataURL("image/jpeg",.8);const p=$("#f-foto-pv");if(p){p.src=fotoPend;p.hidden=false}const tx=$("#f-foto-t");if(tx)tx.textContent="Cambiar foto"};im.onerror=()=>toast("No se pudo leer la foto");im.src=rd.result};rd.onerror=()=>toast("No se pudo leer la foto");rd.readAsDataURL(f);return}
   const fk=e.target.dataset.f;if(fk){S.fv[fk]=e.target.value;S.pg[fk.split(".")[0]]=0;rer();return}const k=e.target.dataset.c;if(!k)return;const v=+e.target.value;S.pv=false;
   if(k==="cli"){S.cli=v;S.campo=0}if(k==="cli"||k==="campo"){S.eq=false;S.fv={};S.off={};if(k==="campo")S.campo=v;S.t=0;S.m=0;S.s=-1;S.b=-1;S.vb=null;S.pg={};S.open={}}
   if(k==="t"){S.eq=false;S.t=v;S.m=0;S.s=-1;S.b=-1;S.vb=null}if(k==="m"){S.eq=true;S.m=v;S.s=-1;S.b=-1}if(k==="s"){S.eq=true;S.s=v;S.b=-1}if(k==="b")S.b=v;
   render();if(k==="campo"||k==="cli")toast(`Campo: ${cur().c.nombre} · ${cur().c.region}, ${cur().cl.pais}`)});
-document.addEventListener("input",e=>{const k=e.target.dataset.q;if(!k)return;S.q[k]=e.target.value;S.pg[k]=0;const pos=e.target.selectionStart;rer();const n=$("#q-"+k);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}});
+document.addEventListener("input",e=>{const t=e.target;
+  if(t.dataset.npv!=null&&NP){const x=parseFloat(t.value.replace(",","."));NP.v[+t.dataset.npv]=x>0?x:null;npTot();return}
+  if(t.dataset.mk){const tr=t.closest("tr"),k={};tr.querySelectorAll("[data-mk]").forEach(i=>{const v=parseFloat(i.value.replace(",","."));k[i.dataset.mk.split("|")[1]]=v>0?v:null});const g=mkGot(k),m=mkM3(k);tr.querySelector('[data-o="got"]').textContent=g?fN(g):"—";tr.querySelector('[data-o="m3"]').textContent=m?fN(m,2):"—";return}
+  const k=e.target.dataset.q;if(!k)return;S.q[k]=e.target.value;S.pg[k]=0;const pos=e.target.selectionStart;rer();const n=$("#q-"+k);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("#modal").hidden)closeM();else if(S.pop){S.pop=null;renderTop()}}});
 window.addEventListener("hashchange",()=>{const r=location.hash.slice(1);if(RUTAS[r]&&S.user){S.route=r;S.pop=null;$("#side").classList.remove("open");render()}});
 // pan y zoom del mapa
