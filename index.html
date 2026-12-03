@@ -1,0 +1,1020 @@
+<!doctype html><html lang="es"><head><meta name="robots" content="noindex"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>blum Demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout: réplica de la plataforma blum — barra lateral oscura de íconos, barra superior blanca con selectores de contexto, contenido en paneles blancos sobre gris azulado. Una sola apariencia clara, igual que la plataforma real. */
+:root{
+  --bosque:#002E2B; --turq:#77CFC9; --turq-d:#0E8F86; --turq-l:#DDF3F1;
+  --naranjo:#F64500; --rojo:#C30016; --azul:#3257FF;
+  --menu:#1C2229; --th:#363F49; --bg:#F4F5FA; --panel:#fff;
+  --ink:#2B2C2A; --txt:#6B6F82; --tit:#464855; --sel:#3B4781; --line:#E3E6EE; --soft:#F7F8FB;
+  --f:"Sora",system-ui,-apple-system,"Segoe UI",sans-serif; --fd:"IBM Plex Sans","Sora",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font:400 13px/1.45 var(--f);overflow:hidden}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--turq-d);outline-offset:2px}
+.ms{font-family:"Material Symbols Outlined";font-size:20px;line-height:1;font-style:normal;display:inline-block;vertical-align:middle;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;-webkit-font-feature-settings:"liga";font-feature-settings:"liga"}
+.num,td.n,.dato{font-family:var(--fd);font-variant-numeric:tabular-nums}
+
+/* ---------- Login ---------- */
+#login{position:fixed;inset:0;background:var(--bosque) center/cover no-repeat;display:flex;overflow:auto;padding:20px 16px;z-index:50}
+#login::before{content:"";position:fixed;inset:0;background:linear-gradient(120deg,rgba(0,46,43,.94) 0%,rgba(0,46,43,.8) 45%,rgba(0,46,43,.55) 100%);pointer-events:none}
+.lg-wrap{position:relative;margin:auto;width:100%;max-width:900px;display:grid;grid-template-columns:minmax(0,1fr) 400px;border-radius:18px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.45)}
+.lg-brand{color:#fff;min-width:0;padding:40px 36px;background:var(--bosque) center/cover no-repeat;display:flex;flex-direction:column;justify-content:space-between;gap:28px;position:relative;overflow:hidden}
+.lg-brand::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,46,43,.25),rgba(0,46,43,.62));pointer-events:none}
+.lg-brand>*{position:relative}
+.lg-brand img{height:44px;width:auto;display:block}
+.lg-brand h1{font-weight:500;font-size:30px;line-height:1.18;margin:0 0 12px;text-wrap:balance}
+.lg-brand h1 em{font-style:normal;color:var(--turq)}
+.lg-brand p{margin:0;color:#CFE5E2;font-size:13.5px;max-width:38ch}
+.lg-brand .by{font-family:var(--fd);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--turq);margin-bottom:14px}
+.lg-pts{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.lg-pts li{font-size:11px;border:1px solid rgba(119,207,201,.5);color:#DDF3F1;border-radius:20px;padding:3px 10px}
+.lg-card{background:#fff;padding:30px 30px 24px;min-width:0}
+.lg-card h2{margin:0;color:var(--bosque);font-size:20px;font-weight:700}
+.lg-card .sub{color:var(--txt);margin:2px 0 16px;font-size:12.5px}
+.lg-sec{font-family:var(--fd);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--turq-d);font-weight:700;margin:4px 0 8px;display:flex;align-items:center;gap:8px}
+.lg-sec::after{content:"";flex:1;height:1px;background:var(--line)}
+@media (max-width:760px){.lg-wrap{grid-template-columns:minmax(0,1fr);max-width:420px}.lg-brand{padding:18px 22px;flex-direction:row;align-items:center;gap:12px}.lg-brand img{height:30px}.lg-brand .txt,.lg-pts{display:none}.lg-brand .by{margin:0}.lg-card{padding:22px 20px 18px}}
+.fld{display:flex;flex-direction:column;gap:4px;margin-bottom:12px;min-width:0}
+.fld label{font-size:11px;font-weight:600;color:var(--tit)}
+.fld input,.fld select{border:1px solid #CCD0DB;border-radius:8px;padding:9px 11px;background:#fff;color:var(--sel);width:100%;min-width:0}
+.fld input::placeholder{color:#9AA0B8}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn-main{width:100%;border:0;border-radius:8px;padding:11px;background:var(--bosque);color:#fff;font-weight:600;margin-top:6px;display:flex;gap:8px;align-items:center;justify-content:center}
+.btn-main:hover{background:#01423E}
+.lg-err{color:var(--rojo);font-size:12px;min-height:18px;margin:2px 0}
+.lg-note{font-size:10.5px;color:#8A8FA3;margin:10px 0 0;text-align:center}
+
+/* ---------- Shell ---------- */
+#app{height:100%;display:flex}
+#side{width:52px;flex:none;background:var(--menu);color:#DCDCDC;position:relative;z-index:30}
+#side .in{position:absolute;inset:0 auto 0 0;width:52px;background:var(--menu);overflow:hidden auto;transition:width .18s;display:flex;flex-direction:column}
+#side.open .in,#side:hover .in{width:236px;box-shadow:6px 0 24px rgba(0,0,0,.25)}
+.brand{height:58px;flex:none;display:flex;align-items:center;padding:0 14px;gap:0;border-bottom:1px solid #2A323B;background:none;border-left:0;border-right:0;border-top:0;width:100%}
+.brand .ic{height:26px;width:auto}
+.brand .lg{height:26px;width:auto;display:none}
+#side.open .brand .lg,#side:hover .brand .lg{display:block}
+#side.open .brand .ic,#side:hover .brand .ic{display:none}
+.nav{list-style:none;margin:8px 0;padding:0;flex:1}
+.nav a,.nav button{display:flex;align-items:center;gap:14px;width:236px;padding:10px 16px;color:#DCDCDC;text-decoration:none;background:none;border:0;text-align:left;white-space:nowrap}
+.nav a:hover,.nav button:hover{background:#262E37;color:#fff}
+.nav .lbl{opacity:0;transition:opacity .15s}
+#side.open .lbl,#side:hover .lbl{opacity:1}
+.nav .on>a,.nav a.on{color:var(--turq)}
+.nav ul{list-style:none;padding:0;margin:0;display:none}
+#side.open .nav ul,#side:hover .nav ul{display:block}
+.nav ul a{padding:7px 16px 7px 50px;font-size:12px;color:#B7BDC6}
+.nav .grp{cursor:default}
+.nav .out{color:#FF5A6E}
+.nav .tag{font-size:9px;background:var(--turq);color:var(--bosque);border-radius:20px;padding:1px 7px;font-weight:700;margin-left:auto;margin-right:8px}
+#main{flex:1;min-width:0;display:flex;flex-direction:column;height:100%}
+#top{background:#fff;min-height:58px;flex:none;display:flex;align-items:center;gap:8px;padding:8px 16px;box-shadow:0 2px 12px rgba(25,42,70,.08);position:relative;z-index:20;flex-wrap:wrap}
+#top .sp{flex:1}
+.sel{appearance:none;-webkit-appearance:none;border:1px solid #CCD0DB;border-radius:8px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0h8L4 5z' fill='%23888'/%3E%3C/svg%3E") no-repeat right 8px center;padding:6px 22px 6px 9px;color:var(--sel);font-size:12px;max-width:150px;min-width:0}
+.sel.dark{background-color:var(--ink);color:#fff;border-color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0h8L4 5z' fill='%23fff'/%3E%3C/svg%3E")}
+.sel:disabled{color:#9AA0B8;background-color:#fff}
+.rng{border:1px solid #CCD0DB;border-radius:8px;padding:6px 10px;font-size:12px;color:var(--ink);font-family:var(--fd);white-space:nowrap}
+.icb{border:0;background:none;padding:6px;border-radius:8px;color:var(--tit);position:relative;display:inline-flex}
+.icb:hover{background:var(--soft)}
+.bdg{position:absolute;top:-4px;right:-8px;background:#FF4961;color:#fff;font-size:9.5px;border-radius:20px;padding:1px 5px;font-family:var(--fd)}
+.ava{width:30px;height:30px;border-radius:50%;background:var(--bosque);color:var(--turq);font-weight:700;font-size:11px;display:flex;align-items:center;justify-content:center;border:0}
+.pop{position:absolute;right:12px;top:54px;background:#fff;border-radius:10px;box-shadow:0 12px 40px rgba(25,42,70,.22);width:300px;max-width:calc(100vw - 80px);padding:8px;z-index:40}
+.pop h5{margin:6px 8px;font-size:12px;color:var(--tit)}
+.pop .it{display:flex;gap:10px;padding:8px;border-radius:8px;font-size:12px;align-items:flex-start}
+.pop .it:hover{background:var(--soft)}
+.pop .it small{display:block;color:#9AA0B8;font-family:var(--fd)}
+.pop button.it{width:100%;border:0;background:none;text-align:left}
+#view{flex:1;overflow:auto;min-height:0;display:flex;flex-direction:column}
+.page{padding:18px 20px 8px;flex:1;min-width:0}
+.foot{background:#fff;padding:10px 20px;font-size:11px;text-align:right;color:#8A8FA3;margin-top:16px;box-shadow:0 -1px 6px rgba(25,42,70,.05)}
+.foot b{color:var(--ink);font-weight:500}
+.demo-pill{font-family:var(--fd);font-size:10px;letter-spacing:.12em;background:var(--turq-l);color:var(--bosque);border-radius:20px;padding:3px 9px;font-weight:700;white-space:nowrap}
+
+/* ---------- Page pieces ---------- */
+.ph{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.ph h2{margin:0;font-size:20px;font-weight:700;color:var(--tit);display:flex;align-items:center;gap:6px}
+.ph h2.lt{font-weight:400;font-size:16px}
+.crumb{font-size:11px;color:#8A8FA3;margin-top:4px}
+.crumb b{color:var(--ink);font-weight:500}
+.ph .sp{flex:1}
+.btn{border:1px solid var(--bosque);background:var(--bosque);color:#fff;border-radius:8px;padding:7px 14px;font-size:12px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{background:#01423E}
+.btn.gh{background:#fff;color:var(--ink);border-color:#9AA0B8}
+.btn.gh:hover{background:var(--soft)}
+.btn.sm{padding:4px 10px;font-size:11px}
+.btn .ms{font-size:16px}
+.rb{width:28px;height:28px;border-radius:50%;border:1px solid var(--bosque);background:var(--bosque);color:#fff;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.rb.w{background:#fff;color:var(--ink);border-color:#C9CDD8;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.rb.w.on{background:var(--bosque);color:#fff;border-color:var(--bosque)}
+.rb .ms{font-size:16px}
+.card{background:var(--panel);border-radius:8px;padding:14px;box-shadow:0 1px 10px rgba(25,42,70,.06);margin-bottom:14px;min-width:0}
+.tools{display:flex;gap:6px;justify-content:flex-end;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.tools input{border:1px solid #CCD0DB;border-radius:8px;padding:6px 10px;font-size:12px;width:200px;max-width:100%}
+.tw{overflow-x:auto}
+table.t{border-collapse:collapse;width:100%;font-size:11.5px}
+table.t th{background:var(--th);color:#fff;text-align:left;padding:7px 8px;font-weight:600;font-size:11px;white-space:nowrap;vertical-align:bottom;border-right:1px solid #4A545F}
+table.t td{padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap;color:var(--ink)}
+table.t tr:nth-child(even) td{background:#FAFBFD}
+table.t td.c,table.t th.c{text-align:center}
+table.t td.r,table.t th.r{text-align:right}
+table.p th{background:var(--soft);color:#7A8094;font-size:10px;letter-spacing:.06em;text-transform:uppercase;border:0;border-bottom:1px solid var(--line);padding:9px 10px}
+table.p td{padding:11px 10px;background:#fff!important}
+table.p td b{font-weight:600}
+.pg{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:11px;flex-wrap:wrap}
+.pg .cnt{background:var(--bosque);color:#fff;border-radius:20px;padding:2px 9px;font-weight:600;font-family:var(--fd)}
+.pg .sp{flex:1}
+.pg button{border:0;background:none;padding:2px 7px;border-radius:5px;font-family:var(--fd)}
+.pg button.on{background:var(--bosque);color:#fff}
+.lim{display:inline-flex;border-radius:20px;overflow:hidden;font-family:var(--fd);font-size:10.5px;font-weight:700}
+.lim i{font-style:normal;padding:2px 9px;min-width:38px;text-align:center}
+.lim i:nth-child(1){background:#CDEDEA;color:var(--bosque)}.lim i:nth-child(2){background:var(--turq);color:var(--bosque)}.lim i:nth-child(3){background:var(--turq-d);color:#fff}
+.st-ok{color:var(--turq-d)}.st-warn{color:var(--naranjo)}.st-bad{color:var(--rojo)}
+.st-ok.ms,.st-warn.ms,.st-bad.ms{font-size:16px}
+.pill{display:inline-block;border-radius:6px;padding:2px 8px;font-size:10.5px;font-weight:600;border:1px solid var(--line);background:var(--soft);color:var(--tit)}
+.pill.ok{background:var(--turq-l);border-color:#BFE6E3;color:#07564F}
+.pill.warn{background:#FFE9DF;border-color:#FFD2BF;color:#A32F00}
+.pill.bad{background:#FBE1E4;border-color:#F5C2C8;color:var(--rojo)}
+.pill.dk{background:var(--ink);color:#fff;border-color:var(--ink);border-radius:20px;font-family:var(--fd)}
+.pill.bl{background:var(--azul);color:#fff;border-color:var(--azul);border-radius:20px;font-family:var(--fd)}
+.sw{width:30px;height:16px;border-radius:20px;background:var(--bosque);display:inline-block;position:relative;border:0;padding:0;vertical-align:middle}
+.sw::after{content:"";position:absolute;right:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff}
+.sw.off{background:#C9CDD8}.sw.off::after{right:auto;left:2px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:14px}
+.kc{background:#fff;border:1px solid #AEB4C2;border-radius:8px;padding:12px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:84px}
+.kc .v{font-family:var(--fd);font-size:20px;font-weight:700;color:var(--tit)}
+.kc .l{font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--tit)}
+.kc .tri{display:flex;justify-content:space-around;gap:6px}
+.kc .tri span{display:flex;flex-direction:column}
+.kc .tri small{font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.kl{background:#fff;border-radius:8px;padding:12px 14px;box-shadow:0 1px 10px rgba(25,42,70,.06)}
+.kl .l{font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#7A8094}
+.kl .v{font-family:var(--fd);font-size:24px;font-weight:700;color:var(--ink)}
+.kl small{color:#7A8094}
+.prog{height:4px;background:var(--line);border-radius:4px;margin-top:8px;overflow:hidden}.prog i{display:block;height:100%;background:var(--turq-d)}
+.sec{border:1px solid #AEB4C2;border-radius:8px;background:#fff;margin-bottom:14px;overflow:hidden;min-width:0}
+.sec>h3{margin:0;background:var(--bosque);color:#fff;text-align:center;font-size:15px;font-weight:600;padding:9px}
+.sec>.bd{padding:14px}
+.ch svg{width:100%;height:auto;display:block}
+.ch text{font-family:var(--fd);fill:#5B6074}
+.lgd{display:flex;gap:18px;justify-content:center;font-size:12px;margin-top:2px;flex-wrap:wrap;color:var(--ink)}
+.lgd i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.cond{text-align:center;font-size:12px;color:var(--ink);margin:4px 0 14px}.cond b{font-weight:600}.cond small{display:block;color:#8A8FA3;font-size:10px;margin-top:3px}
+.h4{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);margin:0 0 4px}
+.hint{font-size:11px;color:#7A8094;margin:0 0 10px}
+.flt{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:14px}
+.flt .sel{max-width:none;width:100%;padding:8px 22px 8px 10px}
+.flt .rng{text-align:center;background:#fff;padding:8px}
+.rnav{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 6px!important}.rnav button{border:0;background:none;font-size:18px;line-height:1;padding:2px 8px;border-radius:6px;color:var(--tit)}.rnav button:hover:not(:disabled){background:var(--soft)}.rnav button:disabled{opacity:.3;cursor:default}
+.empty{padding:26px;text-align:center;color:#8A8FA3}
+
+/* ---------- Mapa ---------- */
+#mapw{position:relative;flex:1;min-height:420px;background:#3b3a33;overflow:hidden}
+#map{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+#map.drag{cursor:grabbing}
+.mtools{position:absolute;left:10px;top:10px;display:flex;gap:6px;z-index:4}
+[data-tip]{position:relative}[data-tip]:hover::after,[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 6px);background:var(--ink);color:#fff;font:500 11px var(--f);padding:4px 9px;border-radius:6px;white-space:nowrap;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.mzoom{position:absolute;left:10px;bottom:14px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.mleg{position:absolute;left:52px;bottom:14px;background:rgba(255,255,255,.94);border-radius:8px;padding:6px 10px;font-size:10.5px;color:var(--ink);z-index:2;display:flex;gap:10px;flex-wrap:wrap;max-width:calc(100% - 70px)}
+.mleg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.mpanel{position:absolute;right:12px;top:12px;width:300px;max-width:calc(100% - 24px);max-height:calc(100% - 24px);overflow:auto;background:#fff;border-radius:10px;padding:14px;z-index:3;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.mpanel h3{margin:0 0 10px;font-size:17px;color:var(--tit);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mpanel .ph-img{height:64px;border-radius:6px;background:var(--bosque) url(img/patron-campo.jpg) 70% 30%/260% auto no-repeat;margin-bottom:8px}
+.mpanel table{width:100%;border-collapse:collapse;font-size:11px;margin:10px 0}
+.mpanel th{text-align:left;color:var(--tit);border-bottom:1px solid #AEB4C2;padding:3px 2px;font-size:10.5px}
+.mpanel td{padding:4px 2px;border-bottom:1px solid var(--line);color:var(--ink)}
+.mpanel td button{border:0;background:none;padding:0;color:var(--sel);text-decoration:underline;text-underline-offset:2px}
+.mpanel .btn{width:100%;justify-content:center}
+.mpanel.min>*:not(h3){display:none}
+.mpanel.min h3{margin:0}
+.pin{cursor:pointer}.pin:hover path{stroke:#002E2B}.cam{height:120px;width:183px;border-radius:6px;background:#111;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:11px;margin-top:4px;animation:camf .9s ease-out}@keyframes camf{0%{background:#fff}35%{background:#111}}
+.fprev{max-height:120px;border-radius:6px;align-self:flex-start;margin-top:4px}.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip-path:inset(50%)}.fbtn{align-self:flex-start;cursor:pointer}.vh:focus-visible+img,.fld:focus-within .fbtn{outline:2px solid var(--turq-d);outline-offset:2px}
+.pact{display:flex;gap:8px}.pcr{font-size:11px;margin:-4px 0 8px;color:#7A8094}.pcr button{border:0;background:none;padding:0;color:var(--sel);text-decoration:underline;text-underline-offset:2px}.pcr b{color:var(--ink);font-weight:600}.vbig{margin:10px 0 2px;display:flex;align-items:baseline;gap:8px}.vbig .num{font-size:30px;font-weight:700}.vbig small{color:#7A8094}
+.cell{stroke:#F2B632;stroke-width:1.6;cursor:pointer;transition:opacity .15s}
+.cell:hover{stroke:#fff}
+.cell.dim{opacity:.3}
+.cell.pick{stroke:#fff;stroke-width:3.5}
+
+/* ---------- Calendario ---------- */
+.calh{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.calh b{color:var(--ink);font-size:14px;font-weight:700}
+.seg{display:inline-flex;border:1px solid #9AA0B8;border-radius:6px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:5px 12px;font-size:11px}
+.seg button.on{background:var(--turq-d);color:#fff;font-weight:600}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:var(--line);gap:1px;border:1px solid var(--line);min-width:640px}
+.cal .dh{background:var(--bg);text-align:center;font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--ink);padding:6px 0}
+.cal .d{background:#fff;min-height:92px;padding:4px 5px;display:flex;flex-direction:column;gap:2px}
+.cal.wk .d{min-height:230px}
+.cal .d.o{background:#FAFAFA}.cal .d.o .dn{color:#B4B9C8}
+.cal .d.td{background:#EAF7F5}
+.cal .dn{text-align:right;font-family:var(--fd);font-size:11px;color:var(--ink)}
+.chip{font-family:var(--fd);font-size:10px;border-radius:4px;padding:1px 5px;background:var(--turq-l);color:var(--bosque);display:flex;justify-content:space-between;gap:4px;white-space:nowrap;overflow:hidden;border-left:3px solid var(--turq-d)}
+.chip.fut{background:#fff;border:1px dashed #9AC9C5;border-left:3px solid var(--turq)}
+.chip.nr{background:#FFE9DF;border-left-color:var(--naranjo);color:#7A2400}
+.chip.usr{background:var(--bosque);color:#fff;border-left-color:var(--turq)}
+.anc{display:flex;gap:8px;flex-wrap:wrap;margin:-2px 0 14px;padding:8px;background:#fff;border-radius:10px;box-shadow:0 1px 10px rgba(25,42,70,.06)}
+.anc a{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:20px;border:1px solid #CCD0DB;color:var(--tit);text-decoration:none;font-size:12.5px;font-weight:500;white-space:nowrap}
+.anc a:hover{background:var(--soft)}
+.anc a.on{background:var(--bosque);border-color:var(--bosque);color:#fff}
+.anc a i{width:9px;height:9px;border-radius:50%;display:inline-block;box-shadow:0 0 0 2px #fff}
+.anc a .ms{font-size:17px}
+.ang{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,470px),1fr));gap:0 14px}
+.an4{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.kl .v small{font-size:12px;font-weight:400;color:#7A8094}
+.kl .st{font-size:11.5px;font-weight:600;margin-top:6px}
+.kl>small{display:block;margin-top:2px}
+.gotas{display:flex;gap:3px;margin:6px 0 4px}
+.osh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border-radius:8px;padding:10px 14px;margin-bottom:14px;box-shadow:0 1px 10px rgba(25,42,70,.06)}
+.osh>div{flex:1;min-width:0}.osh b{display:block;color:var(--ink);font-size:14px;font-weight:600}.osh small{color:#7A8094;font-size:11.5px}
+.wkn{display:flex;align-items:center;background:#fff;border-radius:8px;padding:8px 12px;margin-bottom:10px}
+.wkn div{flex:1;text-align:center;font-size:11px}.wkn div b{display:block;color:var(--ink);font-size:13px}
+.wkn button{border:0;background:none;padding:4px 8px;font-size:16px}
+.warnbar{background:#FFF6C9;border:1px solid #F1E08A;border-radius:6px;padding:9px 12px;color:#6B5600;font-size:12px;margin-bottom:10px}
+
+/* ---------- Modal / toast ---------- */
+#modal{position:fixed;inset:0;background:rgba(10,20,20,.5);z-index:60;display:flex;align-items:center;justify-content:center;padding:16px}
+.mbox{background:#fff;border-radius:12px;padding:20px;width:420px;max-width:100%;max-height:90%;overflow:auto}
+.mbox h3{margin:0 0 14px;color:var(--bosque);font-size:16px}
+.mact{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--bosque);color:#fff;padding:10px 18px;border-radius:30px;font-size:12px;z-index:70;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.btn:disabled,.rb:disabled,.icb:disabled{opacity:.35;cursor:not-allowed}
+.mbox.wide{width:860px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+table.kv td{white-space:normal;padding:6px 10px}table.kv td:first-child{color:#7A8094;width:42%}
+.mbox.wide:has(.pdfb){width:1000px}.pdfb{display:flex;align-items:center;gap:10px;background:#3A3D42;color:#fff;padding:8px 12px;border-radius:6px 6px 0 0;font-size:12px}.pdfb b{flex:1;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pdfb span:last-child{font-family:var(--fd)}.pdfp{background:#6B6F76;padding:14px;border-radius:0 0 6px 6px}.pdfp svg{box-shadow:0 3px 14px rgba(0,0,0,.45)}
+.doch{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--bosque);padding-bottom:8px;margin-bottom:12px;color:var(--bosque);font-size:12px}.doch b{font-size:16px}.doch span{font-family:var(--fd);color:var(--tit)}
+.tree-b{border:0;background:none;padding:0;width:18px;color:var(--tit)}
+@media (max-width:640px){
+  .page{padding:14px 16px 8px}.sel{max-width:120px}.mpanel{width:240px;top:52px}
+  #side:hover .in{width:52px;box-shadow:none}#side:hover .lbl{opacity:0}#side:hover .nav ul{display:none}#side:hover .brand .lg{display:none}#side:hover .brand .ic{display:block}
+  #side.open .in{width:236px}#side.open .lbl{opacity:1}#side.open .nav ul{display:block}#side.open .brand .lg{display:block}#side.open .brand .ic{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div id="login" hidden>
+  <div class="lg-wrap">
+    <div class="lg-brand">
+      <div><img src="data:image/png;base64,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" alt="blum"></div>
+      <div class="txt">
+        <div class="by">Método de riego · Demo</div>
+        <h1>Lo que realmente pasa <em>en el campo.</em></h1>
+        <p>Recorre la plataforma con campos de ejemplo de Chile y Perú.</p>
+      </div>
+      <ul class="lg-pts"><li>Mapa y válvulas</li><li>Mediciones</li><li>Eventos</li><li>Plan de riego</li><li>Dashboards</li></ul>
+    </div>
+    <form class="lg-card" id="lgf" novalidate>
+      <h2>¡Bienvenido/a!</h2>
+      <div class="sub">Ingresa a la demo de blum</div>
+      <div class="lg-sec">Tus datos</div>
+      <div class="row2">
+        <div class="fld"><label for="f-nom">Nombre</label><input id="f-nom" autocomplete="given-name" placeholder="Tu nombre"></div>
+        <div class="fld"><label for="f-ape">Apellido</label><input id="f-ape" autocomplete="family-name" placeholder="Tu apellido"></div>
+      </div>
+      <div class="fld"><label for="f-sup">Superficie del campo (ha)</label><input id="f-sup" inputmode="decimal" placeholder="Ej: 120"></div>
+      <div class="row2">
+        <div class="fld"><label for="f-pais">País</label><select id="f-pais"></select></div>
+        <div class="fld"><label for="f-reg">Región</label><select id="f-reg"></select><input id="f-reg-t" placeholder="Región o estado" hidden></div>
+      </div>
+      <div class="lg-sec">Acceso</div>
+      <div class="row2">
+        <div class="fld"><label for="f-usr">Usuario</label><input id="f-usr" autocomplete="off" autocapitalize="none" placeholder="Usuario de la demo"></div>
+        <div class="fld"><label for="f-pwd">Contraseña</label><input id="f-pwd" type="password" autocomplete="off" placeholder="Contraseña"></div>
+      </div>
+      <div class="lg-err" id="lg-err" role="alert"></div>
+      <button class="btn-main" type="submit"><span class="ms">login</span>Ingresar a la demo</button>
+      <p class="lg-note">Tus datos quedan registrados por el equipo de blum. Los campos que verás son ficticios.</p>
+    </form>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <nav id="side" aria-label="Menú"><div class="in">
+    <button class="brand" data-a="side" aria-label="Abrir menú"><img class="ic" src="data:image/png;base64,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" alt=""><img class="lg" src="data:image/png;base64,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" alt="blum"></button>
+    <ul class="nav" id="nav"></ul>
+  </div></nav>
+  <div id="main">
+    <header id="top"></header>
+    <div id="view"></div>
+  </div>
+</div>
+<div id="modal" hidden></div>
+<div id="toast" hidden role="status"></div>
+
+<script>
+(()=>{
+"use strict";
+/* ================= utilidades ================= */
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+const rng=seed=>{let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const p2=n=>String(n).padStart(2,"0"), p3=n=>String(n).padStart(3,"0");
+const fN=(v,d=0)=>v==null?"—":Number(v).toLocaleString("es-CL",{minimumFractionDigits:d,maximumFractionDigits:d});
+const fD=d=>`${p2(d.getDate())}-${p2(d.getMonth()+1)}-${d.getFullYear()}`;
+const fDT=d=>`${fD(d)} ${p2(d.getHours())}:${p2(d.getMinutes())}`;
+const MES=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+const mes3=d=>MES[d.getMonth()].slice(0,3).toLowerCase();
+const day0=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const TODAY=day0(new Date());
+const monday=d=>{const x=day0(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
+const isoW=d=>{const x=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=x.getUTCDay()||7;x.setUTCDate(x.getUTCDate()+4-n);const y0=new Date(Date.UTC(x.getUTCFullYear(),0,1));return Math.ceil(((x-y0)/864e5+1)/7)};
+const dk=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+const ic=n=>`<span class="ms" aria-hidden="true">${n}</span>`;
+let toastT;const toast=m=>{const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2600)};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+
+/* ================= datos ficticios ================= */
+const CLIENTES=[
+ {id:"101",nombre:"Agrícola Quillay Alto",pais:"Chile",voc:{eq:"Equipo",se:"Sector",bl:"Bloque",eqs:"Equipos",ses:"Sectores",bls:"Bloques"},pref:"QA101",gente:["Rodrigo Fuentes","Camila Soto","Jorge Paredes"],campos:[
+   {id:"01",nombre:"Fundo El Maitén",region:"Maule",cultivo:"Cerezo",ha:84.6,q:.93,arid:0},
+   {id:"02",nombre:"Fundo Santa Elvira",region:"O'Higgins",cultivo:"Nogal",ha:61.2,q:.74,arid:0},
+   {id:"03",nombre:"Parcela Los Boldos",region:"Ñuble",cultivo:"Arándano",ha:28.4,q:.55,arid:0}]},
+ {id:"205",nombre:"Agro Pampa Dorada",pais:"Perú",voc:{eq:"Cabezal",se:"Turno",bl:"Lote",eqs:"Cabezales",ses:"Turnos",bls:"Lotes"},pref:"PD205",gente:["Luis Huamán","Rosa Quispe","Tomás Ccori"],campos:[
+   {id:"01",nombre:"Fundo La Huaca",region:"Ica",cultivo:"Uva de mesa",ha:97.2,q:.88,arid:1},
+   {id:"02",nombre:"Fundo Cerro Arena",region:"La Libertad",cultivo:"Palto",ha:132.5,q:.66,arid:1}]}
+];
+const TIPOS={PV:{n:"PRESION VALVULA",um:"bar",lim:[1.3,1.5,1.6],d:2,corto:"Presión Válvula"},PC:{n:"PRESIÓN COLA",um:"bar",lim:[0.7,0.9,1.5],d:2,corto:"Presión Cola"},AF:{n:"AFORO EMISOR",um:"L/h",lim:[1.45,1.6,1.75],d:2,corto:"Aforo Emisor"},AB:{n:"AMP BOMBA",um:"amp",lim:[10.35,11.5,12.65],d:2,corto:"Amp Bomba"}};
+const REQ={PV:1,PC:1,AF:2}, VENTANA=45;
+const MODC=["#8EDDE0","#A8E08A","#F2E58A","#E8867A"];
+const SECC=["#35C8F0","#FFD23F","#7ED957","#FF7A59","#B388FF","#00C9A7","#FF9F1C","#F06FB3","#9BE564","#5B8DEF","#FFE66D","#E4572E","#2EC4B6","#C792EA","#A0D911","#FF6B9A","#48CAE4","#F4A261"];
+const estadoDe=(v,l)=>v>=l[0]&&v<=l[2]?"ok":(v>=l[0]*.88&&v<=l[2]*1.12?"warn":"bad");
+// Geometría de cada terreno, calzada a mano con los cuarteles y caminos reales de su imagen aérea (img/<clave>-<terreno>.jpg).
+// Cada terreno tiene 4 equipos, cada equipo 4 sectores y cada sector 4 bloques (16 válvulas por equipo).
+// hil: sentido de las hileras en la foto ("v" verticales por defecto, "h" horizontales); la submatriz va perpendicular a ellas.
+// r: [x,y,ancho,alto] del equipo · f: desde dónde lo alimenta la matriz (["v",x] matriz vertical, ["h",y] horizontal)
+const GEO={
+ "101-01":[{pump:[232,560],mat:"M232 560L232 78M232 310L960 310",eq:[{r:[240,76,355,230],f:["v",232]},{r:[605,76,355,230],f:["h",310]},{r:[240,314,355,254],f:["v",232]},{r:[605,314,355,254],f:["h",310]}]},
+           {pump:[648,596],mat:"M648 596L648 114",eq:[{r:[500,114,140,98],f:["v",648]},{r:[425,222,215,114],f:["v",648]},{r:[352,346,288,106],f:["v",648]},{r:[300,464,340,112],f:["v",648]}]}],
+ "101-02":[{pump:[490,48],mat:"M490 48L490 552",eq:[{r:[6,62,476,240],f:["v",490]},{r:[500,62,480,238],f:["v",490]},{r:[6,310,476,240],f:["v",490]},{r:[500,310,480,240],f:["v",490]}]}],
+ "101-03":[{hil:"h",pump:[426,130],mat:"M426 130L426 632",eq:[{r:[188,144,232,240],f:["v",426]},{r:[432,144,242,240],f:["v",426]},{r:[188,392,232,240],f:["v",426]},{r:[432,392,242,240],f:["v",426]}]}],
+ "205-01":[{pump:[79,151],mat:"M79 151L900 151",eq:[{r:[90,0,400,146],f:["h",151]},{r:[495,0,340,146],f:["h",151]},{r:[86,156,404,238],f:["h",151]},{r:[495,156,405,238],f:["h",151]}]}],
+ "205-02":[{pump:[758,326],mat:"M758 62L758 582",eq:[{r:[262,62,488,256],f:["v",758]},{r:[766,62,334,256],f:["v",758]},{r:[262,332,488,250],f:["v",758]},{r:[766,332,334,250],f:["v",758]}]},
+           {pump:[740,124],mat:"M740 124L758 150L758 640",eq:[{r:[268,156,482,238],f:["v",758]},{r:[766,156,334,238],f:["v",758]},{r:[268,400,482,240],f:["v",758]},{r:[766,400,334,240],f:["v",758]}]}]
+};
+const cache={};
+function campoData(cl,c){
+  const key=cl.id+"-"+c.id; if(cache[key])return cache[key];
+  const R=rng(hash("blum"+key)), terrenos=[], meds=[], gauss=()=>(R()+R()+R()+R()-2)/1.15;
+  const G=GEO[key],areaT=G.map(g=>g.eq.reduce((a,e)=>a+e.r[2]*e.r[3],0)),areaC=areaT.reduce((a,b)=>a+b,0),haT=areaT.map(a=>c.ha*a/areaC);
+  for(let t=0;t<G.length;t++){let gs=0;const g=G[t],rot=0,cells=[],rects=g.eq.map(e=>e.r),pump={x:g.pump[0],y:g.pump[1]},mat=g.mat,feed=g.eq.map(e=>e.f),hil=g.hil||"v";
+    g.eq.forEach((e,mi)=>{const[rx,ry,rw,rh]=e.r,ar=rw/rh,[cols,rows]=ar>3.2?[8,2]:ar<.31?[2,8]:[4,4],cw=rw/cols,chh=rh/rows;
+      for(let r=0;r<rows;r++)for(let q=0;q<cols;q++){const x=rx+q*cw,y=ry+r*chh;cells.push({x,y,w:cw,h:chh,r,q,mi,sq:cols===8?q>>1:rows===8?r>>1:(q>>1)+2*(r>>1),vx:hil==="v"?x+8:x+cw/2,vy:hil==="v"?y+chh/2:y+8})}});
+    const bx0=Math.min(...rects.map(r=>r[0])),by0=Math.min(...rects.map(r=>r[1])),bx1=Math.max(...rects.map(r=>r[0]+r[2])),by1=Math.max(...rects.map(r=>r[1]+r[3])),cx=(bx0+bx1)/2,cy=(by0+by1)/2;
+    const poly=[[bx0,by0],[bx1,by0],[bx1,by1],[bx0,by1]],vbw=(Math.max(bx1,pump.x)-Math.min(bx0,pump.x)+120)*1.5,vbh=by1-by0+150,vb=[Math.min(bx0,pump.x)-60,Math.min(by0,pump.y)-70,Math.max(vbw,vbh*1.7),Math.max(vbh,vbw/1.7)];
+    const areaCell=haT[t]/areaT[t], mods=[];
+    for(let m=0;m<g.eq.length;m++){
+      const mc=cells.filter(k=>k.mi===m).sort((p,q)=>p.sq-q.sq||p.r-q.r||p.q-q.q);
+      const secs=[];
+      const eq=`${cl.pref}-A${c.id}-TR${p2(t+1)}-EQ${p3(m+1)}`;
+      mc.forEach((b,i)=>{
+        const si=b.sq; if(!secs[si])secs[si]={i:si,nombre:cl.voc.se+" "+(si+1),code:`${eq}-SE${p3(si+1)}`,col:SECC[(gs++)%SECC.length],blocks:[]};
+        Object.assign(b,{t,m,s:si,bi:i,nombre:cl.voc.bl+" "+(i+1),valv:"VALVULA "+(m*40+i+1),code:`${eq}-SE${p3(si+1)}-BL${p3(secs[si].blocks.length+1)}`,ha:b.w*b.h*areaCell,ndvi:Math.max(.25,Math.min(.92,.72+gauss()*.12-(R()<.07?.25:0))),meds:[]});
+        secs[si].blocks.push(b);
+      });
+      const md={i:m,nombre:cl.voc.eq+" "+(m+1),code:eq,secs,blocks:mc,ha:mc.reduce((s,b)=>s+b.ha,0),caudal:Math.round(mc.reduce((s,b)=>s+b.ha,0)*11.5),cx:mc.reduce((s,b)=>s+b.x+b.w/2,0)/mc.length,cy:mc.reduce((s,b)=>s+b.y+b.h/2,0)/mc.length};
+      secs.forEach(sc=>{sc.ha=sc.blocks.reduce((a,b)=>a+b.ha,0);sc.q=85+(hash(sc.code)%6)*5});md.caudal=secs.reduce((a,sc)=>a+sc.q,0);md.qdis=Math.max(...secs.map(sc=>sc.q));
+      mods.push(md);
+      // mediciones por bloque
+      mc.forEach((b,i)=>{
+        const mk=(tk,nombre,suf)=>{const T=TIPOS[tk];const out=R()<(1-c.q)*.5;const v=+(T.lim[1]*(1+gauss()*.05+(out?(R()<.5?-.28:.24):0))).toFixed(2);const f=addD(TODAY,-1-Math.floor(R()*42));f.setHours(8+Math.floor(R()*9),Math.floor(R()*60));
+          const o={cl:cl.nombre,campo:c.id+"- "+c.nombre,ck:key,nombre,codigo:b.code+"-"+suf,tk,tipo:T.n,sector:b.s+1,cultivo:c.cultivo,fecha:f,val:v,um:T.um,lim:T.lim,estado:estadoDe(v,T.lim),por:cl.gente[Math.floor(R()*cl.gente.length)],b,m:md};meds.push(o);b.meds.push(o)};
+        const full=R()<c.q,pr=full?1:.45;
+        if(R()<pr)mk("PV","VALVULA "+(m*40+i+1),"VE001");
+        if(R()<pr)mk("PC","COLA "+(b.bi%4+1),"CO001");
+        if(R()<pr)mk("AF","EMISOR "+(i+1),"GT001");
+        if(R()<pr)mk("AF","EMISOR "+(i+1),"GT001");
+      });
+      for(let w=0;w<7;w++){const T=TIPOS.AB;const v=+(T.lim[1]*(1+gauss()*.07+(R()<.12?.18:0))).toFixed(2);const f=addD(TODAY,-w*7-Math.floor(R()*5));f.setHours(9+Math.floor(R()*6),Math.floor(R()*60));
+        meds.push({cl:cl.nombre,campo:c.id+"- "+c.nombre,ck:key,nombre:"BOMBA RIEGO "+(m+1),codigo:`${cl.pref}-A${c.id}-CS01-EQ${p2(m+1)}-BR01`,tk:"AB",tipo:T.n,sector:"",cultivo:"",fecha:f,val:v,um:T.um,lim:T.lim,estado:estadoDe(v,T.lim),por:cl.gente[Math.floor(R()*cl.gente.length)],m:md})}
+    }
+    terrenos.push({i:t,nombre:"Terreno "+(t+1),code:`${cl.pref}-A${c.id}-TR${p2(t+1)}`,ha:haT[t],mods,cells,seed:hash(key+t),poly,rects,rot,pump,cx,cy,mat,feed,hil,vb});
+  }
+  meds.sort((a,b)=>b.fecha-a.fecha);
+  // eventos
+  const AS=[["Fuga en matriz","Falla","Hidráulica"],["Filtro de malla saturado","Mantención","Filtrado"],["Emisores tapados","Falla","Emisores"],["Válvula no abre","Falla","Hidráulica"],["Presión baja en cola","Revisión","Hidráulica"],["Mantención bomba de riego","Mantención","Eléctrica"],["Limpieza de filtros de anillas","Mantención","Filtrado"],["Rotura de lateral","Falla","Emisores"],["Tablero eléctrico con alarma","Falla","Eléctrica"],["Lavado de matrices y laterales","Mantención","Hidráulica"],["Calibración de inyector de fertilizante","Revisión","Fertirriego"],["Revisión de manómetros","Revisión","Hidráulica"]];
+  const evs=[], nE=10+Math.floor(R()*8), allM=terrenos.flatMap(t=>t.mods);
+  for(let i=0;i<nE;i++){const A=AS[Math.floor(R()*AS.length)],md=allM[Math.floor(R()*allM.length)],sc=md.secs[Math.floor(R()*md.secs.length)];
+    const f=addD(TODAY,-Math.floor(R()*60));f.setHours(8+Math.floor(R()*9),Math.floor(R()*60));const pr=["Urgente","Media","Media","Baja"][Math.floor(R()*4)];
+    const solved=R()<c.q*.75, dias=1+Math.floor(R()*(pr==="Urgente"?3:pr==="Media"?7:14)), per=A[1]==="Mantención"?["Mensual","Semanal","Trimestral"][Math.floor(R()*3)]:"Única";
+    const fs=addD(f,dias); const ok=solved&&fs<=new Date();
+    evs.push({n:0,cl:cl.nombre,campo:c.id+"- "+c.nombre,equipo:md.nombre,sector:sc.nombre,estado:ok?"Solucionado":(R()<.4?"En proceso":"Pendiente"),asunto:A[0]+" · "+sc.nombre,fecha:f,tipo:A[1],cat:A[2],resp:cl.gente[Math.floor(R()*cl.gente.length)],prio:pr,per,prox:per==="Única"?null:addD(f,per==="Semanal"?7:per==="Mensual"?30:90),por:cl.gente[Math.floor(R()*cl.gente.length)],solPor:ok?cl.gente[Math.floor(R()*cl.gente.length)]:"",fsol:ok?fs:null,dias:ok?dias:null})}
+  evs.sort((a,b)=>b.fecha-a.fecha).forEach((e,i)=>e.n=evs.length-i);
+  return cache[key]={key,cl,c,terrenos,meds,evs};
+}
+// plan de riego: función determinística por módulo y día
+const extra={};
+function planDia(D,md,d){
+  const k=D.key+"|"+md.code+"|"+dk(d); const R=rng(hash(k)); const dow=d.getDay(); const diff=Math.round((day0(d)-TODAY)/864e5);
+  const par=isoW(d)%2===0,toca=par?(dow===1||dow===3||dow===5):(dow===2||dow===4);R();
+  let h=0; if(diff>-150&&diff<28&&toca)h=8+Math.floor(R()*3);
+  const usr=extra[k]; if(usr!=null)h=usr;
+  if(!h)return null;
+  const plan=Math.round(h*md.caudal), teo=Math.round(plan*(.93+R()*.16));
+  let real=null; if(diff<=0){real=R()<(.04+(1-D.c.q)*.3)?null:Math.round(plan*(.8+D.c.q*.12+R()*.16))}
+  return{h,plan,teo,real,fut:diff>0,usr:usr!=null};
+}
+function semana(D,md,lun){let plan=0,real=0,teo=0,h=0,dias=0,sinL=0,pas=0;for(let i=0;i<7;i++){const p=planDia(D,md,addD(lun,i));if(!p)continue;plan+=p.plan;teo+=p.teo;h+=p.h;dias++;if(!p.fut){pas++;if(p.real==null)sinL++;else real+=p.real}}
+  return{plan,real:pas-sinL>0?real:null,teo,h,dias,sinL,pas}}
+const cumpPill=(real,plan)=>{if(real==null||!plan)return`<span class="pill">Sin medición</span>`;const p=real/plan*100;return`<span class="pill ${p>=95&&p<=108?"ok":p>=85?"warn":"bad"} num">${fN(p)}%</span>`};
+
+/* ================= estado ================= */
+const S={user:null,cli:0,campo:0,t:0,m:0,s:-1,b:-1,route:"campo",map:{marc:true,matriz:true,sub:false,ndvi:false},vb:null,pg:{},q:{},cal:{y:TODAY.getFullYear(),mo:TODAY.getMonth(),view:"mes"},wk:0,open:{},fl:{},fv:{},off:{},av:"arbol",pop:null,canEdit:false,regs:null,panelMin:innerWidth<640};
+// usuario ficticio del campo que firma lo que se registra en la demo
+const USR=()=>CLIENTES[S.cli].gente[0];
+const VO=()=>CLIENTES[S.cli].voc, lo=x=>x.toLowerCase();
+const cur=()=>{const cl=CLIENTES[S.cli],c=cl.campos[S.campo];return campoData(cl,c)};
+const curT=()=>cur().terrenos[S.t], curM=()=>curT().mods[S.m];
+const RUTAS={campo:["Campo"],mediciones:["Equipos","Mediciones"],eventos:["Equipos","Eventos"],activos:["Equipos","Activos"],calendario:["Plan de Riego","Calendario"],resumen:["Plan de Riego","Resumen Semanal"],historial:["Plan de Riego","Historial"],"dash-mediciones":["Análisis","Mediciones"],"dash-eventos":["Análisis","Eventos"],caudales:["Análisis","Caudales"],suelo:["Análisis","Suelo"],osmosis:["Análisis","Ósmosis inversa"],documentos:["Información","Documentos"],registros:["Registros de la demo"]};
+
+/* ================= login ================= */
+const REG={Chile:["Arica y Parinacota","Tarapacá","Antofagasta","Atacama","Coquimbo","Valparaíso","Metropolitana","O'Higgins","Maule","Ñuble","Biobío","La Araucanía","Los Ríos","Los Lagos","Aysén","Magallanes"],
+ "Perú":["Piura","Lambayeque","La Libertad","Áncash","Lima","Ica","Arequipa","Moquegua","Tacna","Otra"],
+ "México":["Baja California","Sonora","Sinaloa","Chihuahua","Jalisco","Michoacán","Guanajuato","Otro"]};
+// acceso de la demo: se compara una huella del usuario y la contraseña (barrera simple, no seguridad real)
+const ACCESO=3080297192, ACCESO_ADMIN=402135625;
+function initLogin(){
+  $("#login").style.backgroundImage="url(img/101-02-0.jpg)";
+  const P=$("#f-pais"),Rg=$("#f-reg"),Rt=$("#f-reg-t");
+  P.innerHTML=["Chile","Perú","México","Otro país"].map(p=>`<option>${p}</option>`).join("");
+  const fill=()=>{const l=REG[P.value];Rg.hidden=!l;Rt.hidden=!!l;if(l)Rg.innerHTML=`<option value="">Selecciona</option>`+l.map(r=>`<option>${esc(r)}</option>`).join("")};
+  P.onchange=fill;fill();
+  // trama "Campo" del manual de marca, en Turquesa sobre Bosque
+  $(".lg-brand").style.backgroundImage="url(img/patron-campo.jpg)";
+  $("#lgf").addEventListener("submit",e=>{e.preventDefault();
+    const nom=$("#f-nom").value.trim(),ape=$("#f-ape").value.trim(),sup=parseFloat($("#f-sup").value.replace(",", ".")),pais=P.value,reg=(REG[pais]?Rg.value:Rt.value).trim();
+    const err=m=>{$("#lg-err").textContent=m},cred=hash("blum-demo|"+$("#f-usr").value.trim().toLowerCase()+"|"+$("#f-pwd").value);
+    // usuario administrador (equipo blum): entra sin completar datos y no queda en los registros
+    if(cred===ACCESO_ADMIN){err("");const a={nombre:"Equipo",apellido:"blum",admin:true,ok:ACCESO_ADMIN};S.user=a;store.set("blumDemoUser",a);return entrar()}
+    if(!nom||!ape)return err("Escribe tu nombre y apellido.");
+    if(!(sup>0))return err("Indica la superficie de tu campo en hectáreas.");
+    if(!reg)return err("Indica la región donde está tu campo.");
+    if(cred!==ACCESO)return err("Usuario o contraseña incorrectos. Pídelos al equipo de blum.");
+    err("");
+    const u={nombre:nom.slice(0,60),apellido:ape.slice(0,60),superficie_ha:sup,pais,region:reg.slice(0,60),fecha:new Date().toISOString()};
+    u.ok=ACCESO;S.user=u;store.set("blumDemoUser",u);guardarRegistro(u);entrar();
+  });
+}
+let dbP=null;const getDb=()=>dbP||(dbP=(window.claude&&window.claude.use?window.claude.use("db"):Promise.resolve(null)).catch(()=>null));
+async function guardarRegistro(u){try{const db=await getDb();if(!db)return;const{ok,...reg}=u;await db.collection("registros").add(reg)}catch(e){}}
+function entrar(){$("#login").hidden=true;$("#app").hidden=false;if(location.hash.length>1&&RUTAS[location.hash.slice(1)])S.route=location.hash.slice(1);render();checkEditor()}
+function salir(){S.user=null;store.del("blumDemoUser");$("#app").hidden=true;$("#login").hidden=false;$("#f-pwd").value=""}
+async function checkEditor(){try{const us=await window.claude.use("user");S.canEdit=us?await us.canEdit():false}catch(e){S.canEdit=false}if(S.canEdit)renderNav()}
+let cargando=false;async function cargarRegs(){if(cargando)return;cargando=true;try{const db=await getDb();if(!db){S.regs=S.regs||[];return}const sn=await db.collection("registros").limit(1000).get();S.regs=sn.docs.map(d=>d.data()||{}).sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha)))}catch(e){S.regs=S.regs||[]}finally{cargando=false;if(S.route==="registros")rer()}}
+
+/* ================= shell ================= */
+function renderNav(){
+  const L=(r,i,t)=>`<li><a href="#${r}" class="${S.route===r?"on":""}">${ic(i)}<span class="lbl">${t}</span></a></li>`;
+  const G=(i,t,subs)=>`<li class="${subs.some(s=>s[0]===S.route)?"on":""}"><a href="#${subs[0][0]}" class="grp">${ic(i)}<span class="lbl">${t}</span></a><ul>${subs.map(s=>`<li><a href="#${s[0]}" class="${S.route===s[0]?"on":""}">${s[1]}</a></li>`).join("")}</ul></li>`;
+  $("#nav").innerHTML=L("campo","potted_plant","Campo")+G("handyman","Equipos",[["mediciones","Mediciones"],["eventos","Eventos"],["activos","Activos"]])+G("water_drop","Plan de Riego",[["calendario","Calendario"],["resumen","Resumen Semanal"],["historial","Historial"]])+G("monitoring","Análisis",AN.map(a=>[a[0],a[1]]))+G("folder","Información",[["documentos","Documentos"]])+(S.canEdit?`<li><a href="#registros" class="${S.route==="registros"?"on":""}">${ic("group")}<span class="lbl">Registros</span><span class="tag lbl">INTERNO</span></a></li>`:"")+`<li><button class="out" data-a="salir">${ic("power_settings_new")}<span class="lbl">Cerrar sesión</span></button></li>`;
+}
+function ctxSel(levels,cls=""){
+  const D=cur(),T=curT(),M=curM();let h="";
+  const o=(v,t,sel)=>`<option value="${v}"${sel?" selected":""}>${esc(t)}</option>`;
+  if(levels>=1)h+=`<select class="sel ${cls}" data-c="t" aria-label="Terreno">${D.terrenos.map(t=>o(t.i,t.nombre,t.i===S.t)).join("")}</select>`;
+  if(levels>=2)h+=`<select class="sel ${cls}" data-c="m" aria-label="${VO().eq}">${T.mods.map(m=>o(m.i,m.nombre,m.i===S.m)).join("")}</select>`;
+  if(levels>=3)h+=`<select class="sel ${cls}" data-c="s" aria-label="${VO().se}">${o(-1,"Seleccione "+VO().se,S.s<0)}${M.secs.map(s=>o(s.i,s.nombre,s.i===S.s)).join("")}</select>`;
+  if(levels>=4)h+=`<select class="sel ${cls}" data-c="b" aria-label="${VO().bl}"${S.s<0?" disabled":""}>${o(-1,"Seleccione "+VO().bl,S.b<0)}${S.s>=0?M.secs[S.s].blocks.map(b=>o(b.bi,b.nombre,b.bi===S.b)).join(""):""}</select>`;
+  return h;
+}
+function alertas(){const D=cur();const a=[];D.evs.filter(e=>e.estado!=="Solucionado").slice(0,4).forEach(e=>a.push({i:"build",c:e.prio==="Urgente"?"st-bad":"st-warn",t:e.asunto,s:`${e.prio} · ${fD(e.fecha)}`,r:"eventos"}));D.meds.filter(m=>m.estado==="bad").slice(0,3).forEach(m=>a.push({i:"speed",c:"st-bad",t:`${m.nombre}: ${fN(m.val,2)} ${m.um} fuera de rango`,s:fDT(m.fecha),r:"mediciones"}));return{list:a,n:D.evs.filter(e=>e.estado!=="Solucionado").length+D.meds.filter(m=>m.estado==="bad").length}}
+function renderTop(){
+  const cl=CLIENTES[S.cli],lv={campo:4,calendario:2,historial:2,resumen:1}[S.route]||0,al=alertas();
+  const ini=((S.user?.nombre||"D")[0]+(S.user?.apellido||"")[0]).toUpperCase();
+  const d0=addD(TODAY,-180);
+  $("#top").innerHTML=`<button class="icb" data-a="full" aria-label="Pantalla completa">${ic("fullscreen")}</button>${ctxSel(lv)}${S.route==="campo"?`<span class="rng">${fD(d0)} al ${fD(TODAY)}</span>`:""}<span class="sp"></span><span class="demo-pill" title="Datos ficticios">DEMO</span>
+  <select class="sel" data-c="cli" aria-label="Cliente">${CLIENTES.map((c,i)=>`<option value="${i}"${i===S.cli?" selected":""}>${c.id}- ${esc(c.nombre)}</option>`).join("")}</select>
+  <select class="sel dark" data-c="campo" aria-label="Campo">${cl.campos.map((c,i)=>`<option value="${i}"${i===S.campo?" selected":""}>${c.id}- ${esc(c.nombre)}</option>`).join("")}</select>
+  <button class="icb" data-a="pop" data-v="al" aria-label="Alertas">${ic("notifications")}<span class="bdg">${al.n}</span></button>
+  <button class="ava" data-a="pop" data-v="us" aria-label="Mi cuenta">${esc(ini)}</button>
+  ${S.pop==="al"?`<div class="pop"><h5>Alertas de ${esc(cur().c.nombre)}</h5>${al.list.map(a=>`<a class="it" href="#${a.r}" style="text-decoration:none;color:inherit"><span class="ms ${a.c}">${a.i}</span><span>${esc(a.t)}<small>${esc(a.s)}</small></span></a>`).join("")||`<div class="empty">Sin alertas</div>`}</div>`:""}
+  ${S.pop==="us"?`<div class="pop"><div class="it"><span class="ms">person</span><span><b style="color:var(--ink)">${esc(S.user.nombre)} ${esc(S.user.apellido)}</b><small>${S.user.admin?"Usuario administrador":`${fN(S.user.superficie_ha,1)} ha · ${esc(S.user.region)}, ${esc(S.user.pais)}`}</small></span></div><button class="it" data-a="salir"><span class="ms st-bad">power_settings_new</span>Cerrar sesión</button></div>`:""}`;
+}
+const head=(icon,light)=>{const r=RUTAS[S.route],t=r[0]==="Análisis"?"Análisis":r[r.length-1];return`<div class="ph"><div><h2 class="${light?"lt":""}">${icon?ic(icon):""}${t}</h2>${light?"":`<div class="crumb"><b>Inicio</b> &nbsp;›&nbsp; ${r.join(" &nbsp;›&nbsp; ")}</div>`}</div><span class="sp"></span>`};
+const foot=`<div class="foot">© ${TODAY.getFullYear()} <b>blum</b> · Método de riego · Demo con datos ficticios</div>`;
+function render(){renderNav();renderTop();renderView()}
+function renderView(){const v=$("#view");const f=VIEWS[S.route]||VIEWS.campo;const keep=v.scrollTop;v.innerHTML=f();if(RUTAS[S.route]&&RUTAS[S.route][0]==="Análisis"){const ph=v.querySelector(".ph");if(ph)ph.insertAdjacentHTML("afterend",anChips())}if(S.route==="campo")drawMap();v.scrollTop=S._same?keep:0;S._same=false}
+const rer=()=>{S._same=true;renderView()};
+
+/* ================= tablas ================= */
+function tabla(id,cols,rows,o={}){
+  const ps=o.ps||10,q=(S.q[id]||"").toLowerCase();
+  if(q)rows=rows.filter(r=>cols.some(c=>String(c.f(r)).toLowerCase().includes(q)));
+  const n=rows.length,np=Math.max(1,Math.ceil(n/ps));const p=Math.min(S.pg[id]||0,np-1);S.pg[id]=p;
+  const pgs=[];for(let i=0;i<np;i++)if(i<3||i===np-1||Math.abs(i-p)<2)pgs.push(i);
+  let last=-1;const pb=pgs.map(i=>{const gap=i-last>1?"<span>…</span>":"";last=i;return gap+`<button class="${i===p?"on":""}" data-a="pg" data-t="${id}" data-v="${i}">${i+1}</button>`}).join("");
+  return`<div class="tw"><table class="t ${o.cls||""}"><thead>${o.pre||""}<tr>${cols.map(c=>`<th class="${c.c||""}">${c.t}</th>`).join("")}</tr></thead><tbody>${rows.slice(p*ps,p*ps+ps).map(r=>`<tr>${cols.map(c=>`<td class="${c.c||""}">${c.f(r)}</td>`).join("")}</tr>`).join("")||`<tr><td colspan="${cols.length}" class="empty">Sin registros</td></tr>`}</tbody></table></div><div class="pg">Mostrando <span class="cnt">${fN(n)} Registro(s)</span><span class="sp"></span>${np>1?pb:""}</div>`;
+}
+const filtros=(id,defs)=>S.fl[id]?`<div class="flt" style="margin-bottom:10px">${defs.map(d=>`<select class="sel" data-f="${id}.${d[0]}" aria-label="${d[1]}">${d[2].map(o=>`<option value="${o[0]}"${(S.fv[id+"."+d[0]]||"")===o[0]?" selected":""}>${o[1]}</option>`).join("")}</select>`).join("")}</div>`:"";
+const filtrar=(id,rows,keys)=>S.fl[id]?rows.filter(r=>keys.every(k=>!S.fv[id+"."+k]||String(r[k])===S.fv[id+"."+k])):rows;
+const fbtn=id=>`<button class="rb ${S.fl[id]?"":"w"}" aria-label="Filtrar" title="Filtrar" aria-pressed="${!!S.fl[id]}" data-a="flt" data-v="${id}">${ic("filter_alt")}</button>`;
+const buscar=id=>`<input type="search" id="q-${id}" data-q="${id}" placeholder="Buscar…" value="${esc(S.q[id]||"")}" aria-label="Buscar">`;
+const stI=e=>`<span class="ms st-${e}" title="${{ok:"Óptimo",warn:"Atención",bad:"Fuera de rango"}[e]}">${{ok:"check_circle",warn:"error",bad:"cancel"}[e]}</span>`;
+const lim=l=>`<span class="lim">${l.map(x=>`<i>${fN(x,x<10?1:2)}</i>`).join("")}</span>`;
+const prio=p=>`<span class="pill ${p==="Urgente"?"bad":p==="Media"?"warn":""}">${p}</span>`;
+const est=e=>`<span class="pill ${e==="Solucionado"?"ok":e==="En proceso"?"warn":"bad"}">${e}</span>`;
+
+/* ================= gráficos (SVG propio) ================= */
+function barras(o){
+  // el lienzo se adapta al ancho disponible para que el texto no se agrande ni se achique
+  const big=innerWidth>=900,W=big?1180:640,H=o.h||(big?340:300),L=big?64:46,Rm=20,T=30,B=46,pw=W-L-Rm,phh=H-T-B,n=o.cats.length,fs=big?12:11;
+  const tot=o.cats.map((_,i)=>o.series.reduce((s,r)=>s+(r.v[i]||0),0));
+  let mx=o.pct?100:Math.max(1,...(o.stack?tot:o.series.flatMap(s=>s.v.map(x=>x||0))));
+  if(!o.pct){if(mx<40)mx=Math.ceil(mx/4)*4;else{const q=mx/4,e=Math.pow(10,Math.floor(Math.log10(q))),f=q/e;mx=(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e*4}}
+  const y=v=>T+phh-(v/mx)*phh;let g="";
+  for(let i=0;i<=4;i++){const v=mx*i/4;g+=`<line x1="${L}" x2="${W-Rm}" y1="${y(v)}" y2="${y(v)}" stroke="${i?"#E9EBF2":"#B9BECC"}"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="${fs}">${fN(v,0)}${o.pct?"%":""}</text>`}
+  const k=o.series.length,bw=pw/n,gw=o.stack?Math.min(bw*.46,big?220:120):Math.min(bw*.62,(big?96:56)*k);
+  o.cats.forEach((c,i)=>{const x0=L+bw*i+(bw-gw)/2;let acc=0;
+    o.series.forEach((s,j)=>{let v=s.v[i]||0;const raw=v;if(o.pct)v=tot[i]?v/tot[i]*100:0;const pl=o.pct?fN(v,1)+"%":fN(raw);
+      if(o.stack){const yy=y(acc+v),hh=y(acc)-yy;if(hh>0)g+=`<rect x="${x0}" y="${yy}" width="${gw}" height="${hh}" fill="${s.c}"><title>${esc(c)} · ${s.n}: ${fN(raw)}</title></rect>`+(hh>18?`<text x="${x0+gw/2}" y="${yy+hh/2+5}" text-anchor="middle" font-size="${fs+2}" style="fill:${s.tc||"#16281A"};font-weight:700">${pl}</text>`:"");acc+=v}
+      else{const w=gw/k-(big?8:4),xx=x0+j*(gw/k)+(big?4:2),yy=y(v);g+=`<rect x="${xx}" y="${yy}" width="${w}" height="${Math.max(0,T+phh-yy)}" fill="${s.cs?s.cs[i]:s.c}" rx="3"><title>${esc(c)} · ${s.n}: ${fN(raw)}</title></rect>`+(w>=String(fN(raw)).length*(fs*.62)?`<text x="${xx+w/2}" y="${yy-6}" text-anchor="middle" font-size="${fs+1}" style="fill:#2B2C2A;font-weight:700">${fN(raw)}</text>`:"")}});
+    if(o.pct&&tot[i])g+=`<text x="${L+bw*i+bw/2}" y="${T-9}" text-anchor="middle" font-size="${fs+1}" style="fill:#2B2C2A;font-weight:700">${fN(tot[i])}</text>`;
+    g+=`<text x="${L+bw*i+bw/2}" y="${T+phh+22}" text-anchor="middle" font-size="${fs+1}" style="fill:#2B2C2A;font-weight:600;font-family:Sora,sans-serif">${esc(c)}</text>`});
+  return`<div class="ch"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.alt||"Gráfico de barras")}">${g}${o.yl?`<text x="14" y="${T+phh/2}" transform="rotate(-90 14 ${T+phh/2})" text-anchor="middle" font-size="${fs}">${o.yl}</text>`:""}</svg>${o.nolg?"":`<div class="lgd">${o.series.map(s=>`<span><i style="background:${s.c}"></i>${s.n}</span>`).join("")}</div>`}</div>`;
+}
+function lineas(o){
+  const W=760,H=240,L=46,Rm=14,T=14,B=30,pw=W-L-Rm,phh=H-T-B;const all=o.series.flatMap(s=>s.p);
+  if(!all.length)return`<div class="empty">Sin mediciones en el período para esta selección.</div>`;
+  const t0=+addD(TODAY,-56),t1=+addD(TODAY,1),lo=Math.min(o.lim[0],...all.map(p=>p.v))*.9,hi=Math.max(o.lim[2],...all.map(p=>p.v))*1.08;
+  const x=t=>L+(t-t0)/(t1-t0)*pw,y=v=>T+phh-(v-lo)/(hi-lo)*phh;let g=`<rect x="${L}" y="${y(o.lim[2])}" width="${pw}" height="${y(o.lim[0])-y(o.lim[2])}" fill="#77CFC9" fill-opacity=".2"/><line x1="${L}" x2="${W-Rm}" y1="${y(o.lim[1])}" y2="${y(o.lim[1])}" stroke="#0E8F86" stroke-dasharray="4 4"/><text x="${L+6}" y="${y(o.lim[2])+13}" style="fill:#0E8F86">óptimo ${fN(o.lim[1],2)}</text>`;
+  for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4;g+=`<line x1="${L}" x2="${W-Rm}" y1="${y(v)}" y2="${y(v)}" stroke="#E3E6EE"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${fN(v,2)}</text>`}
+  for(let w=0;w<=8;w+=2){const d=addD(TODAY,-56+w*7);g+=`<text x="${x(+d)}" y="${H-10}" text-anchor="middle">${d.getDate()} ${mes3(d)}</text>`}
+  o.series.forEach(s=>{const p=[...s.p].sort((a,b)=>a.t-b.t);g+=`<polyline points="${p.map(q=>x(q.t)+","+y(q.v)).join(" ")}" fill="none" stroke="${s.c}" stroke-width="2"/>`+p.map(q=>`<circle cx="${x(q.t)}" cy="${y(q.v)}" r="3.5" fill="${q.v<o.lim[0]||q.v>o.lim[2]?"#C30016":s.c}" stroke="#fff"><title>${s.n}: ${fN(q.v,2)} ${o.um} · ${fD(new Date(q.t))}</title></circle>`).join("")});
+  return`<div class="ch"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.alt)}">${g}</svg><div class="lgd">${o.series.map(s=>`<span><i style="background:${s.c}"></i>${s.n}</span>`).join("")}<span><i style="background:#77CFC9;opacity:.4"></i>Rango óptimo</span><span><i style="background:#C30016;border-radius:50%"></i>Fuera de rango</span></div></div>`;
+}
+
+/* ================= vistas ================= */
+const VIEWS={};
+/* ---- Campo (mapa) ---- */
+VIEWS.campo=()=>{
+  const mp=S.map,tb=(k,i,t)=>`<button class="rb w ${mp[k]?"on":""}" data-a="mt" data-v="${k}" data-tip="${t}" aria-label="${t}" aria-pressed="${mp[k]}">${ic(i)}</button>`;
+  return`<div id="mapw"><svg id="map" role="img" aria-label="Mapa del campo con válvulas"></svg>
+  <div class="mtools">${tb("marc","location_on","Prender/apagar válvulas")}${tb("matriz","account_tree","Matriz")}${tb("sub","lan","Submatriz")}${tb("ndvi","satellite_alt","NDVI")}</div>
+  <div class="mzoom"><button class="rb w" data-a="zoom" data-v="1" aria-label="Acercar">${ic("add")}</button><button class="rb w" data-a="zoom" data-v="-1" aria-label="Alejar">${ic("remove")}</button><button class="rb w" data-a="zoom" data-v="0" aria-label="Centrar">${ic("center_focus_strong")}</button></div>
+  <div class="mleg" id="mleg"></div><div class="mpanel ${S.panelMin?"min":""}" id="mpanel"></div></div>`;
+};
+// Red de riego. Las hileras mandan: la submatriz de cada bloque sale de su válvula y cruza el bloque perpendicular a las hileras;
+// las derivaciones de la matriz corren paralelas a las hileras, por la orilla de los bloques, pasando por las válvulas.
+const redRiego=T=>{let sec="",sub="";T.mods.forEach(m=>{const f=T.feed[m.i],R=T.rects[m.i],v=T.hil==="v",by={};
+  m.blocks.forEach(b=>{(by[v?b.q:b.r]=by[v?b.q:b.r]||[]).push(b);sub+=v?`M${b.vx} ${b.vy}L${b.x+b.w-7} ${b.vy}`:`M${b.vx} ${b.vy}L${b.vx} ${b.y+b.h-7}`});
+  const L=Object.values(by);
+  if(v){ // derivaciones verticales, una por columna de válvulas
+    if(f[0]==="h")L.forEach(a=>{const far=a.reduce((p,b)=>Math.abs(b.vy-f[1])>Math.abs(p.vy-f[1])?b:p);sec+=`M${a[0].vx} ${f[1]}L${a[0].vx} ${far.vy}`});
+    else{const my=R[1]+R[3]/2,xs=L.map(a=>a[0].vx),fx=xs.reduce((p,x)=>Math.abs(x-f[1])>Math.abs(p-f[1])?x:p);sec+=`M${f[1]} ${my}L${fx} ${my}`;L.forEach(a=>{const ys=a.map(b=>b.vy);sec+=`M${a[0].vx} ${Math.min(...ys)}L${a[0].vx} ${Math.max(...ys)}`})}
+  }else{ // hileras horizontales: derivaciones horizontales, una por fila de válvulas
+    if(f[0]==="v")L.forEach(a=>{const far=a.reduce((p,b)=>Math.abs(b.vx-f[1])>Math.abs(p.vx-f[1])?b:p);sec+=`M${f[1]} ${a[0].vy}L${far.vx} ${a[0].vy}`});
+    else{const mx=R[0]+R[2]/2,ys=L.map(a=>a[0].vy),fy=ys.reduce((p,y)=>Math.abs(y-f[1])>Math.abs(p-f[1])?y:p);sec+=`M${mx} ${f[1]}L${mx} ${fy}`;L.forEach(a=>{const xs=a.map(b=>b.vx);sec+=`M${Math.min(...xs)} ${a[0].vy}L${Math.max(...xs)} ${a[0].vy}`})}
+  }});return{sec,sub}};
+const VB0=[130,10,1010,590], PINC={ok:"#0E8F86",warn:"#F64500",bad:"#C30016",none:"#7A8094"};
+const lastOf=(b,tk)=>b.meds.filter(x=>x.tk===tk).sort((a,c)=>c.fecha-a.fecha)[0];
+function drawMap(){
+  const D=cur(),T=curT(),mp=S.map,svg=$("#map");if(!S.vb)S.vb=[...T.vb];
+  svg.setAttribute("viewBox",S.vb.join(" "));
+  const shade=(hex,f)=>{const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;const m=v=>Math.round(f<0?v*(1+f):v+(255-v)*f);return`rgb(${m(r)},${m(g)},${m(b)})`};
+  const NDR=[[215,25,28],[253,174,97],[255,255,150],[120,220,80],[0,150,40]],ndvi=v=>{const t=Math.max(0,Math.min(.999,(v-.45)/.4))*4,k=Math.floor(t),u=t-k;return`rgb(${NDR[k].map((x,q)=>Math.round(x+(NDR[k+1][q]-x)*u)).join(",")})`};
+  const show=mp.matriz||mp.sub||mp.ndvi,pd=T.rects.map(r=>`M${r[0]} ${r[1]}h${r[2]}v${r[3]}h${-r[2]}Z`).join("");
+  const abiertos=new Set(D.evs.filter(e=>e.blk&&e.estado!=="Solucionado").map(e=>e.blk));
+  let g=`<defs><clipPath id="cp"><path d="${pd}"/></clipPath></defs><rect x="-600" y="-420" width="2200" height="1400" fill="#5d5a48"/><image href="img/${D.key}-${T.i}.jpg" x="-600" y="-420" width="2200" height="1400" preserveAspectRatio="none"/><g><g>`;
+  T.cells.forEach((b,i)=>{const selq=b.m===S.m&&(S.s<0||b.s===S.s),fill=mp.ndvi?ndvi(b.ndvi):T.mods[b.m].secs[b.s].col;
+    const dim=(S.eq||S.s>=0)&&!selq;const pick=S.b>=0&&b.m===S.m&&b.bi===S.b;
+    g+=`<rect class="cell ${dim?"dim":""} ${pick?"pick":""}" data-cell="${i}" x="${b.x+.8}" y="${b.y+.8}" width="${b.w-1.6}" height="${b.h-1.6}" fill="${fill}" fill-opacity="${mp.ndvi?.9:.4}"><title>${T.mods[b.m].nombre} · ${T.mods[b.m].secs[b.s].nombre} · ${b.nombre} · ${fN(b.ha,2)} ha · NDVI ${fN(b.ndvi,2)}</title></rect>`});
+  g+=`</g><path d="${pd}" fill="none" stroke="#F2B632" stroke-width="3" stroke-linejoin="miter" pointer-events="none"/>`;
+  // red hidráulica
+  const tub=(d,w,c)=>`<path d="${d}" fill="none" stroke="#fff" stroke-width="${w+2.4}" stroke-linejoin="round" stroke-linecap="round" pointer-events="none"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" pointer-events="none"/>`;
+  const red=redRiego(T);if(mp.sub)g+=tub(red.sub,2,"#38A8FF");
+  if(mp.matriz)g+=tub(red.sec,2.2,"#0B4FA8")+tub(T.mat,4.5,"#0B4FA8");
+  g+=`<g transform="translate(${T.pump.x},${T.pump.y})" pointer-events="none"><rect x="-10" y="-10" width="20" height="20" rx="3" fill="#0B4FA8" stroke="#fff" stroke-width="2"/><path d="M-5 3L0 -5L5 3Z" fill="#fff"/><text y="24" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="9" font-weight="700" fill="#fff" stroke="#002E2B" stroke-width="2.6" paint-order="stroke">Caseta de riego</text></g>`;
+  // pines de válvulas
+  if(mp.marc){let sel="";T.cells.forEach((b,i)=>{const l=lastOf(b,"PV"),st=l?l.estado:"none",pick=S.b>=0&&b.m===S.m&&b.bi===S.b;
+    const p=`<g class="pin ${pick?"sel":""}" data-pin="${i}" transform="translate(${b.vx},${b.vy}) scale(${pick?2.3:1.5})">${abiertos.has(b)?`<circle cy="-9" r="9.5" fill="none" stroke="#F64500" stroke-width="2"/>`:""}<path d="M0 0L-4.2 -6.6A5.6 5.6 0 1 1 4.2 -6.6Z" fill="${PINC[st]}" stroke="#fff" stroke-width="1.2"/><circle cy="-9.6" r="1.9" fill="#fff"/><title>${b.valv} · ${l?fN(l.val,2)+" bar":"sin medición"} · clic para medir o crear un evento</title></g>`;
+    if(pick)sel=p;else g+=p});g+=sel}
+  g+=`</g>`;
+  svg.innerHTML=g;
+  $("#mleg").innerHTML=(mp.ndvi?`<span><b>NDVI</b></span><span><i style="background:rgb(215,25,28)"></i>bajo (&lt; 0,50)</span><span><i style="background:rgb(253,174,97)"></i>0,55</span><span><i style="background:rgb(255,255,150)"></i>0,65</span><span><i style="background:rgb(120,220,80)"></i>0,75</span><span><i style="background:rgb(0,150,40)"></i>alto (&gt; 0,85)</span>`:`<span><b>${curM().nombre}:</b></span>`+curM().secs.map(x=>`<span><i style="background:${x.col}"></i>${x.nombre}</span>`).join(""))+(mp.matriz?`<span><i style="background:#0B4FA8;height:4px;width:16px;vertical-align:3px"></i>Matriz</span>`:"")+(mp.sub?`<span><i style="background:#38A8FF;height:2px;width:16px;vertical-align:4px"></i>Submatriz</span>`:"")+(mp.marc?`<span><b>Válvulas:</b></span><span><i style="background:${PINC.ok};border-radius:50%"></i>óptima</span><span><i style="background:${PINC.warn};border-radius:50%"></i>atención</span><span><i style="background:${PINC.bad};border-radius:50%"></i>fuera de rango</span><span><i style="background:${PINC.none};border-radius:50%"></i>sin medición</span>`:"");
+  drawPanel();
+}
+function drawPanel(){
+  const D=cur(),T=curT(),M=curM();let h="";
+  const topo=`<div class="ph-img"></div>`;
+  const min=`<button class="icb" data-a="pmin" aria-label="Minimizar panel">${ic(S.panelMin?"expand_more":"remove")}</button>`;
+  const pact=`<div class="pact"><button class="btn" data-a="nmed" data-v="PV">${ic("speed")}Medir</button><button class="btn gh" data-a="nevento">+ Evento</button></div>`;
+  const lv=S.b>=0?3:S.s>=0?2:S.eq?1:0,cr=[[0,T.nombre],[1,M.nombre]];if(lv>=2)cr.push([2,M.secs[S.s].nombre]);if(lv>=3)cr.push([3,M.blocks[S.b].nombre]);
+  const crumbs=lv?`<div class="pcr">${cr.slice(0,lv+1).map((c,i)=>i<lv?`<button data-a="up" data-v="${c[0]}">${c[1]}</button> › `:`<b>${c[1]}</b>`).join("")}</div>`:"";
+  if(S.b>=0){const b=M.blocks[S.b],pvs=b.meds.filter(x=>x.tk==="PV").sort((a,c)=>c.fecha-a.fecha),l=pvs[0],ev=D.evs.filter(e=>e.blk===b&&e.estado!=="Solucionado");
+    h=`<h3>${b.nombre} · ${b.valv}${min}</h3>${crumbs}<span class="pill bl">${fN(b.ha,2)} ha</span> <span class="pill ${l?(l.estado==="ok"?"ok":l.estado):""}">${l?{ok:"Óptima",warn:"Atención",bad:"Fuera de rango"}[l.estado]:"Sin medición"}</span>
+    <div class="vbig"><span class="num" style="color:${PINC[l?l.estado:"none"]}">${l?fN(l.val,2):"—"}</span><small>bar · óptimo ${fN(TIPOS.PV.lim[0],1)} – ${fN(TIPOS.PV.lim[2],1)}</small></div>
+    <table><tr><th>Fecha</th><th>Presión</th><th>Estado</th><th>Medido por</th></tr>${pvs.slice(0,4).map(m=>`<tr><td class="n">${fD(m.fecha).slice(0,5)}</td><td class="n"><b>${fN(m.val,2)}</b> bar</td><td>${stI(m.estado)}</td><td>${esc(m.por)}</td></tr>`).join("")||`<tr><td colspan="4">Esta válvula no tiene mediciones en el período.</td></tr>`}</table>
+    ${ev.length?`<p class="hint"><span class="ms st-warn" style="font-size:15px">build</span> ${ev.length} evento(s) abierto(s): ${esc(ev[0].asunto)} · ${ev[0].cat} · prioridad ${ev[0].prio} · encargado ${esc(ev[0].resp)}</p>`:""}
+    <table><tr><th>Otras mediciones</th><th>Med.</th><th>Opt.</th><th>Fecha</th></tr>${["PC","AF"].map(tk=>{const m=lastOf(b,tk),Tk=TIPOS[tk];return`<tr><td>${Tk.corto} (${Tk.um})</td><td class="n ${m?"st-"+m.estado:""}"><b>${m?fN(m.val,2):"—"}</b></td><td class="n">${fN(Tk.lim[1],2)}</td><td class="n">${m?fD(m.fecha).slice(0,5):"falta"}</td></tr>`}).join("")}</table>
+    <p class="hint">${esc(D.c.cultivo)}</p>${pact}`;
+  }else if(S.s>=0){const s=M.secs[S.s];
+    h=`<h3>${s.nombre}${min}</h3>${crumbs}${topo}<span class="pill bl">${fN(s.blocks.reduce((a,b)=>a+b.ha,0),1)} ha</span>
+    <table><tr><th>Nombre</th><th>P. válv.</th><th>P. cola</th></tr>${s.blocks.map(b=>{const l=tk=>b.meds.filter(x=>x.tk===tk).sort((a,c)=>c.fecha-a.fecha)[0];const v=l("PV"),c=l("PC");return`<tr><td><button data-a="blk" data-v="${b.bi}">${b.nombre}</button></td><td class="n ${v?"st-"+v.estado:""}">${v?fN(v.val,2):"—"}</td><td class="n ${c?"st-"+c.estado:""}">${c?fN(c.val,2):"—"}</td></tr>`}).join("")}</table><button class="btn gh" data-a="nevento">+ Evento</button>`;
+  }else if(S.eq){const a=D.meds.find(x=>x.tk==="AB"&&x.m===M);
+    h=`<h3>${M.nombre}${min}</h3>${crumbs}${topo}<span class="pill bl">${fN(M.ha,1)} ha</span>
+    <table><tr><th>Nombre</th><th>${VO().bls}</th><th>Sup.</th><th>Válv. fuera de rango</th></tr>${M.secs.map(s=>{const fr=s.blocks.filter(b=>{const l=lastOf(b,"PV");return l&&l.estado==="bad"}).length;return`<tr><td><button data-a="sec" data-v="${s.i}">${s.nombre}</button></td><td class="n">${s.blocks.length}</td><td class="n">${fN(s.blocks.reduce((x,y)=>x+y.ha,0),1)} ha</td><td class="n ${fr?"st-bad":""}"><b>${fr}</b></td></tr>`}).join("")}</table>
+    <p class="hint">Bomba: ${a?fN(a.val,1)+" amp · "+fD(a.fecha).slice(0,5):"sin medición"} · caudal de diseño ${fN(M.qdis)} m³/h</p><button class="btn gh" data-a="nevento">+ Evento</button>`;
+  }else{
+    h=`<h3>${T.nombre}${min}</h3>${topo}<span class="pill bl">${fN(T.ha,1)} ha</span>
+    <table><tr><th>Nombre</th><th>Tipo</th><th>Med.</th><th>Opt.</th><th>U.M.</th><th>Fecha</th></tr>${T.mods.map(m=>{const a=D.meds.find(x=>x.tk==="AB"&&x.m===m);return`<tr><td><button data-a="mod" data-v="${m.i}">${m.nombre}</button></td><td>Amp</td><td class="n ${a?"st-"+a.estado:""}"><b>${a?fN(a.val,1):"—"}</b></td><td class="n">11,5</td><td>amp</td><td class="n">${a?fD(a.fecha).slice(0,5):""}</td></tr>`}).join("")}</table>
+    <p class="hint">${esc(D.c.nombre)} · ${esc(D.c.cultivo)} · ${esc(D.c.region)}, ${esc(D.cl.pais)}. Haz clic en un ${lo(VO().eq)} para ver sus ${lo(VO().ses)}, o directo en una válvula del mapa para medir o crear un evento.</p><button class="btn gh" data-a="nevento">+ Evento</button>`;
+  }
+  const p=$("#mpanel");p.innerHTML=h;p.className="mpanel "+(S.panelMin?"min":"");
+}
+/* ---- Mediciones ---- */
+VIEWS.mediciones=()=>{const D=cur();
+  return`<div class="page">${head("speed")}<button class="btn" data-a="nmed">+ Crear</button></div><div class="card"><div class="tools">${buscar("med")}${fbtn("med")}</div>${filtros("med",[["tk","Tipo de medición",[["","Todos los tipos"],["PV","Presión válvula"],["PC","Presión cola"],["AF","Aforo emisor"],["AB","Amp bomba"]]],["estado","Estado",[["","Todos los estados"],["ok","Óptimo"],["warn","Atención"],["bad","Fuera de rango"]]]])}
+  ${tabla("med",[{t:"Cliente",f:r=>esc(r.cl)},{t:"Campo",f:r=>esc(r.campo)},{t:"Nombre",f:r=>esc(r.nombre)},{t:"Código",f:r=>`<span class="num">${r.codigo}</span>`},{t:"Tipo Medición",f:r=>r.tipo},{t:VO().se,f:r=>r.sector,c:"n"},{t:"Cultivo",f:r=>esc(r.cultivo)},{t:"Fecha",f:r=>fDT(r.fecha),c:"n"},{t:"Medición",f:r=>fN(r.val,2),c:"n r"},{t:"Unidad<br>Medida",f:r=>r.um},{t:"Estado",f:r=>stI(r.estado),c:"c"},{t:"Límites de Estado<br>Óptimo",f:r=>lim(r.lim)},{t:"Creador Por",f:r=>esc(r.por)},{t:"Foto",f:fotoB,c:"c"}],filtrar("med",D.meds,["tk","estado"]),{ps:15})}</div></div>${foot}`};
+/* ---- Eventos ---- */
+VIEWS.eventos=()=>{const D=cur();
+  return`<div class="page">${head("event_note")}<button class="btn" data-a="nevento">+ Crear</button></div><div class="card"><div class="tools">${buscar("ev")}${fbtn("ev")}</div>${filtros("ev",[["estado","Estado",[["","Todos los estados"],["Pendiente","Pendiente"],["En proceso","En proceso"],["Solucionado","Solucionado"]]],["prio","Prioridad",[["","Todas las prioridades"],["Urgente","Urgente"],["Media","Media"],["Baja","Baja"]]],["cat","Categoría",[["","Todas las categorías"],["Hidráulica","Hidráulica"],["Eléctrica","Eléctrica"],["Filtrado","Filtrado"],["Emisores","Emisores"],["Fertirriego","Fertirriego"]]]])}
+  ${tabla("ev",[{t:"N°",f:r=>r.n,c:"n"},{t:"Campo",f:r=>esc(r.campo)},{t:VO().eq,f:r=>r.equipo},{t:VO().se,f:r=>r.sector},{t:"Estado",f:r=>est(r.estado)},{t:"Asunto",f:r=>esc(r.asunto)},{t:"Fecha",f:r=>fD(r.fecha),c:"n"},{t:"Tipo<br>Evento",f:r=>r.tipo},{t:"Categoría",f:r=>r.cat},{t:"Responsable",f:r=>esc(r.resp)},{t:"Prioridad",f:r=>prio(r.prio)},{t:"Periodicidad",f:r=>r.per},{t:"Próxima<br>Fecha",f:r=>r.prox?fD(r.prox):"—",c:"n"},{t:"Creador<br>Por",f:r=>esc(r.por)},{t:"Solucionado<br>Por",f:r=>esc(r.solPor)||"—"},{t:"Fecha<br>Solucionado",f:r=>r.fsol?fD(r.fsol):"—",c:"n"},{t:"Días para<br>Solucionar",f:r=>r.dias??"—",c:"n c"},{t:"Foto",f:fotoB,c:"c"},{t:"Acciones",f:r=>r.estado==="Solucionado"?ic("task_alt"):`<button class="btn sm gh" data-a="solve" data-v="${r.n}">Solucionar</button>`,c:"c"}],filtrar("ev",D.evs,["estado","prio","cat"]),{ps:10})}</div></div>${foot}`};
+/* ---- Activos ---- */
+let AS={};
+const vSpec=b=>{const h=hash(b.code);return{diam:['2"','3"','4"'][h%3],inst:new Date(2019+h%5,(h>>>3)%12,1+(h>>>7)%27)}};
+const kv=a=>`<div class="tw"><table class="t p kv"><tbody>${a.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join("")}</tbody></table></div>`;
+const medT=ms=>ms.length?`<div class="tw"><table class="t"><thead><tr><th>Fecha</th><th>Tipo</th><th class="r">Medición</th><th class="c">Estado</th><th>Óptimo</th><th>Medido por</th></tr></thead><tbody>${ms.slice(0,6).map(m=>`<tr><td class="n">${fDT(m.fecha)}</td><td>${m.tipo}</td><td class="n r">${fN(m.val,2)} ${m.um}</td><td class="c">${stI(m.estado)}</td><td>${lim(m.lim)}</td><td>${esc(m.por)}</td></tr>`).join("")}</tbody></table></div>`:`<p class="hint">Sin mediciones en el período.</p>`;
+VIEWS.activos=()=>{const D=cur(),rows=[];AS={};const vv=S.av==="valv";
+  const eye=id=>`<button class="icb" data-a="asset" data-v="${id}" aria-label="Ver detalle" title="Ver detalle">${ic("visibility")}</button>`;
+  const top=`<div class="page">${head("handyman")}<button class="btn" disabled title="No disponible en la demo">+ Crear</button></div><div class="card"><div class="tools"><span class="seg" style="margin-right:auto"><button class="${vv?"":"on"}" data-a="aview" data-v="arbol">Árbol de activos</button><button class="${vv?"on":""}" data-a="aview" data-v="valv">Válvulas</button></span>${vv?buscar("valv"):""}<button class="rb" disabled title="No disponible en la demo" aria-label="Generar etiquetas QR">${ic("qr_code_2")}</button><button class="rb" disabled title="No disponible en la demo" aria-label="Exportar">${ic("upload")}</button></div>`;
+  if(vv){const L=[];D.terrenos.forEach(t=>t.mods.forEach(m=>m.blocks.forEach(b=>{const id=b.code+"v";AS[id]={k:"V",t,m,b};L.push({id,t,m,b,l:lastOf(b,"PV"),sp:vSpec(b)})})));
+    return top+tabla("valv",[{t:"Nombre",f:r=>r.b.valv},{t:"Código",f:r=>r.b.code+"-VE001",c:"n"},{t:"Terreno",f:r=>r.t.nombre},{t:VO().eq,f:r=>r.m.nombre},{t:VO().se,f:r=>r.m.secs[r.b.s].nombre},{t:VO().bl,f:r=>r.b.nombre},{t:"Diámetro",f:r=>r.sp.diam,c:"n c"},{t:"Superficie",f:r=>fN(r.b.ha,2)+" ha",c:"n r"},{t:"Última presión",f:r=>r.l?fN(r.l.val,2)+" bar":"—",c:"n r"},{t:"Estado",f:r=>r.l?stI(r.l.estado):`<span class="pill">Sin medición</span>`,c:"c"},{t:"Fecha medición",f:r=>r.l?fD(r.l.fecha):"—",c:"n"},{t:"Instalación",f:r=>fD(r.sp.inst).slice(3),c:"n"},{t:"Acciones",f:r=>eye(r.id),c:"c"}],L,{ps:12})+`</div></div>${foot}`}
+  const add=(lvl,id,nombre,code,padre,tipo,ref,kids,extra={})=>{const op=!!S.open[id];AS[id]=ref;rows.push({lvl,id,nombre,code,padre,tipo,has:!!kids,op,...extra});if(kids&&op)kids()};
+  D.terrenos.forEach(t=>add(0,t.code,t.nombre,t.code,"—","TERRENO",{k:"T",t},()=>t.mods.forEach(m=>add(1,m.code,m.nombre.toUpperCase(),m.code,t.code,VO().eq.toUpperCase(),{k:"M",t,m},()=>m.secs.forEach(s=>add(2,s.code,s.nombre,s.code,m.code,VO().se.toUpperCase(),{k:"S",t,m,s},()=>s.blocks.forEach(b=>add(3,b.code,b.nombre,b.code,s.code,VO().bl.toUpperCase(),{k:"B",t,m,b},()=>{add(4,b.code+"v",b.valv,b.code+"-VE001",b.code,"VÁLVULA",{k:"V",t,m,b});add(4,b.code+"c","COLA "+(b.bi%4+1),b.code+"-CO001",b.code,"COLA",{k:"C",t,m,b});add(4,b.code+"g","GOTERO PC 1,6 L/H",b.code+"-GT001",b.code,"EMISOR",{k:"G",t,m,b})},{cult:D.c.cultivo,sup:fN(b.ha,2)+" ha"})),{cult:D.c.cultivo})),{cult:D.c.cultivo,sup:fN(m.ha,1)+" ha"})),{sup:fN(t.ha,1)+" ha"}));
+  return top+`<p class="hint">Despliega el árbol hasta el ${lo(VO().bl)} para ver su válvula, cola y emisor, o usa la vista Válvulas. El ojo abre la ficha de cada activo.</p><div class="tw"><table class="t"><thead><tr><th>Nombre</th><th>Código</th><th>Padre</th><th class="c">Activo</th><th>Tipo<br>Activo</th><th>Cultivo</th><th>Superficie</th><th class="c">Acciones</th></tr></thead><tbody>
+  ${rows.map(r=>`<tr><td style="padding-left:${8+r.lvl*20}px">${r.has?`<button class="tree-b" data-a="tree" data-v="${r.id}" aria-label="${r.op?"Contraer":"Expandir"}">${ic(r.op?"expand_more":"chevron_right")}</button>`:`<span class="tree-b" style="display:inline-block"></span>`}${ic(r.has?(r.op?"folder_open":"folder"):r.tipo==="VÁLVULA"?"valve":"settings_input_component")} ${esc(r.nombre)}</td><td class="n">${r.code}</td><td class="n">${r.padre}</td><td class="c"><button class="sw ${S.off[r.id]?"off":""}" data-a="tog" data-v="${r.id}" aria-label="Activo" aria-pressed="${!S.off[r.id]}"></button></td><td>${r.tipo}</td><td>${esc(r.cult||"-")}</td><td class="n">${r.sup||"-"}</td><td class="c">${eye(r.id)}</td></tr>`).join("")}
+  </tbody></table></div><div class="pg">Mostrando <span class="cnt">${fN(D.terrenos.reduce((s,t)=>s+1+t.mods.length+t.mods.reduce((a,m)=>a+m.secs.length+m.blocks.length*4,0),0))} Registro(s)</span></div></div></div>${foot}`};
+function fichaActivo(id){const a=AS[id];if(!a)return;const D=cur(),{t,m,b,s}=a;let tit="",body="",map=false;
+  const ub=()=>[["Terreno",t.nombre],[VO().eq,m.nombre],[VO().se,m.secs[b.s].nombre],[VO().bl,b.nombre+" · "+fN(b.ha,2)+" ha"],["Cultivo",esc(D.c.cultivo)]];
+  if(a.k==="V"){const sp=vSpec(b),pvs=b.meds.filter(x=>x.tk==="PV").sort((x,y)=>y.fecha-x.fecha),l=pvs[0],ev=D.evs.filter(e=>e.blk===b);tit=b.valv;map=true;
+    body=`<p><span class="pill dk">${b.code}-VE001</span> <span class="pill ${l?(l.estado==="ok"?"ok":l.estado):""}">${l?{ok:"Óptima",warn:"Atención",bad:"Fuera de rango"}[l.estado]:"Sin medición"}</span></p>
+    <div class="g2"><div><p class="h4">Ficha técnica</p>${kv([["Tipo de activo","Válvula hidráulica con piloto regulador"],["Diámetro",sp.diam],["Presión nominal","PN10 (10 bar)"],["Presión de trabajo óptima",`${fN(TIPOS.PV.lim[0],1)} – ${fN(TIPOS.PV.lim[2],1)} bar`],["Accionamiento","Solenoide 24 VAC desde programador"],["Fecha de instalación",fD(sp.inst)],["Caudal de diseño",fN(m.secs[b.s].q*b.ha/m.secs[b.s].ha,1)+" m³/h"]])}</div>
+    <div><p class="h4">Ubicación</p>${kv(ub())}<p class="h4" style="margin-top:12px">Última medición</p>${kv([["Presión",l?fN(l.val,2)+" bar":"—"],["Fecha",l?fDT(l.fecha):"—"],["Medido por",l?esc(l.por):"—"],["Mediciones en el período",pvs.length]])}</div></div>
+    <p class="h4" style="margin-top:12px">Historial de presión</p>${medT(pvs)}
+    <p class="h4" style="margin-top:12px">Eventos asociados</p>${ev.length?kv(ev.map(e=>[fD(e.fecha),`${esc(e.asunto)} · ${e.cat} · ${e.prio} · ${e.estado} · encargado ${esc(e.resp)}`])):`<p class="hint">Sin eventos registrados para esta válvula.</p>`}`}
+  else if(a.k==="C"||a.k==="G"){const tk=a.k==="C"?"PC":"AF",ms=b.meds.filter(x=>x.tk===tk).sort((x,y)=>y.fecha-x.fecha);tit=a.k==="C"?"COLA "+(b.bi%4+1):"GOTERO PC 1,6 L/H";map=true;
+    body=`<p><span class="pill dk">${b.code}-${a.k==="C"?"CO001":"GT001"}</span></p><div class="g2"><div><p class="h4">Ficha técnica</p>${kv(a.k==="C"?[["Tipo de activo","Punto de control de presión en cola de lateral"],["Rango óptimo",`${fN(TIPOS.PC.lim[0],1)} – ${fN(TIPOS.PC.lim[2],1)} bar`]]:[["Tipo de activo","Emisor autocompensado"],["Caudal nominal","1,6 L/h"],["Rango óptimo de aforo",`${fN(TIPOS.AF.lim[0],2)} – ${fN(TIPOS.AF.lim[2],2)} L/h`],["Espaciamiento","0,5 m"]])}</div><div><p class="h4">Ubicación</p>${kv(ub())}</div></div><p class="h4" style="margin-top:12px">Historial de mediciones</p>${medT(ms)}`}
+  else if(a.k==="B"){tit=b.nombre;map=true;body=`<p><span class="pill dk">${b.code}</span> <span class="pill bl">${fN(b.ha,2)} ha</span></p><div class="g2"><div><p class="h4">${VO().bl}</p>${kv([["Cultivo",esc(D.c.cultivo)],["NDVI",fN(b.ndvi,2)],["Válvula",b.valv],["Marco de plantación","4,0 × 2,0 m"],["Emisores","4 por planta · 1,6 L/h"]])}</div><div><p class="h4">Ubicación</p>${kv(ub().slice(0,3))}</div></div><p class="h4" style="margin-top:12px">Mediciones recientes</p>${medT([...b.meds].sort((x,y)=>y.fecha-x.fecha))}`}
+  else if(a.k==="S"){tit=s.nombre;body=`<p><span class="pill dk">${s.code}</span></p>${kv([["Terreno",t.nombre],[VO().eq,m.nombre],[VO().bls,s.blocks.length],["Superficie",fN(s.blocks.reduce((x,y)=>x+y.ha,0),1)+" ha"],["Válvulas",s.blocks.map(x=>x.valv.replace("VALVULA ","")).join(", ")]])}`}
+  else if(a.k==="M"){const amp=D.meds.filter(x=>x.tk==="AB"&&x.m===m);tit=m.nombre;body=`<p><span class="pill dk">${m.code}</span> <span class="pill bl">${fN(m.ha,1)} ha</span></p>${kv([["Terreno",t.nombre],[VO().ses,m.secs.length],[VO().bls+" y válvulas",m.blocks.length],["Caudal de diseño",fN(m.qdis)+" m³/h"],["Bomba","Bomba de riego "+(m.i+1)+" · centrífuga 30 HP"],["Filtrado","Batería de filtros de anillas, retrolavado automático"]])}<p class="h4" style="margin-top:12px">Amperaje de la bomba</p>${medT(amp)}`}
+  else{tit=t.nombre;body=`<p><span class="pill dk">${t.code}</span> <span class="pill bl">${fN(t.ha,1)} ha</span></p>${kv([["Campo",esc(D.c.nombre)],["Ubicación",esc(D.c.region)+", "+esc(D.cl.pais)],["Cultivo",esc(D.c.cultivo)],[VO().eqs,t.mods.length],[VO().bls,t.cells.length],["Fuente de agua","Tranque acumulador + pozo profundo"]])}`}
+  modal(`<h3>${esc(tit)}</h3>${body}<div class="mact">${map?`<button class="btn gh" data-a="vmap" data-v="${id}">${ic("location_on")}Ver en el mapa</button>`:""}<button class="btn" data-a="close">Cerrar</button></div>`,1)}
+/* ---- Documentos ---- */
+const slug=x=>x.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const docsDe=D=>D.terrenos.map((t,i)=>({id:"pl"+i,t,n:`plano-riego-${slug(D.c.nombre)}-${slug(t.nombre)}.pdf`,tp:"Plano de riego",f:addD(TODAY,-40-i*12),por:D.cl.gente[i%D.cl.gente.length],kb:820+hash(t.code)%900}));
+VIEWS.documentos=()=>{const D=cur();return`<div class="page">${head("description")}</div><div class="card"><div class="tools">${buscar("doc")}</div>${tabla("doc",[{t:"Nombre",f:r=>`<span class="ms st-bad">picture_as_pdf</span> ${esc(r.n)}`},{t:"Tipo Documento",f:r=>r.tp},{t:"Campo",f:()=>esc(D.c.id+"- "+D.c.nombre)},{t:"Terreno",f:r=>r.t.nombre},{t:"Fecha",f:r=>fD(r.f),c:"n"},{t:"Tamaño",f:r=>fN(r.kb)+" KB",c:"n r"},{t:"Subido por",f:r=>esc(r.por)},{t:"Acciones",f:r=>`<button class="btn sm" data-a="doc" data-v="${r.id}">${ic("visibility")}Ver</button>`,c:"c"}],docsDe(D))}</div></div>${foot}`};
+function planoSVG(D,T){
+  const xs=T.poly.map(p=>p[0]),ys=T.poly.map(p=>p[1]),x0=Math.min(...xs,T.pump.x-80)-50,x1=Math.max(...xs,T.pump.x+80)+50,y0=Math.min(...ys,T.pump.y-45)-60,y1=Math.max(...ys)+150,W=x1-x0,H=y1-y0;
+  const b0=T.cells[0],mpu=Math.sqrt(b0.ha*10000/(b0.w*b0.h)),bar=100/mpu,F='font-family="IBM Plex Sans,sans-serif"';
+  let g=`<rect x="${x0+6}" y="${y0+6}" width="${W-12}" height="${H-12}" fill="#fff" stroke="#222" stroke-width="2"/><rect x="${x0+12}" y="${y0+12}" width="${W-24}" height="${H-24}" fill="none" stroke="#222" stroke-width=".6"/>`;
+  g+=`<path d="${T.rects.map(r=>`M${r[0]-4} ${r[1]-4}h${r[2]+8}v${r[3]+8}h${-r[2]-8}Z`).join("")}" fill="#FAFAF6" stroke="#222" stroke-width="1.4" stroke-dasharray="10 3 2 3"/>`;
+  T.cells.forEach(b=>{g+=`<rect x="${b.x+1.5}" y="${b.y+1.5}" width="${b.w-3}" height="${b.h-3}" fill="${MODC[b.m]}" fill-opacity=".38" stroke="#444" stroke-width=".6"/><text x="${b.x+b.w-4}" y="${b.y+b.h-4}" text-anchor="end" ${F} font-size="6.5" fill="#333">${b.bi+1}</text>`});
+  // tranque y caseta
+  const tq=T.pump.x<T.cx?-44:44;g+=`<ellipse cx="${T.pump.x+tq}" cy="${T.pump.y+4}" rx="30" ry="19" fill="#CFE6F7" stroke="#0B4FA8" stroke-width="1"/><text x="${T.pump.x+tq}" y="${T.pump.y+7}" text-anchor="middle" ${F} font-size="7" fill="#0B4FA8">TRANQUE</text>`;
+  // matriz (ortogonal) y submatriz
+  g+=`<path d="${T.mat}" fill="none" stroke="#0B4FA8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="${redRiego(T).sec}" fill="none" stroke="#0B4FA8" stroke-width="1.6" stroke-linecap="round"/><path d="${redRiego(T).sub}" fill="none" stroke="#2E8BE6" stroke-width="1.3" stroke-linecap="round"/>`;
+  T.cells.forEach(b=>{const x=b.vx,y=b.vy;g+=`<path d="M${x-4} ${y-3}L${x+4} ${y+3}L${x+4} ${y-3}L${x-4} ${y+3}Z" fill="#C30016" stroke="#fff" stroke-width=".4"/>`});
+  g+=`<rect x="${T.pump.x-11}" y="${T.pump.y-11}" width="22" height="22" fill="#fff" stroke="#222" stroke-width="1.4"/><path d="M${T.pump.x-11} ${T.pump.y-11}l22 22m0 -22l-22 22" stroke="#222" stroke-width=".8"/>`;
+  T.mods.forEach(m=>{const tx=`${m.nombre.toUpperCase()} · ${fN(m.ha,1)} ha · ${fN(m.qdis)} m³/h`;g+=`<rect x="${m.cx-tx.length*2.7}" y="${m.cy-19}" width="${tx.length*5.4}" height="13" fill="#fff" stroke="#222" stroke-width=".6"/><text x="${m.cx}" y="${m.cy-9.5}" text-anchor="middle" ${F} font-size="8" font-weight="700" fill="#111">${tx}</text>`});
+  // norte, escala, simbología, cajetín
+  const nx=x1-46,ny=y0+52;g+=`<path d="M${nx} ${ny-24}L${nx+8} ${ny+8}L${nx} ${ny+2}L${nx-8} ${ny+8}Z" fill="#222"/><text x="${nx}" y="${ny-28}" text-anchor="middle" ${F} font-size="11" font-weight="700" fill="#222">N</text>`;
+  const by=y1-36,bx=x0+30;g+=`<rect x="${bx}" y="${by}" width="${bar}" height="5" fill="#222"/><rect x="${bx+bar}" y="${by}" width="${bar}" height="5" fill="#fff" stroke="#222" stroke-width=".8"/><text x="${bx}" y="${by-4}" ${F} font-size="7" fill="#222">0</text><text x="${bx+bar}" y="${by-4}" text-anchor="middle" ${F} font-size="7" fill="#222">100 m</text><text x="${bx+bar*2}" y="${by-4}" text-anchor="middle" ${F} font-size="7" fill="#222">200 m</text><text x="${bx}" y="${by+17}" ${F} font-size="7" fill="#222">ESCALA GRÁFICA</text>`;
+  const lx=x0+30,ly=y1-118,it=(i,sym,t)=>`<g transform="translate(${lx+8},${ly+22+i*12})">${sym}<text x="34" y="3" ${F} font-size="7.5" fill="#222">${t}</text></g>`;
+  g+=`<rect x="${lx}" y="${ly}" width="190" height="72" fill="#fff" stroke="#222" stroke-width=".8"/><text x="${lx+8}" y="${ly+12}" ${F} font-size="8" font-weight="700" fill="#111">SIMBOLOGÍA</text>`+it(0,`<path d="M0 0h26" stroke="#0B4FA8" stroke-width="3"/>`,"Matriz y derivaciones")+it(1,`<path d="M0 0h26" stroke="#2E8BE6" stroke-width="1.2"/>`,"Submatriz (perpendicular a las hileras)")+it(2,`<path d="M9 -3l8 6v-6l-8 6z" fill="#C30016"/>`,"Válvula hidráulica")+it(3,`<rect x="8" y="-5" width="10" height="10" fill="#fff" stroke="#222"/>`,"Caseta de riego (bombas y filtros)");
+  const cw=250,ch=96,cx=x1-18-cw,cy=y1-18-ch,row=(i,k,v)=>`<text x="${cx+8}" y="${cy+34+i*12}" ${F} font-size="7" fill="#555">${k}</text><text x="${cx+78}" y="${cy+34+i*12}" ${F} font-size="7.5" font-weight="700" fill="#111">${v}</text>`;
+  g+=`<rect x="${cx}" y="${cy}" width="${cw}" height="${ch}" fill="#fff" stroke="#222" stroke-width="1.2"/><path d="M${cx} ${cy+20}h${cw}" stroke="#222" stroke-width=".8"/><text x="${cx+8}" y="${cy+14}" ${F} font-size="10" font-weight="700" fill="#002E2B">PLANO DE RIEGO</text><text x="${cx+cw-8}" y="${cy+14}" text-anchor="end" ${F} font-size="8" fill="#002E2B">blum · Método de riego</text>`+row(0,"PREDIO",esc(D.c.nombre))+row(1,"TERRENO",`${T.nombre} · ${fN(T.ha,1)} ha`)+row(2,"CULTIVO",`${esc(D.c.cultivo)} · marco 4,0 × 2,0 m`)+row(3,"UBICACIÓN",`${esc(D.c.region)}, ${esc(D.cl.pais)}`)+row(4,"ESCALA / LÁMINA",`1 : ${fN(Math.round(mpu*1000/5/50)*250)} · 1 de 1`)+row(5,"CÓDIGO",T.code);
+  return`<svg viewBox="${x0} ${y0} ${W} ${H}" role="img" aria-label="Plano de riego de ${esc(T.nombre)}" style="width:100%;height:auto;display:block;background:#fff">${g}</svg>`}
+function verDoc(id){const D=cur(),d=docsDe(D).find(x=>x.id===id);if(!d)return;
+  modal(`<div class="pdfb"><span class="ms">picture_as_pdf</span><b>${esc(d.n)}</b><span>1 / 1</span></div><div class="pdfp">${planoSVG(D,d.t)}</div><p class="hint" style="margin-top:10px">${d.tp} · subido por ${esc(d.por)} el ${fD(d.f)}. Plano de ejemplo generado para la demo.</p><div class="mact"><button class="btn" data-a="close">Cerrar</button></div>`,1)}
+/* ---- Calendario ---- */
+VIEWS.calendario=()=>{const D=cur(),T=curT(),cv=S.cal;let ini,n,tit;
+  if(cv.view==="mes"){const f=new Date(cv.y,cv.mo,1);ini=monday(f);const fin=new Date(cv.y,cv.mo+1,0);n=Math.ceil(((fin-ini)/864e5+1)/7)*7;tit=`${MES[cv.mo]} ${cv.y}`}
+  else{ini=addD(monday(TODAY),(cv.w||0)*7);n=7;tit=`Semana ${isoW(ini)} · ${ini.getDate()} ${mes3(ini)} – ${addD(ini,6).getDate()} ${mes3(addD(ini,6))} ${addD(ini,6).getFullYear()}`}
+  let cells="";for(let i=0;i<n;i++){const d=addD(ini,i),o=cv.view==="mes"&&d.getMonth()!==cv.mo;
+    const chips=T.mods.map(m=>{const p=planDia(D,m,d);if(!p)return"";const cls=p.usr?"usr":p.fut?"fut":p.real==null?"nr":"";return`<span class="chip ${cls}" style="${m.i===S.m?"font-weight:700":"opacity:.75"}" title="${m.nombre}: plan ${fN(p.plan)} m³${p.fut?"":p.real==null?" · sin lectura":" · real "+fN(p.real)+" m³"}"><span>${VO().eq[0]}${m.i+1} · ${p.h} h</span>${cv.view==="mes"?"":`<span>${fN(p.real??p.plan)} m³</span>`}</span>`}).join("");
+    cells+=`<div class="d ${o?"o":""} ${+d===+TODAY?"td":""}"><span class="dn">${d.getDate()}</span>${chips}</div>`}
+  return`<div class="page">${head("",1)}<button class="btn gh sm" data-a="marco">${ic("visibility")}Marco de plantación</button></div>
+  <div class="calh"><b>${tit}</b><span class="sp" style="flex:1"></span><button class="btn" style="background:var(--turq-d);border-color:var(--turq-d)" data-a="nplan">+ Nuevo plan</button></div>
+  <div class="calh"><button class="btn sm" style="background:var(--turq-d);border-color:var(--turq-d)" data-a="cal" data-v="hoy">Hoy</button><button class="icb" data-a="cal" data-v="-1" aria-label="Anterior">${ic("chevron_left")}</button><button class="icb" data-a="cal" data-v="1" aria-label="Siguiente">${ic("chevron_right")}</button><span style="flex:1"></span>
+  <span class="lgd" style="margin:0"><span><i style="background:var(--turq-l);border-left:3px solid var(--turq-d)"></i>Regado</span><span><i style="background:#FFE9DF;border-left:3px solid var(--naranjo)"></i>Sin lectura</span><span><i style="border:1px dashed #9AC9C5"></i>Planificado</span></span>
+  <span class="seg"><button class="${cv.view==="mes"?"on":""}" data-a="calv" data-v="mes">Mes</button><button class="${cv.view==="sem"?"on":""}" data-a="calv" data-v="sem">Semana</button></span></div>
+  <div class="tw"><div class="cal ${cv.view==="sem"?"wk":""}">${["LUN","MAR","MIÉ","JUE","VIE","SÁB","DOM"].map(x=>`<div class="dh">${x}</div>`).join("")}${cells}</div></div></div>${foot}`};
+/* ---- Resumen semanal ---- */
+VIEWS.resumen=()=>{const D=cur(),T=curT(),lun=addD(monday(TODAY),S.wk*7),dom=addD(lun,6);
+  const R=T.mods.map(m=>({m,...semana(D,m,lun)}));const tp=R.reduce((s,r)=>s+r.plan,0),tr=R.reduce((s,r)=>s+(r.real||0),0),cd=R.filter(r=>r.real!=null).length,cp=R.filter(r=>r.plan).length;
+  const pasado=R.reduce((s,r)=>s+r.pas,0),planPas=R.reduce((s,r)=>{let a=0;for(let i=0;i<7;i++){const p=planDia(D,r.m,addD(lun,i));if(p&&!p.fut)a+=p.plan}return s+a},0);
+  const pc=planPas?tr/planPas*100:0;
+  return`<div class="page">${head("",1)}<button class="btn gh sm" data-a="marco">${ic("visibility")}Marco de plantación</button></div>
+  <div class="wkn"><button data-a="wk" data-v="-1" aria-label="Semana anterior">‹</button><div><b>Semana ${isoW(lun)}</b>${lun.getDate()} ${mes3(lun)} – ${dom.getDate()} ${mes3(dom)}. ${dom.getFullYear()}${S.wk===0?" · Semana actual":""}</div><button data-a="wk" data-v="1" aria-label="Semana siguiente" ${S.wk>=2?"disabled":""}>›</button></div>
+  ${!tp?`<div class="warnbar">Sin plan cargado para esta semana. <a href="#calendario">Ir al calendario →</a></div>`:""}
+  <div class="kp" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"><div class="kl"><div class="l">m³ real aplicado</div><div class="v">${fN(tr)}</div><small>${cd}/${T.mods.length} ${lo(VO().eqs)} con dato</small></div><div class="kl"><div class="l">m³ planificado</div><div class="v">${fN(tp)}</div><small>${cp}/${T.mods.length} ${lo(VO().eqs)} con plan</small></div><div class="kl"><div class="l">Cumplimiento vs plan${S.wk===0?" (a la fecha)":""}</div><div class="v" style="color:${!pasado?"var(--txt)":pc>=95?"var(--turq-d)":pc>=85?"var(--naranjo)":"var(--rojo)"}">${pasado?fN(pc)+"%":"—"}</div><div class="prog"><i style="width:${Math.min(100,pc)}%"></i></div></div></div>
+  <div class="card"><p class="h4">Cumplimiento por ${lo(VO().eq)} — real vs plan vs teórico</p><p class="hint">Solo por ${lo(VO().eq)}: el caudalímetro mide a nivel ${lo(VO().eq)}, no por ${lo(VO().se)}. El plan total proviene de lo ingresado (semanal o suma de los planes diarios de la semana).</p>
+  <div class="tw"><table class="t p"><thead><tr><th>${VO().eq}</th><th>Plan</th><th class="r">m³ plan</th><th class="r">m³ teórico</th><th class="r">m³ real</th><th>Cumplim.</th></tr></thead><tbody>${R.map(r=>`<tr><td><b>${r.m.nombre.toUpperCase()}</b></td><td class="n">${r.dias?`${r.dias} riegos · ${r.h} h`:"—"}</td><td class="n r">${r.plan?fN(r.plan):"—"}</td><td class="n r">${r.teo?fN(r.teo):"—"}</td><td class="n r">${r.real!=null?fN(r.real):"—"}</td><td>${cumpPill(r.real,(()=>{let a=0;for(let i=0;i<7;i++){const p=planDia(D,r.m,addD(lun,i));if(p&&!p.fut&&p.real!=null)a+=p.plan}return a})())}</td></tr>`).join("")}</tbody></table></div></div>
+  <div class="card"><p class="h4">Mediciones del caudalímetro esta semana</p><p class="hint">Las lecturas del acumulado que dan origen al m³ real. Si falta la apertura o el cierre, o las lecturas están muy espaciadas, el cumplimiento de arriba puede no ser confiable.</p>
+  <div class="tw"><table class="t p"><thead><tr><th>${VO().eq}</th><th class="r">Lectura apertura</th><th class="r">Lectura cierre</th><th class="r">m³ real (cierre − apertura)</th><th>Estado del dato</th></tr></thead><tbody>${R.map(r=>{const base=120000+hash(r.m.code)%80000+isoW(lun)*r.m.caudal*30;const okk=r.real!=null,parc=okk&&r.sinL>0;return`<tr><td><span style="color:${okk?(parc?"var(--naranjo)":"var(--turq-d)"):"var(--rojo)"}">●</span> <b>${r.m.nombre.toUpperCase()}</b></td><td class="n r">${okk?fN(base):`<span class="st-bad">falta</span>`}</td><td class="n r">${okk?fN(base+r.real):`<span class="st-bad">falta</span>`}</td><td class="n r">${okk?fN(r.real):"—"}</td><td><span class="pill ${okk?(parc?"warn":"ok"):"bad"}">${okk?(parc?`${r.sinL} día(s) sin lectura`:"Completo"):(r.pas?"Sin lecturas":"Semana futura")}</span></td></tr>`}).join("")}</tbody></table></div></div></div>${foot}`};
+/* ---- Historial ---- */
+VIEWS.historial=()=>{const D=cur(),M=curM(),W=[];for(let i=9;i>=0;i--){const lun=addD(monday(TODAY),-i*7);W.push({lun,i,...semana(D,M,lun)})}
+  const rows=[...W].reverse();
+  return`<div class="page">${head("",1)}<button class="btn gh sm" data-a="marco">${ic("visibility")}Marco de plantación</button></div>
+  <div class="card"><p class="h4">Real vs planificado vs teórico — últimas 10 semanas · ${M.nombre}</p>${barras({cats:W.map(w=>`${w.lun.getDate()} ${mes3(w.lun)}`),series:[{n:"Real (m³)",c:"#0E8F86",v:W.map(w=>w.real||0)},{n:"Plan (m³)",c:"#77CFC9",v:W.map(w=>w.plan)},{n:"Teórico (m³)",c:"#C9CDD8",v:W.map(w=>w.teo)}],yl:"m³",h:270,alt:"Riego real, planificado y teórico por semana"})}</div>
+  <div class="card" style="padding:0"><div class="tw"><table class="t p"><thead><tr><th>Semana</th><th class="r">m³ real</th><th class="r">m³ plan</th><th class="r">m³ teórico</th><th>Cumplim.</th><th>Estado del dato</th></tr></thead><tbody>${rows.map(w=>`<tr><td><b>S${isoW(w.lun)} · ${w.lun.getFullYear()}</b> ${w.i===0?`<span class="pill ok">ESTA SEMANA</span>`:w.i===1?`<span class="pill">SEMANA PASADA</span>`:`<span class="pill">HACE ${w.i} SEM</span>`}<br><small class="num">${w.lun.getDate()} ${mes3(w.lun)} – ${addD(w.lun,6).getDate()} ${mes3(addD(w.lun,6))}</small></td><td class="n r"><b>${w.real!=null?fN(w.real):"—"}</b></td><td class="n r">${fN(w.plan)}</td><td class="n r">${fN(w.teo)}</td><td>${w.i===0?`<span class="pill">En curso</span>`:cumpPill(w.real,w.plan)}</td><td><span class="pill ${w.real==null?"bad":w.sinL?"warn":"ok"}">${w.real==null?"Sin lecturas":w.sinL?`${w.sinL} día(s) sin lectura`:"Completo"}</span></td></tr>`).join("")}</tbody></table></div></div></div>${foot}`};
+/* ---- Dashboards (réplica de la plataforma) ---- */
+const CG="#6FBF5E",CR="#D5636B",CY="#F6D160";
+const selCli=()=>`<select class="sel" data-c="cli" aria-label="Cliente">${CLIENTES.map((c,i)=>`<option value="${i}"${i===S.cli?" selected":""}>${c.id}- ${esc(c.nombre)}</option>`).join("")}</select><select class="sel" data-c="campo" aria-label="Campo">${CLIENTES[S.cli].campos.map((c,i)=>`<option value="${i}"${i===S.campo?" selected":""}>${c.id}- ${esc(c.nombre)}</option>`).join("")}</select>`;
+const pdfB=`<button class="rb" aria-label="Exportar PDF" disabled title="No disponible en la demo" style="border-radius:8px;width:32px;height:30px">${ic("picture_as_pdf")}</button>`;
+function cumpl(D){const lim=+addD(TODAY,-VENTANA);const rows=[];D.terrenos.forEach(t=>t.mods.forEach(m=>m.blocks.forEach(b=>{const r={m,b,PV:0,PC:0,AF:0};b.meds.forEach(x=>{if(+x.fecha>=lim)r[x.tk]++});r.ok=r.PV>=REQ.PV&&r.PC>=REQ.PC&&r.AF>=REQ.AF;rows.push(r)})));return rows}
+VIEWS["dash-mediciones"]=()=>{const cl=CLIENTES[S.cli],Ds=cl.campos.map(c=>campoData(cl,c)),D=cur();const lim=+addD(TODAY,-VENTANA);
+  const C=Ds.map(d=>cumpl(d)),me=C[S.campo],names=cl.campos.map(c=>c.id+"- "+c.nombre);
+  const rec=Ds.map(d=>d.meds.filter(m=>+m.fecha>=lim)),mr=rec[S.campo];
+  const opt=mr.filter(m=>m.estado==="ok").length,fue=mr.filter(m=>m.estado!=="ok");const ok=me.filter(r=>r.ok).length;
+  const hi=fue.length?Math.round(fue.filter(m=>m.estado==="bad").length/fue.length*100):0,md=fue.length?100-hi:0;
+  const falt=r=>["PV","PC","AF"].map(k=>r[k]<REQ[k]?`${REQ[k]-r[k]} ${TIPOS[k].corto}`:"").filter(Boolean).join(", ")||"—";
+  const tri=(r,k)=>`<td class="n r">${REQ[k]}</td><td class="n r">${Math.min(r[k],REQ[k])}</td><td class="n r">${fN(Math.max(0,REQ[k]-r[k])/REQ[k]*100)}%</td>`;
+  const id="dmb",ps=10,np=Math.max(1,Math.ceil(me.length/ps)),p=Math.min(S.pg[id]||0,np-1);
+  return`<div class="page">${head("")}${pdfB}</div>
+  <div class="flt">${selCli()}<span class="rng">${fD(addD(TODAY,-VENTANA))} al ${fD(TODAY)}</span><button class="btn" style="justify-content:center" data-a="buscar">${ic("search")}Buscar</button></div>
+  <div class="kp"><div class="kc"><div class="tri"><span><span class="v">${ok}</span><small>Cumplen</small></span><span><span class="v">${me.length}</span><small>${VO().bls}</small></span><span><span class="v">${fN(ok/me.length*100)}%</span><small>% Cumpl.</small></span></div><div class="l">Cumplimiento por ${lo(VO().bls)}</div></div><div class="kc"><div class="v">${opt}</div><div class="l">Optimas</div></div><div class="kc"><div class="v">${fue.length}</div><div class="l">Fuera de rango</div></div><div class="kc"><div class="tri"><span><span class="v">${hi}%</span><small>Alto</small></span><span><span class="v">${md}%</span><small>Media</small></span><span><span class="v">0%</span><small>Baja</small></span></div><div class="l">% Fuera de rango</div></div></div>
+  <div class="sec"><h3>Mediciones por Campo</h3><div class="bd">${barras({cats:names,pct:1,stack:1,v:1,series:[{n:"Cumplen",c:CG,v:C.map(c=>c.filter(r=>r.ok).length)},{n:"Faltan",c:CR,v:C.map(c=>c.filter(r=>!r.ok).length)}],yl:"Porcentaje (%)",alt:"Porcentaje de bloques que cumplen por campo"})}</div></div>
+  <div class="cond"><button class="btn gh sm" data-a="cond">${S.cond?"Ocultar":"Ver"} condiciones de cumplimiento</button>${S.cond?`<div style="margin-top:8px"><b>Condiciones de cumplimiento por ${lo(VO().bl)}</b> &nbsp;• ${REQ.PV} Presión Válvula &nbsp;• ${REQ.PC} Presión Cola &nbsp;• ${REQ.AF} Aforo Emisor &nbsp; en los ${VENTANA} días</div>`:""}</div>
+  <div class="sec"><h3>Mediciones óptimas/ Fuera de rango</h3><div class="bd">${barras({cats:names,v:1,series:[{n:"Optimos",c:CG,v:rec.map(r=>r.filter(m=>m.estado==="ok").length)},{n:"Fuera de Rango",c:CR,v:rec.map(r=>r.filter(m=>m.estado!=="ok").length)}],yl:"Mediciones (#)",alt:"Mediciones óptimas y fuera de rango por campo"})}</div></div>
+  <div class="sec"><h3>Clasificación Tipo de Mediciones por Campo</h3><div class="bd">${barras({cats:names,v:1,series:[{n:"Alto",c:CR,v:rec.map(r=>r.filter(m=>m.estado==="bad").length)},{n:"Media",c:CY,v:rec.map(r=>r.filter(m=>m.estado==="warn").length)},{n:"Baja",c:CG,v:rec.map(()=>0)}],yl:"Mediciones Terreno",alt:"Mediciones fuera de rango por severidad y campo"})}</div></div>
+  <div class="sec"><h3>Datos por ${VO().bls}</h3><div class="bd"><div class="tw"><table class="t"><thead><tr><th rowspan="2">${VO().eq}</th><th rowspan="2">${VO().se}</th><th rowspan="2">${VO().bl}</th><th colspan="3" class="c">Presión Válvula</th><th colspan="3" class="c">Presión Cola</th><th colspan="3" class="c">Aforo Emisor</th><th rowspan="2">Mediciones Faltantes</th></tr><tr>${"<th class='r'>Esp</th><th class='r'>Real</th><th class='r'>Falta</th>".repeat(3)}</tr></thead><tbody>${me.slice(p*ps,p*ps+ps).map(r=>`<tr><td>${r.m.nombre.toUpperCase()}</td><td>${r.m.secs[r.b.s].nombre.toUpperCase()}</td><td>${r.b.nombre.toUpperCase()}</td>${tri(r,"PV")}${tri(r,"PC")}${tri(r,"AF")}<td>${falt(r)}</td></tr>`).join("")}</tbody></table></div><div class="pg">Mostrando <span class="cnt">${me.length} Registro(s)</span><span class="sp"></span>${Array.from({length:np},(_,i)=>i).filter(i=>i<3||i===np-1||Math.abs(i-p)<2).map(i=>`<button class="${i===p?"on":""}" data-a="pg" data-t="${id}" data-v="${i}">${i+1}</button>`).join("")}</div></div></div></div>${foot}`};
+VIEWS["dash-eventos"]=()=>{const cl=CLIENTES[S.cli],tp=S.fv["de.tipo"]||"",Es=cl.campos.map(c=>campoData(cl,c).evs.filter(e=>!tp||e.tipo===tp)),E=Es[S.campo],names=cl.campos.map(c=>c.id+"- "+c.nombre);
+  const sol=E.filter(e=>e.estado==="Solucionado"),pen=E.filter(e=>e.estado!=="Solucionado");const av=p=>{const a=sol.filter(e=>e.prio===p);return a.length?fN(a.reduce((s,e)=>s+e.dias,0)/a.length,1):"0,0"};const pp=p=>pen.length?fN(pen.filter(e=>e.prio===p).length/pen.length*100):"0";
+  return`<div class="page">${head("")}${pdfB}</div>
+  <div class="flt">${selCli()}<select class="sel" data-f="de.tipo" aria-label="Tipo de evento">${[["","TODOS LOS TIPOS"],["Falla","FALLA"],["Mantención","MANTENCIÓN"],["Revisión","REVISIÓN"]].map(o=>`<option value="${o[0]}"${tp===o[0]?" selected":""}>${o[1]}</option>`).join("")}</select><span class="rng">${fD(addD(TODAY,-60))} al ${fD(TODAY)}</span><button class="btn" style="justify-content:center" data-a="buscar">${ic("search")}Buscar</button></div>
+  <div class="kp"><div class="kc"><div class="v">${E.length}</div><div class="l">Eventos</div></div><div class="kc"><div class="v">${sol.length}</div><div class="l">Solucionados</div><div class="l">Tiempo promedio solución (días)</div><div class="tri"><span><b class="num">${av("Urgente")}</b><small>Urgente</small></span><span><b class="num">${av("Media")}</b><small>Media</small></span><span><b class="num">${av("Baja")}</b><small>Baja</small></span></div></div><div class="kc"><div class="v">${pen.length}</div><div class="l">Por resolver</div></div><div class="kc"><div class="tri"><span><span class="v">${pp("Urgente")}%</span><small>Urgente</small></span><span><span class="v">${pp("Media")}%</span><small>Media</small></span><span><span class="v">${pp("Baja")}%</span><small>Baja</small></span></div><div class="l">% Por resolver</div></div></div>
+  <div class="sec"><h3>Eventos por Campo</h3><div class="bd">${barras({cats:names,v:1,nolg:1,series:[{n:"Eventos",c:"#5B8DEF",v:Es.map(e=>e.length)}],yl:"Eventos (#)",alt:"Eventos por campo"})}</div></div>
+  <div class="sec"><h3>Eventos solucionados/por resolver por Campo</h3><div class="bd">${barras({cats:names,v:1,series:[{n:"Solucionados",c:CG,v:Es.map(e=>e.filter(x=>x.estado==="Solucionado").length)},{n:"Por Resolver",c:CR,v:Es.map(e=>e.filter(x=>x.estado!=="Solucionado").length)}],yl:"Eventos (#)",alt:"Eventos solucionados y por resolver por campo"})}</div></div>
+  <div class="sec"><h3>Clasificación Tipo de Evento por Campo</h3><div class="bd">${barras({cats:names,v:1,series:[{n:"Urgente",c:CR,v:Es.map(e=>e.filter(x=>x.prio==="Urgente").length)},{n:"Medio",c:CY,v:Es.map(e=>e.filter(x=>x.prio==="Media").length)},{n:"Baja",c:CG,v:Es.map(e=>e.filter(x=>x.prio==="Baja").length)}],yl:"Tipo Evento",alt:"Eventos por prioridad y campo"})}</div></div></div>${foot}`};
+/* ---- Dashboard Caudales (Plan de Riego) ----
+   Versión simple elegida por Berni (13-10): filtro por equipo, columnas Óptimo (turquesa blum) vs Real (azul)
+   por sector para caudal instantáneo y acumulado del día, y tabla por sector.
+   El caudalímetro está en el equipo y los sectores riegan uno tras otro: la lectura mientras riega un sector es su caudal.
+   Óptimo instantáneo del sector = su caudal de diseño (s.q, 85–110 m³/h). Óptimo acumulado = s.q × horas del plan.
+   El total real del día calza con el m³ real del Resumen Semanal (planDia). */
+const QTOL=[.10,.20], qEst=r=>r==null?"none":Math.abs(r-1)<=QTOL[0]?"ok":Math.abs(r-1)<=QTOL[1]?"warn":"bad";
+const QOPT="#77CFC9", QREAL="#3257FF", QTX={ok:"var(--turq-d)",warn:"var(--naranjo)",bad:"var(--rojo)",none:"var(--txt)"};
+const DSEM=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+const pcD=r=>{const v=(r-1)*100;return(v>=0?"+":"")+fN(v,0)+"%"};
+function caudalDia(D,md,d){const p=planDia(D,md,d);if(!p)return null;
+  const R=rng(hash("q|"+D.key+"|"+md.code+"|"+dk(d)));
+  const secs=md.secs.map(s=>{
+    // cada sector tiene una tendencia propia (filtro sucio, fuga, válvula abierta de más…) que se repite entre días
+    const z=rng(hash("qb|"+s.code))(),base=z<.14?.78:z<.26?1.15:z<.42?.9:z<.5?1.07:1;
+    return{s,ha:s.ha,opt:s.q,f:base*(1+(R()-.5)*.05)}});
+  const optTot=secs.reduce((a,x)=>a+x.opt*p.h,0);let real=null;
+  if(p.real!=null){const raw=secs.reduce((a,x)=>a+x.opt*x.f*p.h,0),k=p.real/raw;
+    secs.forEach(x=>{x.f*=k;x.qr=x.opt*x.f*(1+(R()-.5)*.02);x.vr=x.opt*x.f*p.h;x.ri=x.qr/x.opt;x.rv=x.vr/(x.opt*p.h)});
+    real=secs.reduce((a,x)=>a+x.vr,0)}
+  return{p,h:p.h,secs,optTot,real,fut:p.fut}}
+// días con riego del equipo, para navegar entre ellos
+const diaRiego=(D,md,d,dir)=>{for(let i=1;i<=21;i++){const x=addD(d,dir*i);if(planDia(D,md,x))return x}return null};
+// columnas Óptimo (primero) y Real por sector; el desvío va bajo cada sector con su color de alerta
+function colsQ(Q,k,um,dec){
+  const big=innerWidth>=900,W=big?1180:640,H=big?330:290,L=big?64:52,Rm=16,T=30,B=48,pw=W-L-Rm,ph=H-T-B,fs=big?12:11,n=Q.secs.length;
+  const conR=Q.real!=null,op=x=>k==="i"?x.opt:x.opt*Q.h,re=x=>conR?(k==="i"?x.qr:x.vr):null,ra=x=>conR?(k==="i"?x.ri:x.rv):null;
+  let mx=Math.max(...Q.secs.map(x=>Math.max(op(x),re(x)||0)))*1.1;{const q=mx/4,e=Math.pow(10,Math.floor(Math.log10(q))),f=q/e;mx=(f<=1?1:f<=2?2:f<=2.5?2.5:f<=3?3:f<=4?4:f<=5?5:10)*e*4}
+  const y=v=>T+ph-v/mx*ph,cw=pw/n,bw=Math.min(big?64:34,cw*.3);let g="";
+  for(let i=0;i<=4;i++){const v=mx*i/4;g+=`<line x1="${L}" x2="${W-Rm}" y1="${y(v)}" y2="${y(v)}" stroke="${i?"#E9EBF2":"#B9BECC"}"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="${fs}">${fN(v)}</text>`}
+  Q.secs.forEach((x,i)=>{const cx=L+cw*i+cw/2,o=op(x),r=re(x),e=qEst(ra(x));
+    g+=`<rect x="${cx-bw-3}" y="${y(o)}" width="${bw}" height="${y(0)-y(o)}" fill="${QOPT}" rx="3"><title>${esc(x.s.nombre)} · óptimo ${fN(o,dec)} ${um}</title></rect><text x="${cx-bw/2-3}" y="${y(o)-6}" text-anchor="middle" font-size="${fs}" style="fill:#5B6074">${fN(o,dec)}</text>`;
+    if(r!=null)g+=`<rect x="${cx+3}" y="${y(r)}" width="${bw}" height="${y(0)-y(r)}" fill="${QREAL}" rx="3"><title>${esc(x.s.nombre)} · real ${fN(r,dec)} ${um}</title></rect><text x="${cx+bw/2+3}" y="${y(r)-6}" text-anchor="middle" font-size="${fs+1}" style="fill:#2B2C2A;font-weight:700">${fN(r,dec)}</text>`;
+    g+=`<text x="${cx}" y="${T+ph+20}" text-anchor="middle" font-size="${fs+1}" style="fill:#2B2C2A;font-weight:600;font-family:Sora,sans-serif">${esc(x.s.nombre)}</text>`;
+    if(r!=null)g+=`<text x="${cx}" y="${T+ph+38}" text-anchor="middle" font-size="${fs+1}" style="fill:${QTX[e]};font-weight:700">${pcD(ra(x))}</text>`});
+  return`<div class="ch"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${k==="i"?"Caudal instantáneo":"Caudal acumulado del día"} por sector: óptimo y real">${g}<text x="14" y="${T+ph/2}" transform="rotate(-90 14 ${T+ph/2})" text-anchor="middle" font-size="${fs}">${um}</text></svg>
+  <div class="lgd"><span><i style="background:${QOPT}"></i>Óptimo</span><span><i style="background:${QREAL}"></i>Real</span><span style="color:var(--turq-d);font-weight:600">Dentro de ±10%</span><span style="color:var(--naranjo);font-weight:600">Desvío 10–20%</span><span style="color:var(--rojo);font-weight:600">Desvío &gt; 20%</span></div></div>`}
+VIEWS.caudales=()=>{const D=cur(),M=curM();
+  if(!S.cqd||!planDia(D,M,S.cqd)){let d=day0(TODAY);if(!planDia(D,M,d))d=diaRiego(D,M,d,-1)||d;S.cqd=d}
+  const d=S.cqd,Q=caudalDia(D,M,d),prev=diaRiego(D,M,d,-1),next=diaRiego(D,M,d,1),nx=next&&next-addD(TODAY,27)<=0?next:null;
+  const esHoy=+day0(d)===+day0(TODAY);
+  const nav=fltAn(ctxSel(2),`<div class="rng rnav"><button data-a="cq" data-v="-1" aria-label="Día de riego anterior" ${prev?"":"disabled"}>‹</button><span title="Día de riego">${DSEM[d.getDay()].slice(0,3)} ${fD(d)}${esHoy?" · hoy":""}</span><button data-a="cq" data-v="1" aria-label="Día de riego siguiente" ${nx?"":"disabled"}>›</button></div>`);
+  if(!Q)return`<div class="page">${head("")}${pdfB}</div>${nav}<div class="card empty">Este ${lo(VO().eq)} no tiene riego programado en estas fechas.</div></div>${foot}`;
+  const conR=Q.real!=null,s=Q.secs;
+  const qOpt=s.reduce((a,x)=>a+x.opt,0)/s.length,qReal=conR?s.reduce((a,x)=>a+x.qr,0)/s.length:null,pc=conR?Q.real/Q.optTot:null;
+  const aviso=Q.fut?`<div class="warnbar">Riego programado: todavía no hay lecturas del caudalímetro. Se muestra solo el óptimo.</div>`:!conR?`<div class="warnbar">Faltan lecturas del caudalímetro de ${M.nombre} para este día. Se muestra solo el óptimo.</div>`:"";
+  const pill=r=>r==null?`<span class="pill">Sin dato</span>`:`<span class="pill ${qEst(r)==="ok"?"ok":qEst(r)} num">${fN(r*100)}%</span>`;
+  const des=r=>r==null?"—":`<span style="color:${QTX[qEst(r)]};font-weight:600">${pcD(r)}</span>`;
+  const fila=x=>`<tr><td><b>${x.s.nombre.toUpperCase()}</b></td><td class="n r">${fN(x.ha,1)}</td><td class="n r">${Q.h}</td><td class="n r">${fN(x.opt)}</td><td class="n r">${conR?`<b>${fN(x.qr,1)}</b>`:"—"}</td><td class="n r">${des(conR?x.ri:null)}</td><td class="n r">${fN(x.opt*Q.h)}</td><td class="n r">${conR?`<b>${fN(x.vr)}</b>`:"—"}</td><td>${pill(conR?x.rv:null)}</td></tr>`;
+  return`<div class="page">${head("")}${pdfB}</div>${nav}${aviso}
+  <div class="sec"><h3>Caudal instantáneo por ${VO().se}</h3><div class="bd">${colsQ(Q,"i","m³/h",0)}</div></div>
+  <div class="sec"><h3>Caudal acumulado por ${VO().se}</h3><div class="bd"><p class="cond" style="margin:0 0 8px">Total ${M.nombre}: <b class="num">${conR?fN(Q.real):"—"}</b> de <b class="num">${fN(Q.optTot)}</b> m³ óptimos${conR?` · <span style="color:${QTX[qEst(pc)]};font-weight:600">${fN(pc*100)}%</span>`:""}</p>${colsQ(Q,"a","m³",0)}</div></div>
+  <div class="sec"><h3>Datos por ${VO().se}</h3><div class="bd"><div class="tw"><table class="t"><thead><tr><th rowspan="2">${VO().se}</th><th rowspan="2" class="r">Sup. (ha)</th><th rowspan="2" class="r">Horas</th><th colspan="3" class="c">Caudal instantáneo (m³/h)</th><th colspan="3" class="c">Caudal acumulado (m³)</th></tr><tr><th class="r">Óptimo</th><th class="r">Real prom.</th><th class="r">Desvío</th><th class="r">Óptimo</th><th class="r">Real</th><th>Cumpl.</th></tr></thead><tbody>${s.map(fila).join("")}<tr><td><b>TOTAL ${M.nombre.toUpperCase()}</b></td><td class="n r"><b>${fN(M.ha,1)}</b></td><td class="n r">${Q.h*s.length}</td><td class="n r">${fN(qOpt)}</td><td class="n r"><b>${conR?fN(qReal,1):"—"}</b></td><td class="n r">${des(conR?qReal/qOpt:null)}</td><td class="n r">${fN(Q.optTot)}</td><td class="n r"><b>${conR?fN(Q.real):"—"}</b></td><td>${pill(pc)}</td></tr></tbody></table></div>
+  <p class="hint" style="margin:10px 0 0">El caudalímetro está en el ${lo(VO().eq)} y los ${lo(VO().ses)} riegan uno tras otro: el caudal de cada ${lo(VO().se)} es la lectura mientras ese ${lo(VO().se)} está regando. El óptimo instantáneo es el caudal de diseño del ${lo(VO().se)}; el acumulado óptimo es ese caudal por las horas del plan. En el total, el instantáneo es el promedio de los ${lo(VO().ses)}.</p></div></div></div>${foot}`};
+/* ================= Módulo Análisis (21-10) =================
+   Una sola página con botones (Mediciones · Eventos · Caudales · Suelo · Ósmosis) que cambian el contenido
+   sin salir del módulo. Mediciones y Eventos son los dashboards de siempre; Caudales es el dashboard B1;
+   Suelo y Ósmosis son nuevos. El punto de color de cada botón avisa si ese tema tiene algo que revisar. */
+const AN=[["dash-mediciones","Mediciones","speed"],["dash-eventos","Eventos","event_note"],["caudales","Caudales","water_drop"],["suelo","Suelo","grass"],["osmosis","Ósmosis","filter_alt"]];
+const ANC={ok:"#1D9E75",warn:"#EF9F27",bad:"#E24B4A",none:"#B4B2A9"};
+const ANT={ok:"Todo en rango",warn:"Hay algo que revisar",bad:"Requiere atención",none:"Sin datos"};
+const diasDesde=d=>Math.round((TODAY-day0(d))/864e5);
+/* ---- Ósmosis: un equipo por campo, registros cada 3–8 días ---- */
+const OSM_MAX_RECH=36, OSM_CONV=[50,75];
+function osmData(D){if(D._osm)return D._osm;const R=rng(hash("osm|"+D.key)),q=D.c.q;
+  const base={ent:85+R()*35,rech:31+R()*4+(q<.85||D.c.id%2===1?4.5:0),cee:2+R()*1.1,ces:.07+R()*.04,anti:18+R()*8};
+  const regs=[];let d=addD(TODAY,-(1+Math.floor(R()*4)+(q<.85?8:0)));
+  while(diasDesde(d)<95){const r=rng(hash("osmr|"+D.key+"|"+dk(d))),ent=+(base.ent*(.93+r()*.1)).toFixed(1),rech=+(base.rech+(r()-.5)*3+(diasDesde(d)<25&&(q<.9||D.c.id%2===1)?3.5:0)).toFixed(1);
+    regs.push({f:new Date(d),ent,rech,apr:+(ent*(1-rech/100)).toFixed(1),cee:+(base.cee*(.94+r()*.12)).toFixed(2),ces:+(base.ces*(.9+r()*.25)).toFixed(2),anti:r()<(q<.85?.45:.85)?+(base.anti*(.85+r()*.3)).toFixed(1):null});
+    d=addD(d,-(3+Math.floor(R()*6)))}
+  regs.reverse();D._osm={nombre:"Equipo de ósmosis caseta 1",code:`${D.cl.pref}-A${D.c.id}-OS001`,regs};return D._osm}
+function osmEstado(D){const o=osmData(D),u=o.regs[o.regs.length-1],dias=diasDesde(u.f),conv=u.apr/u.ent*100;
+  if(dias>10||u.rech>OSM_MAX_RECH*1.1||conv<OSM_CONV[0])return"bad";if(dias>7||u.rech>OSM_MAX_RECH)return"warn";return"ok"}
+/* ---- Suelo: una estación por equipo (en su sector 1), lecturas cada 2–3 días ---- */
+const SUELO=[{k:"T20",n:"Tensión hídrica 20 cm",um:"cb",z:20,o:[10,30],ten:1},{k:"H30",n:"% Humedad 30 cm",um:"%",z:30,o:[35,55]},{k:"T40",n:"Tensión hídrica 40 cm",um:"cb",z:40,o:[10,30],ten:1},{k:"H60",n:"% Humedad 60 cm",um:"%",z:60,o:[35,55]},{k:"H90",n:"% Humedad 90 cm",um:"%",z:90,o:[35,55]}];
+const SUELO_X=[{k:"CE",n:"Conductividad eléctrica",um:"dS/m",o:[0,1.5],d:2},{k:"DR",n:"Drenaje",um:"l/s",o:[.2,.6],d:2}];
+const sEst=(v,o)=>v==null?"none":v>=o[0]&&v<=o[1]?"ok":(v<o[0]?o[0]-v:v-o[1])<=(o[1]-o[0])*.25?"warn":"bad";
+function sueloData(D,T,M){const key="_sl"+T.i+"_"+M.i;if(D[key])return D[key];const R=rng(hash("sl|"+D.key+"|"+M.code)),q=D.c.q;
+  const mal=hash(T.code)%M.secs.length,sesgo=M.i===mal?1:M.i===(mal+2)%T.mods.length&&q<.9?-1:0,lect=[];let d=addD(TODAY,-(1+Math.floor(R()*3)));
+  while(diasDesde(d)<56){const ph=diasDesde(d)/3.5,r=rng(hash("slr|"+D.key+"|"+M.code+"|"+dk(d))),ciclo=Math.abs(Math.sin(ph))*12;
+    const t20=Math.max(2,Math.round(8+ciclo+sesgo*(sesgo>0?20:5)+(r()-.5)*4)),t40=Math.max(3,Math.round(11+ciclo*.7+sesgo*(sesgo>0?16:6)+(r()-.5)*3));
+    const hum=b=>Math.round(Math.max(18,Math.min(68,b-ciclo*.8-sesgo*(sesgo>0?13:12)+(r()-.5)*4)));
+    lect.push({f:new Date(d),T20:t20,T40:t40,H30:hum(50),H60:hum(47),H90:hum(49),CE:+(.7+r()*.6+(q<.85?.4:0)).toFixed(2),DR:+(.25+r()*.3).toFixed(2)});
+    d=addD(d,-(2+Math.floor(R()*2)))}
+  lect.reverse();const sc=M.secs[0],b=sc.blocks[0];D[key]={nombre:"Suelo 1",ubic:`${sc.nombre} › ${b.nombre}`,code:b.code+"-SL001",lect};return D[key]}
+function sueloEstado(D,T,M){const s=sueloData(D,T,M),u=s.lect[s.lect.length-1];const es=[...SUELO,...SUELO_X].map(m=>sEst(u[m.k],m.o));if(diasDesde(u.f)>7||es.includes("bad"))return"bad";return es.includes("warn")?"warn":"ok"}
+/* ---- estado por tema, para el punto de color de cada botón ---- */
+function anEstados(){const D=cur(),T=curT(),M=curM(),e={};
+  const C=cumpl(D),pc=C.filter(r=>r.ok).length/C.length;e["dash-mediciones"]=pc>=.9?"ok":pc>=.75?"warn":"bad";
+  const pen=D.evs.filter(x=>x.estado!=="Solucionado");e["dash-eventos"]=pen.some(x=>x.prio==="Urgente")?"bad":pen.length?"warn":"ok";
+  let d=day0(TODAY);if(!planDia(D,M,d))d=diaRiego(D,M,d,-1);const Q=d&&caudalDia(D,M,d);
+  e.caudales=!Q||Q.real==null?"none":Q.secs.some(x=>qEst(x.ri)==="bad")?"bad":Q.secs.every(x=>qEst(x.ri)==="ok")?"ok":"warn";
+  const se=T.mods.map(m=>sueloEstado(D,T,m));e.suelo=se.includes("bad")?"bad":se.includes("warn")?"warn":"ok";
+  e.osmosis=osmEstado(D);return e}
+function anChips(){const e=anEstados();return`<nav class="anc" aria-label="Temas de análisis">${AN.map(([r,t,i])=>`<a href="#${r}" class="${S.route===r?"on":""}" ${S.route===r?'aria-current="page"':""} title="${t}: ${ANT[e[r]]}"><i style="background:${ANC[e[r]]}"></i>${ic(i)}${t}</a>`).join("")}</nav>`}
+/* ---- gráficos chicos de columnas por fecha ---- */
+function colsF(o){const big=innerWidth>=900,W=innerWidth<640?380:big?560:640,H=o.h||(big?250:260),L=46,Rm=10,T=24,B=30,ph=H-T-B,n=o.f.length,k=o.s.length,pw=W-L-Rm,cw=pw/n,bw=Math.max(4,Math.min(18,cw*.8/k-2)),fs=11;
+  let mx=o.mx||Math.max(...o.s.flatMap(s=>s.v.filter(v=>v!=null)),o.lim||0)*1.15;{const q=mx/4,e=Math.pow(10,Math.floor(Math.log10(q))),f=q/e;mx=(f<=1?1:f<=2?2:f<=2.5?2.5:f<=3?3:f<=4?4:f<=5?5:10)*e*4}
+  const y=v=>T+ph-v/mx*ph;let g="";
+  for(let i=0;i<=4;i++){const v=mx*i/4;g+=`<line x1="${L}" x2="${W-Rm}" y1="${y(v)}" y2="${y(v)}" stroke="${i?"#E9EBF2":"#B9BECC"}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="${fs}">${fN(v,o.dec&&mx<10?1:0)}</text>`}
+  if(o.band)g+=`<rect x="${L}" y="${y(o.band[1])}" width="${pw}" height="${y(o.band[0])-y(o.band[1])}" fill="#77CFC9" fill-opacity=".25"/>`;
+  const ev=Math.ceil(n/(big?9:7));
+  o.f.forEach((f,i)=>{const cx=L+cw*i+cw/2;o.s.forEach((s,j)=>{const v=s.v[i],x=cx-(k*(bw+2))/2+j*(bw+2)+1;if(v==null){if(o.gap&&j===0)g+=`<text x="${cx}" y="${y(0)-4}" text-anchor="middle" font-size="${fs}" style="fill:#9AA0B8">—</text>`;return}
+      g+=`<rect x="${x}" y="${y(v)}" width="${bw}" height="${Math.max(0,y(0)-y(v))}" fill="${s.cf?s.cf(v,i):s.c}" rx="2"><title>${fD(f).slice(0,5)} · ${s.n}: ${fN(v,o.dec||1)} ${o.um}</title></rect>`});
+    if(i%ev===0&&n-1-i>=ev||i===n-1)g+=`<text x="${cx}" y="${H-10}" text-anchor="middle" font-size="${fs}">${fD(f).slice(0,5)}</text>`});
+  if(o.lim)g+=`<line x1="${L}" x2="${W-Rm}" y1="${y(o.lim)}" y2="${y(o.lim)}" stroke="#002E2B" stroke-width="1.6" stroke-dasharray="6 4"/><text x="${W-Rm}" y="${y(o.lim)-5}" text-anchor="end" font-size="${fs}" style="fill:#002E2B;font-weight:600">${o.limT}</text>`;
+  return`<div class="ch"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.alt)}">${g}<text x="4" y="12" font-size="${fs}">${o.um}</text></svg>${o.lg?`<div class="lgd">${o.lg}</div>`:""}</div>`}
+const lgI=(c,t)=>`<span><i style="background:${c}"></i>${t}</span>`;
+const kTone=e=>({ok:"var(--turq-d)",warn:"var(--naranjo)",bad:"var(--rojo)",none:"var(--txt)"})[e];
+function gotas(conv){let h="";for(let i=0;i<10;i++){const f=Math.max(0,Math.min(1,conv/10-i)),id="gt"+i;h+=`<svg width="16" height="21" viewBox="0 0 18 24" aria-hidden="true"><defs><clipPath id="${id}"><path d="M9 1C9 1 2 10 2 15a7 7 0 0 0 14 0C16 10 9 1 9 1Z"/></clipPath></defs><path d="M9 1C9 1 2 10 2 15a7 7 0 0 0 14 0C16 10 9 1 9 1Z" fill="#C9E9E6"/><rect x="0" y="${24-24*f}" width="18" height="${24*f}" fill="#3257FF" clip-path="url(#${id})"/></svg>`}return`<div class="gotas">${h}</div>`}
+/* ---- Ósmosis ---- */
+const fltAn=(extra,fecha)=>`<div class="flt">${selCli()}${extra}${fecha}<button class="btn" style="justify-content:center" data-a="buscar">${ic("search")}Buscar</button></div>`;
+const rngF=dias=>`<span class="rng">${fD(addD(TODAY,-dias))} al ${fD(TODAY)}</span>`;
+VIEWS.osmosis=()=>{const D=cur(),o=osmData(D),R=o.regs,u=R[R.length-1],dias=diasDesde(u.f),conv=u.apr/u.ent*100,sal=(1-u.ces/u.cee)*100;
+  const ua=[...R].reverse().find(r=>r.anti!=null),da=ua?diasDesde(ua.f):null;
+  const eConv=conv<OSM_CONV[0]||conv>OSM_CONV[1]?"warn":"ok",eRech=u.rech>OSM_MAX_RECH*1.1?"bad":u.rech>OSM_MAX_RECH?"warn":"ok",eSal=sal>=90?"ok":sal>=80?"warn":"bad",eAnti=da==null||da>14?"bad":da>7?"warn":"ok",eFre=dias>10?"bad":dias>7?"warn":"ok";
+  const f=R.map(r=>r.f),rc=v=>v>OSM_MAX_RECH*1.1?"#D5636B":v>OSM_MAX_RECH?"#F6D160":"#6FBF5E";
+  const fila=r=>{const cv=r.apr/r.ent*100;return`<tr><td class="n">${fD(r.f)}</td><td class="n r">${fN(r.ent,1)}</td><td class="n r"><b>${fN(r.apr,1)}</b></td><td class="n r">${fN(cv,1)}%</td><td class="n r" style="color:${kTone(r.rech>OSM_MAX_RECH*1.1?"bad":r.rech>OSM_MAX_RECH?"warn":"ok")};font-weight:600">${fN(r.rech,1)}%</td><td class="n r">${fN(r.cee,2)}</td><td class="n r">${fN(r.ces,2)}</td><td class="n r">${fN((1-r.ces/r.cee)*100,0)}%</td><td class="n r">${r.anti==null?`<span style="color:#9AA0B8">—</span>`:fN(r.anti,1)}</td></tr>`};
+  return`<div class="page">${head("")}${pdfB}</div>${fltAn("",rngF(95))}
+  <div class="osh"><div><b>${o.nombre}</b><small>${esc(D.c.nombre)} · <span class="num">${o.code}</span></small></div><span class="pill ${eFre==="ok"?"ok":eFre}">Último registro ${fD(u.f).slice(0,5)} · hace ${dias} día${dias===1?"":"s"}</span></div>
+  <div class="kp an4">
+  <div class="kl"><div class="l">Agua aprovechable</div><div class="v">${fN(u.apr,1)} <small>de ${fN(u.ent,1)} m³/h</small></div>${gotas(conv)}<small>De cada 10 m³ que entran, salen <b style="color:var(--ink)">${fN(conv/10,1)}</b> aprovechables</small><div class="st" style="color:${kTone(eConv)}">Conversión ${fN(conv,0)}% · óptimo ${OSM_CONV[0]}–${OSM_CONV[1]}%</div></div>
+  <div class="kl"><div class="l">Sales eliminadas</div><div class="v">${fN(sal,0)}%</div><small>CE entrada ${fN(u.cee,2)} → salida ${fN(u.ces,2)} dS/m</small><div class="st" style="color:${kTone(eSal)}">${eSal==="ok"?"Agua de salida apta para riego":"Revisar membranas"}</div></div>
+  <div class="kl"><div class="l">Agua rechazada</div><div class="v">${fN(u.rech,1)}%</div><small>Máximo configurado ${OSM_MAX_RECH}%</small><div class="st" style="color:${kTone(eRech)}">${eRech==="ok"?"Bajo el máximo":"Sobre el máximo: revisar presión y membranas"}</div></div>
+  <div class="kl"><div class="l">Antiincrustante</div><div class="v">${ua?fN(ua.anti,1):"—"} <small>mm</small></div><small>${ua?"Registrado el "+fD(ua.f).slice(0,5):"Sin registros"}</small><div class="st" style="color:${kTone(eAnti)}">${eAnti==="ok"?"Registro al día":`Sin registro hace ${da} días`}</div></div></div>
+  <div class="ang">
+  <div class="sec"><h3>Caudal de entrada y agua aprovechable</h3><div class="bd">${colsF({f,um:"m³/h",s:[{n:"Entrada",c:"#77CFC9",v:R.map(r=>r.ent)},{n:"Aprovechable",c:"#3257FF",v:R.map(r=>r.apr)}],alt:"Caudal de entrada y agua aprovechable por registro",lg:lgI("#77CFC9","Caudal de entrada")+lgI("#3257FF","Agua aprovechable")})}</div></div>
+  <div class="sec"><h3>% de agua rechazada</h3><div class="bd">${colsF({f,um:"%",s:[{n:"Agua rechazada",v:R.map(r=>r.rech),cf:rc}],mx:60,lim:OSM_MAX_RECH,limT:`máx ${OSM_MAX_RECH}%`,alt:"Porcentaje de agua rechazada por registro frente al máximo",lg:lgI("#6FBF5E","Bajo el máximo")+lgI("#F6D160","Hasta 10% sobre")+lgI("#D5636B","Más de 10% sobre")})}</div></div>
+  <div class="sec"><h3>Conductividad eléctrica entrada y salida</h3><div class="bd">${colsF({f,um:"dS/m",dec:2,s:[{n:"CE entrada",c:"#77CFC9",v:R.map(r=>r.cee)},{n:"CE salida",c:"#3257FF",v:R.map(r=>r.ces)}],alt:"Conductividad eléctrica de entrada y salida por registro",lg:lgI("#77CFC9","CE entrada")+lgI("#3257FF","CE salida")})}</div></div>
+  <div class="sec"><h3>Consumo de antiincrustante</h3><div class="bd">${colsF({f,um:"mm",dec:1,gap:1,s:[{n:"Antiincrustante",c:"#002E2B",v:R.map(r=>r.anti)}],alt:"Consumo de antiincrustante por registro",lg:`<span>— registro de ósmosis sin dato de antiincrustante</span>`})}</div></div></div>
+  <div class="sec"><h3>Registros del equipo</h3><div class="bd"><div class="tw"><table class="t"><thead><tr><th>Fecha</th><th class="r">Caudal entrada (m³/h)</th><th class="r">Agua aprovechable (m³/h)</th><th class="r">Conversión</th><th class="r">% agua rechazada</th><th class="r">CE entrada (dS/m)</th><th class="r">CE salida (dS/m)</th><th class="r">Sales eliminadas</th><th class="r">Antiincrustante (mm)</th></tr></thead><tbody>${[...R].reverse().slice(0,8).map(fila).join("")}</tbody></table></div>
+  <p class="hint" style="margin:10px 0 0">Conversión = agua aprovechable ÷ caudal de entrada. Sales eliminadas = 1 − CE salida ÷ CE entrada. Se muestran los últimos 8 registros.</p></div></div></div>${foot}`};
+/* ---- Suelo ---- */
+function perfilSuelo(u){const big=innerWidth>=900,W=innerWidth<640?380:big?560:640,H=300,L=56,top=20,bot=H-16,dz=z=>top+z/100*(bot-top),cx=L+50;
+  let g=`<rect x="${L}" y="${top}" width="100" height="${bot-top}" fill="#A07D58" rx="6"/><rect x="${L}" y="${top}" width="100" height="${dz(35)-top}" fill="#8A6A48" rx="6"/><rect x="${L}" y="${top}" width="100" height="9" fill="#6FA35A" rx="4"/>`;
+  [0,20,40,60,80,100].forEach(z=>g+=`<text x="${L-8}" y="${dz(z)+4}" text-anchor="end" font-size="11">${z} cm</text>`);
+  let prev=-99;const LY=SUELO.map(m=>{const ly=Math.max(dz(m.z),prev+36);prev=ly;return ly});
+  SUELO.forEach((m,mi)=>{const v=u[m.k],e=sEst(v,m.o),y=dz(m.z),ly=LY[mi],lab=e==="ok"?"Óptimo":m.ten?(v<m.o[0]?"Muy húmedo":"Seco"):(v<m.o[0]?"Seco":"Muy húmedo"),c=e==="ok"?"#0E8F86":lab==="Seco"?"#F64500":"#3257FF";
+    g+=`<circle cx="${cx}" cy="${y}" r="9" fill="${c}" stroke="#fff" stroke-width="2.5"><title>${m.n}: ${fN(v)} ${m.um}</title></circle><path d="M${L+100} ${y}L${L+112} ${y}L${L+124} ${ly}L${L+130} ${ly}" fill="none" stroke="#C9CDD8"/><text x="${L+134}" y="${ly-2}" font-size="13" style="fill:#2B2C2A"><tspan style="font-weight:700">${fN(v)} ${m.um}</tspan> · ${m.ten?"tensión":"humedad"} ${m.z} cm</text><text x="${L+134}" y="${ly+14}" font-size="11" style="fill:${c};font-weight:600">${lab} · óptimo ${m.o[0]}–${m.o[1]}</text>`});
+  return`<div class="ch"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Perfil de suelo con humedad y tensión por profundidad">${g}</svg><div class="lgd">${lgI("#0E8F86","Óptimo")+lgI("#F64500","Seco")+lgI("#3257FF","Muy húmedo")}</div></div>`}
+function lineaSuelo(L0,keys,o,um,alt){const big=innerWidth>=900,W=innerWidth<640?380:big?560:640,H=260,L=46,Rm=12,T=24,B=30,pw=W-L-Rm,ph=H-T-B,n=L0.length,x=i=>L+8+i/(n-1)*(pw-16);
+  const vals=L0.flatMap(r=>keys.map(k=>r[k[0]]));let mx=Math.max(o[1]*1.3,...vals)*1.05;{const q=mx/4,e=Math.pow(10,Math.floor(Math.log10(q))),f=q/e;mx=(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e*4}
+  const y=v=>T+ph-v/mx*ph;let g=`<rect x="${L}" y="${y(o[1])}" width="${pw}" height="${y(o[0])-y(o[1])}" fill="#77CFC9" fill-opacity=".28"/>`;
+  for(let i=0;i<=4;i++){const v=mx*i/4;g+=`<line x1="${L}" x2="${W-Rm}" y1="${y(v)}" y2="${y(v)}" stroke="${i?"#E9EBF2":"#B9BECC"}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="11">${fN(v)}</text>`}
+  keys.forEach(([k,c,da])=>{g+=`<polyline points="${L0.map((r,i)=>x(i)+","+y(r[k])).join(" ")}" fill="none" stroke="${c}" stroke-width="2.2" stroke-dasharray="${da||""}" stroke-linejoin="round"/>`+L0.map((r,i)=>`<circle cx="${x(i)}" cy="${y(r[k])}" r="3.2" fill="${sEst(r[k],o)==="ok"?c:"#C30016"}" stroke="#fff" stroke-width="1.2"><title>${fD(r.f).slice(0,5)} · ${fN(r[k])} ${um}</title></circle>`).join("")});
+  const ev=Math.ceil(n/(big?8:6));L0.forEach((r,i)=>{if(i%ev===0&&n-1-i>=ev||i===n-1)g+=`<text x="${x(i)}" y="${H-10}" text-anchor="middle" font-size="11">${fD(r.f).slice(0,5)}</text>`});
+  return`<div class="ch"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(alt)}">${g}<text x="4" y="12" font-size="11">${um}</text></svg><div class="lgd">${keys.map(([k,c,da,t])=>`<span><i style="background:${c}${da?";opacity:.6":""}"></i>${t}</span>`).join("")}${lgI("#77CFC9","Rango óptimo")}${lgI("#C30016","Fuera de rango")}</div></div>`}
+VIEWS.suelo=()=>{const D=cur(),T=curT(),M=curM(),s=sueloData(D,T,M),L0=s.lect,u=L0[L0.length-1],dias=diasDesde(u.f);
+  const card=m=>{const v=u[m.k],e=sEst(v,m.o);return`<div class="kl"><div class="l">${m.n}</div><div class="v">${fN(v,m.d||0)} <small>${m.um}</small></div><div class="st" style="color:${kTone(e)}">${e==="ok"?"En rango":"Fuera de rango"} · óptimo ${fN(m.o[0],m.d?1:0)}–${fN(m.o[1],m.d?1:0)}</div></div>`};
+  const filas=T.mods.map(m=>{const x=sueloData(D,T,m),l=x.lect[x.lect.length-1],e=sueloEstado(D,T,m);return`<tr><td><b>${m.nombre.toUpperCase()}</b></td><td>${x.ubic}</td>${["T20","T40","H30","H60","H90"].map(k=>{const mm=SUELO.find(z=>z.k===k),es=sEst(l[k],mm.o);return`<td class="n r" style="${es==="ok"?"":`color:${kTone(es)};font-weight:700`}">${fN(l[k])}</td>`}).join("")}<td class="n r">${fN(l.CE,2)}</td><td class="n">${fD(l.f).slice(0,5)}</td><td><span class="pill ${e==="ok"?"ok":e}">${e==="ok"?"En rango":e==="warn"?"Revisar":"Requiere atención"}</span></td></tr>`}).join("");
+  return`<div class="page">${head("")}${pdfB}</div>${fltAn(ctxSel(2),rngF(56))}
+  <div class="osh"><div><b>Estación de suelo · ${M.nombre}</b><small>${s.ubic} › ${s.nombre} · <span class="num">${s.code}</span></small></div><span class="pill ${dias>7?"bad":"ok"}">Última lectura ${fD(u.f).slice(0,5)} · hace ${dias} día${dias===1?"":"s"}</span></div>
+  <div class="kp an4">${card(SUELO[0])}${card(SUELO[2])}${card(SUELO[1])}${card(SUELO_X[0])}</div>
+  <div class="ang"><div class="sec"><h3>Perfil de suelo</h3><div class="bd">${perfilSuelo(u)}<p class="hint" style="margin:6px 0 0">Drenaje ${fN(u.DR,2)} l/s · CE ${fN(u.CE,2)} dS/m · lectura del ${fD(u.f).slice(0,5)}</p></div></div>
+  <div class="sec"><h3>Tensión hídrica en el tiempo</h3><div class="bd">${lineaSuelo(L0,[["T20","#3257FF","","20 cm"],["T40","#002E2B","6 4","40 cm"]],[10,30],"cb","Tensión hídrica a 20 y 40 cm en las últimas 8 semanas")}</div></div>
+  <div class="sec"><h3>Humedad del suelo en el tiempo</h3><div class="bd">${lineaSuelo(L0,[["H30","#3257FF","","30 cm"],["H60","#0E8F86","","60 cm"],["H90","#002E2B","6 4","90 cm"]],[35,55],"%","Humedad del suelo a 30, 60 y 90 cm en las últimas 8 semanas")}</div></div>
+  <div class="sec"><h3>Conductividad eléctrica del suelo</h3><div class="bd">${colsF({f:L0.map(r=>r.f),um:"dS/m",dec:2,band:[0,1.5],mx:2.5,s:[{n:"CE",v:L0.map(r=>r.CE),cf:v=>v>1.5?"#D5636B":"#3257FF"}],alt:"Conductividad eléctrica del suelo por lectura",lg:lgI("#3257FF","CE en rango")+lgI("#D5636B","Sobre 1,5 dS/m")+lgI("#77CFC9","Rango óptimo")})}</div></div></div>
+  <div class="sec"><h3>Estaciones de suelo de ${esc(T.nombre)}</h3><div class="bd"><div class="tw"><table class="t"><thead><tr><th rowspan="2">${VO().eq}</th><th rowspan="2">Ubicación</th><th colspan="2" class="c">Tensión (cb)</th><th colspan="3" class="c">Humedad (%)</th><th rowspan="2" class="r">CE (dS/m)</th><th rowspan="2">Última</th><th rowspan="2">Estado</th></tr><tr><th class="r">20 cm</th><th class="r">40 cm</th><th class="r">30 cm</th><th class="r">60 cm</th><th class="r">90 cm</th></tr></thead><tbody>${filas}</tbody></table></div>
+  <p class="hint" style="margin:10px 0 0">Una estación por ${lo(VO().eq)}. Rangos óptimos de ejemplo: tensión 10–30 cb, humedad 35–55 %, CE hasta 1,5 dS/m. Elige otro ${lo(VO().eq)} en los filtros para ver su estación.</p></div></div></div>${foot}`};
+/* ---- Registros (interno) ---- */
+VIEWS.registros=()=>{if(!S.canEdit)return`<div class="page"><div class="card empty">Esta sección es solo para el equipo de blum.</div></div>`;const R=S.regs;if(R==null)cargarRegs();
+  return`<div class="page">${head("group")}<button class="btn gh" data-a="recargar">${ic("refresh")}Actualizar</button><button class="btn" data-a="csv">${ic("download")}Descargar planilla (Excel)</button></div>
+  <div class="card"><p class="hint">Personas que ingresaron a la demo. Las filas marcadas "Ejemplo" son inventadas, para mostrar cómo se ve la planilla. Solo quienes pueden editar este artifact ven esta sección; no aparece para los invitados.</p>
+  ${R==null?`<div class="empty">Cargando registros…</div>`:!R.length?`<div class="empty">Aún no hay registros. Aparecerán aquí cada vez que alguien complete el ingreso a la demo.</div>`:tabla("reg",[{t:"Fecha",f:r=>{const d=new Date(r.fecha);return isNaN(d)?"—":fDT(d)},c:"n"},{t:"Nombre",f:r=>esc(r.nombre)+(r.ejemplo?` <span class="pill">Ejemplo</span>`:"")},{t:"Apellido",f:r=>esc(r.apellido)},{t:"Superficie (ha)",f:r=>fN(Number(r.superficie_ha)||0,1),c:"n r"},{t:"País",f:r=>esc(r.pais)},{t:"Región",f:r=>esc(r.region)}],R,{ps:20})}</div></div>${foot}`};
+
+/* ================= modales ================= */
+const modal=(h,wide)=>{const m=$("#modal");m.innerHTML=`<div class="mbox ${wide?"wide":""}" role="dialog" aria-modal="true">${h}</div>`;m.hidden=false;const f=m.querySelector(wide?"button[data-a=close]":"input,select");f&&f.focus({preventScroll:true});m.firstChild.scrollTop=0};
+const closeM=()=>{$("#modal").hidden=true;$("#modal").innerHTML=""};
+const FOTOS=[];let fotoPend=null;
+const fotoFld=k=>{fotoPend=null;return`<div class="fld"><span style="font-size:11px;font-weight:600;color:var(--tit)">Foto</span><button type="button" class="btn gh fbtn" data-a="simfoto" data-v="${k}">${ic("photo_camera")}<span id="f-foto-t">Sacar foto</span></button><div id="f-cam" class="cam" hidden><span class="ms">photo_camera</span>Capturando…</div><img id="f-foto-pv" class="fprev" alt="Foto de ejemplo" hidden></div>`};
+function fotoDemo(k){const c=document.createElement("canvas");c.width=640;c.height=420;const x=c.getContext("2d"),R=rng(Date.now()&0xffff);
+  const gr=x.createLinearGradient(0,0,0,420);gr.addColorStop(0,"#7d8f5a");gr.addColorStop(.45,"#8a7a58");gr.addColorStop(1,"#5f5038");x.fillStyle=gr;x.fillRect(0,0,640,420);
+  for(let i=0;i<900;i++){x.fillStyle=`rgba(${40+R()*80|0},${35+R()*60|0},${20+R()*40|0},${.15+R()*.25})`;x.fillRect(R()*640,150+R()*270,2+R()*5,1+R()*3)}
+  for(let i=0;i<60;i++){x.strokeStyle=`rgba(${50+R()*40|0},${110+R()*70|0},${40+R()*30|0},.8)`;x.lineWidth=2;const px=R()*640,py=60+R()*110;x.beginPath();x.moveTo(px,py);x.lineTo(px+(R()-.5)*20,py-12-R()*22);x.stroke()}
+  x.fillStyle="#2d2d2d";x.fillRect(0,300,640,26);x.fillStyle="#3c3c3c";x.fillRect(0,302,640,6);
+  if(k==="med"){const el=$("#nm-v"),tk=($("#nm-t")||{}).value||"PV",T=TIPOS[tk],v=parseFloat(String(el?el.value:"").replace(",","."))||T.lim[1],mx=T.lim[2]*2,cx=320,cy=200,r=120;
+    x.fillStyle="#1f1f1f";x.fillRect(cx-16,cy+r-6,32,110);x.beginPath();x.arc(cx,cy,r+12,0,6.283);x.fillStyle="#2a2a2a";x.fill();x.beginPath();x.arc(cx,cy,r,0,6.283);x.fillStyle="#f4f1e6";x.fill();
+    const A=t=>Math.PI*(.75+1.5*t);x.lineWidth=10;x.strokeStyle="#49b36b";x.beginPath();x.arc(cx,cy,r-14,A(T.lim[0]/mx),A(T.lim[2]/mx));x.stroke();
+    x.fillStyle="#222";x.font="600 15px sans-serif";x.textAlign="center";for(let i=0;i<=10;i++){const a=A(i/10);x.strokeStyle="#222";x.lineWidth=i%2?1.5:3;x.beginPath();x.moveTo(cx+Math.cos(a)*(r-6),cy+Math.sin(a)*(r-6));x.lineTo(cx+Math.cos(a)*(r-(i%2?16:24)),cy+Math.sin(a)*(r-(i%2?16:24)));x.stroke();if(i%2===0)x.fillText(fN(mx*i/10,1),cx+Math.cos(a)*(r-42),cy+Math.sin(a)*(r-42)+5)}
+    x.font="700 16px sans-serif";x.fillText(T.um,cx,cy+52);const a=A(Math.min(1,v/mx));x.strokeStyle="#c1121f";x.lineWidth=5;x.lineCap="round";x.beginPath();x.moveTo(cx-Math.cos(a)*18,cy-Math.sin(a)*18);x.lineTo(cx+Math.cos(a)*(r-28),cy+Math.sin(a)*(r-28));x.stroke();x.beginPath();x.arc(cx,cy,10,0,6.283);x.fillStyle="#222";x.fill()}
+  else{x.fillStyle="#1d1d1d";x.fillRect(250,250,140,60);x.fillStyle="#c1121f";x.beginPath();x.ellipse(320,236,62,18,0,0,6.283);x.fill();x.fillStyle="#8d0e17";x.fillRect(312,236,16,24);x.fillStyle="#2f6fb5";x.fillRect(180,268,70,26);x.fillRect(390,268,70,26);
+    x.fillStyle="rgba(60,120,190,.55)";x.beginPath();x.ellipse(330,350,120,22,0,0,6.283);x.fill();for(let i=0;i<14;i++){x.fillStyle="rgba(150,200,240,.9)";x.beginPath();x.ellipse(300+R()*60,300+R()*40,2,5,0,0,6.283);x.fill()}}
+  x.textAlign="left";x.fillStyle="rgba(0,0,0,.55)";x.fillRect(0,388,640,32);x.fillStyle="#fff";x.font="600 14px sans-serif";x.fillText(fDT(new Date())+" · "+cur().c.nombre,12,409);x.textAlign="right";x.fillText("FOTO DE EJEMPLO · DEMO",628,409);
+  return c.toDataURL("image/jpeg",.82)}
+const tomarFoto=()=>{if(!fotoPend)return null;FOTOS.push(fotoPend);fotoPend=null;return FOTOS.length-1};
+const fotoB=r=>r.foto!=null?`<button class="icb" data-a="foto" data-v="${r.foto}" aria-label="Ver foto" title="Ver foto">${ic("photo_camera")}</button>`:"—";
+const selMod=id=>`<div class="fld"><label for="${id}">${VO().eq}</label><select id="${id}">${curT().mods.map(m=>`<option value="${m.i}"${m.i===S.m?" selected":""}>${m.nombre}</option>`).join("")}</select></div>`;
+const acts=(a,t)=>`<div class="mact"><button class="btn gh" data-a="close" type="button">Cancelar</button><button class="btn" data-a="${a}" type="button">${t}</button></div>`;
+const A={
+  side(){$("#side").classList.toggle("open")},
+  salir(){S.pop=null;salir()},
+  full(){const e=document.documentElement;try{(document.fullscreenElement?document.exitFullscreen():e.requestFullscreen()).catch(()=>toast("Pantalla completa no disponible aquí"))}catch(x){toast("Pantalla completa no disponible aquí")}},
+  pop(v){S.pop=S.pop===v?null:v;renderTop()},
+  flt(v){S.fl[v]=!S.fl[v];S.pg[v]=0;rer()},
+  aview(v){S.av=v;rer()},
+  tog(v){S.off[v]=!S.off[v];rer();toast(S.off[v]?"Activo desactivado":"Activo activado")},
+  asset(v){fichaActivo(v)},
+  simfoto(v,el){const cam=$("#f-cam"),pv=$("#f-foto-pv");if(!cam||el.disabled)return;el.disabled=true;pv.hidden=true;cam.hidden=false;setTimeout(()=>{if(!$("#f-cam"))return;fotoPend=fotoDemo(v);cam.hidden=true;pv.src=fotoPend;pv.hidden=false;el.disabled=false;$("#f-foto-t").textContent="Repetir foto";toast("Foto capturada")},900)},
+  foto(v){const f=FOTOS[+v];if(f)modal(`<h3>Foto adjunta</h3><img src="${f}" alt="Foto adjunta" style="width:100%;border-radius:8px;display:block"><div class="mact" style="margin-top:12px"><button class="btn" data-a="close">Cerrar</button></div>`,1)},
+  doc(v){verDoc(v)},
+  vmap(v){const a=AS[v];if(!a)return;S.t=a.t.i;S.m=a.b.m;S.s=a.b.s;S.b=a.b.bi;S.eq=true;S.vb=null;S.panelMin=false;S.map.marc=true;closeM();if(S.route==="campo")render();else location.hash="campo"},
+  buscar(){rer();toast("Datos actualizados")},
+  cond(){S.cond=!S.cond;rer()},
+  pg(v,el){S.pg[el.dataset.t]=+v;rer()},
+  mt(v){S.map[v]=!S.map[v];rer()},
+  zoom(v){if(v==="0")S.vb=[...curT().vb];else{const f=v==="1"?.8:1.25,[x,y,w,h]=S.vb;S.vb=[x+w*(1-f)/2,y+h*(1-f)/2,w*f,h*f]}$("#map").setAttribute("viewBox",S.vb.join(" "))},
+  pmin(){S.panelMin=!S.panelMin;drawPanel()},
+  mod(v){S.m=+v;S.eq=true;S.s=-1;S.b=-1;renderTop();drawMap()},
+  sec(v){S.eq=true;S.s=+v;S.b=-1;renderTop();drawMap()},
+  up(v){v=+v;if(v===0)S.eq=false;if(v<=1)S.s=-1;S.b=-1;renderTop();drawMap()},
+  blk(v){S.eq=true;S.b=+v;renderTop();drawMap()},
+  tree(v){S.open[v]=!S.open[v];rer()},
+  solve(v){const e=cur().evs.find(x=>x.n===+v);if(e){e.estado="Solucionado";e.fsol=new Date();e.solPor=USR();e.dias=Math.max(1,Math.round((TODAY-day0(e.fecha))/864e5));render();toast("Evento marcado como solucionado")}},
+  cal(v){const c=S.cal;if(v==="hoy"){c.y=TODAY.getFullYear();c.mo=TODAY.getMonth();c.w=0}else if(c.view==="mes"){const d=new Date(c.y,c.mo+(+v),1);c.y=d.getFullYear();c.mo=d.getMonth()}else c.w=(c.w||0)+(+v);rer()},
+  calv(v){S.cal.view=v;rer()},
+  cq(v){const D=cur(),M=curM();if(v==="0"){S.cqd=null}else{const n=diaRiego(D,M,S.cqd||day0(TODAY),+v);if(n)S.cqd=n}rer()},
+  wk(v){S.wk=Math.min(2,S.wk+(+v));rer()},
+  marco(){const D=cur();modal(`<h3>Marco de plantación</h3><table class="t p"><tbody><tr><td>Cultivo</td><td><b>${esc(D.c.cultivo)}</b></td></tr><tr><td>Distancia entre hileras</td><td class="n"><b>4,0 m</b></td></tr><tr><td>Distancia sobre hilera</td><td class="n"><b>2,0 m</b></td></tr><tr><td>Emisores por planta</td><td class="n"><b>4 · 1,6 L/h</b></td></tr><tr><td>Precipitación del sistema</td><td class="n"><b>0,80 mm/h</b></td></tr></tbody></table><div class="mact"><button class="btn" data-a="close">Cerrar</button></div>`)},
+  close(){closeM()},
+  nplan(){modal(`<h3>Nuevo plan de riego</h3>${selMod("np-m")}<div class="row2"><div class="fld"><label for="np-f">Fecha</label><input id="np-f" type="date" value="${dk(addD(TODAY,1))}"></div><div class="fld"><label for="np-h">Horas de riego</label><input id="np-h" type="number" min="1" max="24" value="6"></div></div>${acts("splan","Guardar plan")}`)},
+  splan(){const D=cur(),m=curT().mods[+$("#np-m").value],f=$("#np-f").value,h=Math.max(1,Math.min(24,+$("#np-h").value||0));if(!f)return;const[y,mo,d]=f.split("-").map(Number);const dt=new Date(y,mo-1,d);extra[D.key+"|"+m.code+"|"+dk(dt)]=h;S.cal.y=y;S.cal.mo=mo-1;closeM();rer();toast(`Plan guardado: ${m.nombre}, ${h} h el ${fD(dt)}`)},
+  nmed(){const M=curM();modal(`<h3>Nueva medición</h3>${selMod("nm-m")}<div class="fld"><label for="nm-b">${VO().bl}</label><select id="nm-b">${M.blocks.map(b=>`<option value="${b.bi}">${M.secs[b.s].nombre} · ${b.nombre}</option>`).join("")}</select></div><div class="row2"><div class="fld"><label for="nm-t">Tipo de medición</label><select id="nm-t"><option value="PV">Presión válvula (bar)</option><option value="PC">Presión cola (bar)</option><option value="AF">Aforo emisor (L/h)</option></select></div><div class="fld"><label for="nm-v">Valor</label><input id="nm-v" inputmode="decimal" placeholder="Ej: 1,5"></div></div>${fotoFld("med")}${acts("smed","Guardar medición")}`);if(S.b>=0)$("#nm-b").value=S.b;if(TIPOS[arguments[0]])$("#nm-t").value=arguments[0];$("#nm-m").onchange=e=>{const m=curT().mods[+e.target.value];$("#nm-b").innerHTML=m.blocks.map(b=>`<option value="${b.bi}">${m.secs[b.s].nombre} · ${b.nombre}</option>`).join("")}},
+  smed(){const D=cur(),m=curT().mods[+$("#nm-m").value],b=m.blocks[+$("#nm-b").value],tk=$("#nm-t").value,T=TIPOS[tk],v=parseFloat($("#nm-v").value.replace(",","."));if(!(v>=0)){toast("Escribe el valor medido");return}
+    const o={cl:D.cl.nombre,campo:D.c.id+"- "+D.c.nombre,ck:D.key,nombre:{PV:"VALVULA ",PC:"COLA ",AF:"EMISOR "}[tk]+(b.bi+1),codigo:b.code+"-"+{PV:"VE001",PC:"CO001",AF:"GT001"}[tk],tk,tipo:T.n,sector:b.s+1,cultivo:D.c.cultivo,fecha:new Date(),val:v,um:T.um,lim:T.lim,estado:estadoDe(v,T.lim),por:USR(),b,m,foto:tomarFoto()};
+    D.meds.unshift(o);b.meds.push(o);S.pg.med=0;closeM();render();toast((o.estado==="ok"?"Medición guardada: dentro del rango óptimo":"Medición guardada: fuera del rango óptimo")+(o.foto!=null?" · con foto":""))},
+  nevento(){const rb=S.route==="campo"&&S.b>=0?curM().blocks[S.b]:null;modal(`<h3>Nuevo evento</h3>${rb?`<p class="hint">Se asociará a ${rb.nombre+" · "+rb.valv} · ${curM().nombre} · ${curM().secs[rb.s].nombre}</p>`:""}<div class="fld"><label for="ne-a">Asunto</label><input id="ne-a" placeholder="Ej: Fuga en lateral"></div>${selMod("ne-m")}<div class="row2"><div class="fld"><label for="ne-t">Tipo de evento</label><select id="ne-t"><option>Falla</option><option>Mantención</option><option>Revisión</option></select></div><div class="fld"><label for="ne-c">Categoría</label><select id="ne-c"><option>Hidráulica</option><option>Eléctrica</option><option>Filtrado</option><option>Emisores</option><option>Fertirriego</option></select></div></div><div class="row2"><div class="fld"><label for="ne-p">Prioridad</label><select id="ne-p"><option>Urgente</option><option selected>Media</option><option>Baja</option></select></div><div class="fld"><label for="ne-r">Encargado de revisar</label><select id="ne-r">${cur().cl.gente.map(x=>`<option>${esc(x)}</option>`).join("")}</select></div></div>${fotoFld("ev")}${acts("sevento","Crear evento")}`)},
+  sevento(){const D=cur(),a=$("#ne-a").value.trim();if(!a){toast("Escribe el asunto del evento");return}const m=curT().mods[+$("#ne-m").value];const rb=S.route==="campo"&&S.b>=0&&m.i===S.m?m.blocks[S.b]:null;const sc=rb?m.secs[rb.s]:S.s>=0&&m.i===S.m?m.secs[S.s]:m.secs[0];const me=USR();
+    D.evs.unshift({n:D.evs.length+1,cl:D.cl.nombre,campo:D.c.id+"- "+D.c.nombre,equipo:m.nombre,sector:sc.nombre,estado:"Pendiente",asunto:a.slice(0,80)+(rb?" · "+(rb.nombre+" · "+rb.valv):""),blk:rb,foto:tomarFoto(),fecha:new Date(),tipo:$("#ne-t").value,cat:$("#ne-c").value,resp:$("#ne-r").value,prio:$("#ne-p").value,per:"Única",prox:null,por:me,solPor:"",fsol:null,dias:null});S.pg.ev=0;closeM();render();toast(D.evs[0].foto!=null?"Evento creado con foto":"Evento creado")},
+  recargar(){S.regs=null;rer()},
+  async csv(){const R=S.regs||[];if(!R.length){toast("Aún no hay registros para descargar");return}
+    const q=v=>`"${String(v??"").replace(/"/g,'""').replace(/^([=+\-@])/,"'$1")}"`;const txt="﻿"+["Fecha;Nombre;Apellido;Superficie (ha);País;Región;Ejemplo",...R.map(r=>{const d=new Date(r.fecha);return[isNaN(d)?"":fDT(d),r.nombre,r.apellido,String(r.superficie_ha??"").replace(".",","),r.pais,r.region,r.ejemplo?"sí":""].map(q).join(";")})].join("\r\n");
+    try{const dl=await window.claude.use("downloads");if(!dl){toast("La descarga no está disponible en esta vista");return}await dl.save({filename:"registros-demo-blum.csv",data:txt});toast("Planilla descargada")}catch(e){if(e&&e.code!=="declined")toast("No se pudo descargar la planilla")}}
+};
+/* ================= eventos ================= */
+document.addEventListener("click",e=>{
+  const pn=e.target.closest("[data-pin]");if(pn&&!moved){const b=curT().cells[+pn.dataset.pin];S.m=b.m;S.s=b.s;S.b=b.bi;S.eq=true;S.panelMin=false;renderTop();drawMap();return}
+  const c=e.target.closest("[data-cell]");if(c&&!moved){S.pv=false;const b=curT().cells[+c.dataset.cell];if(S.m===b.m&&S.b===b.bi){S.b=-1}else{S.m=b.m;S.s=b.s;S.b=b.bi;S.eq=true;S.panelMin=false}renderTop();drawMap();return}
+  const a=e.target.closest("[data-a]");if(a){const f=A[a.dataset.a];if(f){f(a.dataset.v,a);return}}
+  if(e.target.id==="modal")closeM();
+  if(S.pop&&!e.target.closest(".pop")){S.pop=null;renderTop()}
+  if(!e.target.closest("#side"))$("#side").classList.remove("open");
+});
+document.addEventListener("change",e=>{if(e.target.dataset.foto){const f=e.target.files&&e.target.files[0];fotoPend=null;const pv=$("#f-foto-pv");if(pv)pv.hidden=true;if(!f)return;if(!/^image\//.test(f.type)){toast("El archivo debe ser una imagen");e.target.value="";return}const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);fotoPend=c.toDataURL("image/jpeg",.8);const p=$("#f-foto-pv");if(p){p.src=fotoPend;p.hidden=false}const tx=$("#f-foto-t");if(tx)tx.textContent="Cambiar foto"};im.onerror=()=>toast("No se pudo leer la foto");im.src=rd.result};rd.onerror=()=>toast("No se pudo leer la foto");rd.readAsDataURL(f);return}
+  const fk=e.target.dataset.f;if(fk){S.fv[fk]=e.target.value;S.pg[fk.split(".")[0]]=0;rer();return}const k=e.target.dataset.c;if(!k)return;const v=+e.target.value;S.pv=false;
+  if(k==="cli"){S.cli=v;S.campo=0}if(k==="cli"||k==="campo"){S.eq=false;S.fv={};S.off={};if(k==="campo")S.campo=v;S.t=0;S.m=0;S.s=-1;S.b=-1;S.vb=null;S.pg={};S.open={}}
+  if(k==="t"){S.eq=false;S.t=v;S.m=0;S.s=-1;S.b=-1;S.vb=null}if(k==="m"){S.eq=true;S.m=v;S.s=-1;S.b=-1}if(k==="s"){S.eq=true;S.s=v;S.b=-1}if(k==="b")S.b=v;
+  render();if(k==="campo"||k==="cli")toast(`Campo: ${cur().c.nombre} · ${cur().c.region}, ${cur().cl.pais}`)});
+document.addEventListener("input",e=>{const k=e.target.dataset.q;if(!k)return;S.q[k]=e.target.value;S.pg[k]=0;const pos=e.target.selectionStart;rer();const n=$("#q-"+k);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("#modal").hidden)closeM();else if(S.pop){S.pop=null;renderTop()}}});
+window.addEventListener("hashchange",()=>{const r=location.hash.slice(1);if(RUTAS[r]&&S.user){S.route=r;S.pop=null;$("#side").classList.remove("open");render()}});
+// pan y zoom del mapa
+let drag=null,moved=false;
+document.addEventListener("pointerdown",e=>{const m=e.target.closest("#map");if(!m)return;drag={x:e.clientX,y:e.clientY,vb:[...S.vb]};moved=false});
+document.addEventListener("pointermove",e=>{if(!drag)return;const m=$("#map");if(!m)return;const r=m.getBoundingClientRect(),k=Math.max(drag.vb[2]/r.width,drag.vb[3]/r.height),dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5){moved=true;m.classList.add("drag")}if(moved){S.vb=[drag.vb[0]-dx*k,drag.vb[1]-dy*k,drag.vb[2],drag.vb[3]];m.setAttribute("viewBox",S.vb.join(" "))}});
+document.addEventListener("pointerup",()=>{drag=null;const m=$("#map");m&&m.classList.remove("drag");setTimeout(()=>moved=false,0)});
+document.addEventListener("wheel",e=>{const m=e.target.closest&&e.target.closest("#map");if(!m)return;e.preventDefault();const f=e.deltaY>0?1.12:.89,[x,y,w,h]=S.vb;if(w*f<120||w*f>2400)return;const r=m.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;S.vb=[x+w*(1-f)*px,y+h*(1-f)*py,w*f,h*f];m.setAttribute("viewBox",S.vb.join(" "))},{passive:false});
+
+/* ================= inicio ================= */
+initLogin();
+const u=store.get("blumDemoUser");
+if(u&&u.nombre&&(u.ok===ACCESO||(u.admin&&u.ok===ACCESO_ADMIN))){S.user=u;entrar()}else $("#login").hidden=false;
+})();
+</script>
+
+</body></html>
